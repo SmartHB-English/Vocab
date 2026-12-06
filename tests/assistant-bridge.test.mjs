@@ -70,13 +70,13 @@ test('엔진 — 목록 밖의 기능은 막힌다 (설정 · 학생 고치기 �
   }
 });
 
-test('엔진 — 열린 열은 전부 열린기능_ 에 있고 첫 칸이 비번이다', () => {
+test('엔진 — 열린 열하나는 전부 열린기능_ 에 있고 첫 칸이 비번이다', () => {
   const code = readFileSync(new URL('./fixtures/legacy/Code.gs', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   for (const fn of 열린것) {
     assert.match(code, new RegExp(`  ${fn}: ${fn},`), fn + ' 은 열린기능_ 에');
     assert.match(code, new RegExp(`function ${fn}\\(비번[,)]`), fn + ' 의 첫 칸은 비번');
   }
-  assert.deepEqual(열린것, ['선생님기본', '선생님기록', '체크자료', '숙제예약목록', '다음숙제뽑기', '진도숙제내기', '명단가져오기', '교재일괄', '해법단어장넣기', '오래된기록정리API']);
+  assert.deepEqual(열린것, ['선생님기본', '선생님기록', '체크자료', '숙제예약목록', '다음숙제뽑기', '진도숙제내기', '명단가져오기', '교재일괄', '해법단어장넣기', '오래된기록정리API', '체험단어장넣기']);
   const 만들기 = readFileSync(new URL('../scripts/build-legacy.mjs', import.meta.url), 'utf8');
   assert.ok(만들기.includes('${JSON.stringify(비서엔진기능)}.includes(name)'), 'build-legacy 는 assistant-names 의 목록을 박는다');
   const 엔진 = readFileSync(new URL('../services/legacy-engine.generated.mjs', import.meta.url), 'utf8');
@@ -90,6 +90,18 @@ const 목록줄 = (store, 이름) => {
 };
 const 학생교재 = store => { const sh = store.getSheetByName('학생'); return sh.getRange(2, 8, sh.getLastRow() - 1, 1).getValues().map(x => x[0]); };
 const 본문 = n => Array.from({ length: n }, (_, i) => `h${i + 1} | 해${i + 1}`).join('\n');
+
+test('엔진 — 체험단어장넣기 는 「체험 」 단어장만, 레슨 묶음을 하루 몫으로 맞춘다', () => {
+  const store = 판();
+  const 엔 = createRuntime(store);
+  const 새 = 일반(엔.assistant('체험단어장넣기', ['체험 중학생', 본문(60), 20]));
+  assert.deepEqual(새, { ok: true, 개수: 60, 새로만듦: true });
+  assert.equal(Number(목록줄(store, '체험 중학생')[0][4]), 20, '레슨 하나 = 하루 몫');
+  assert.equal(일반(엔.assistant('체험단어장넣기', ['교재A', 본문(3)])).ok, false, '「체험 」 이 아닌 단어장은 못 건드린다');
+  assert.equal(일반(엔.assistant('체험단어장넣기', ['해법 I2_30_2', 본문(3)])).ok, false);
+  assert.equal(일반(엔.assistant('해법단어장넣기', ['체험 중학생', 본문(3)])).ok, false, '해법 문으로 체험 단어장을 못 바꾼다');
+  assert.deepEqual(학생교재(store), ['교재A', '교재A'], '아이 교재 칸은 그대로');
+});
 
 test('엔진 — 해법단어장넣기 는 새로 만들고, 다시 넣으면 통째로 바뀐다', () => {
   const store = 판();
