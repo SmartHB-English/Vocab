@@ -675,6 +675,8 @@ function createLegacyEngine(dependencies) {
     \uC218\uC5C5\uD2C0\uBAA9\uB85D,
     \uACFC\uBAA9\uB85D,
     \uACFC\uB123\uAE30,
+    \uD574\uBC95\uB2E8\uC5B4\uC7A5\uB123\uAE30,
+    \uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uB123\uAE30,
     \uC7AC\uC751\uC2DC\uB354\uC8FC\uAE30,
     \uC218\uC5C5\uD2C0\uC800\uC7A5,
     \uC218\uC5C5\uD2C0\uC0AD\uC81C,
@@ -726,7 +728,7 @@ function createLegacyEngine(dependencies) {
     \uC608\uC57D\uCF1C\uAE30,
     \uC219\uC81C\uC608\uC57D\uBAA9\uB85D,
     \uC219\uC81C\uC608\uC57D\uC800\uC7A5,
-    \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30,
+    \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30: \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE302,
     \uC219\uC81C\uC608\uC57D\uCF1C\uAE30,
     \uB2E4\uC74C\uC219\uC81C\uBF51\uAE30,
     \uC9C4\uB3C4\uC219\uC81C\uB0B4\uAE30,
@@ -2724,7 +2726,7 @@ function createLegacyEngine(dependencies) {
       return { ok: false, \uBA54\uC2DC\uC9C0: "\uC7A0\uC2DC \uD6C4 \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694." };
     }
     try {
-      if (s_(p.\uAD6C\uBD84) === \uC2DC\uD5D8\uD45C\uC2DC && \uC774\uBBF8\uBCF8\uC2DC\uD5D8_(s_(p.\uC774\uB984), s_(p.\uB2E8\uC5B4\uC7A5), s_(p.\uBC94\uC704))) {
+      if (s_(p.\uAD6C\uBD84) === \uC2DC\uD5D8\uD45C\uC2DC && \uC774\uBBF8\uBCF8\uC2DC\uD5D8_(s_(p.\uC774\uB984), s_(p.\uB2E8\uC5B4\uC7A5), s_(p.\uBC94\uC704), p.\uC219\uC81C\uCF54\uB4DC)) {
         return { ok: false, \uC774\uBBF8\uBD04: true, \uBA54\uC2DC\uC9C0: "\uC774 \uC2DC\uD5D8\uC740 \uC774\uBBF8 \uBD24\uC2B5\uB2C8\uB2E4. \uC2DC\uD5D8\uC740 \uD55C \uBC88\uB9CC \uBCFC \uC218 \uC788\uC5B4\uC694." };
       }
       var sh = sheet_(SHEET.\uAE30\uB85D);
@@ -2841,8 +2843,8 @@ function createLegacyEngine(dependencies) {
     }
     return { \uD3AB: \uD3AB\uC0C1\uD0DC_(\uB0B4\uD3AB\uC904_(\uC774\uB984)), \uC790\uB790\uB098: true, \uBD80\uD654\uD588\uB098: \uAE68\uC5B4\uB0A8 };
   }
-  function \uC774\uBBF8\uBCF8\uC2DC\uD5D8_(\uC774\uB984, \uB2E8\uC5B4\uC7A5, \uBC94\uC704) {
-    var \uBD24\uB2E4 = false;
+  function \uC774\uBBF8\uBCF8\uC2DC\uD5D8_(\uC774\uB984, \uB2E8\uC5B4\uC7A5, \uBC94\uC704, \uCF54\uB4DC) {
+    var \uBD24\uB2E4 = false, \uB0B4\uCF54\uB4DC = \uC219\uC81C\uCF54\uB4DC\uAC12_(\uCF54\uB4DC);
     [SHEET.\uAE30\uB85D, SHEET.\uAE30\uB85D\uBCF4\uAD00].forEach(function(name) {
       if (\uBD24\uB2E4) return;
       var \uC904 = [];
@@ -2855,6 +2857,11 @@ function createLegacyEngine(dependencies) {
         if (\uBD24\uB2E4) return;
         if (s_(x[14]) !== \uC2DC\uD5D8\uD45C\uC2DC) return;
         if (s_(x[2]) !== \uC774\uB984) return;
+        var \uADF8\uCF54\uB4DC = \uCF54\uB4DC\uCE78_(x);
+        if (\uB0B4\uCF54\uB4DC && \uADF8\uCF54\uB4DC) {
+          if (\uADF8\uCF54\uB4DC === \uB0B4\uCF54\uB4DC) \uBD24\uB2E4 = true;
+          return;
+        }
         if (s_(x[3]) !== \uB2E8\uC5B4\uC7A5 || s_(x[4]) !== \uBC94\uC704) return;
         \uBD24\uB2E4 = true;
       });
@@ -2927,7 +2934,7 @@ function createLegacyEngine(dependencies) {
       t[\uC774\uB984].\uD569 += \uC810;
       t[\uC774\uB984].\uC218++;
     });
-    function \uC815\uB9AC(m) {
+    function \uC815\uB9AC2(m) {
       var \uBAA9\uB85D = Object.keys(m).map(function(n) {
         var v = m[n];
         return { \uC774\uB984: v.\uC774\uB984, \uC810\uC218: Math.round(v.\uD569 / v.\uC218 * 10) / 10 };
@@ -2946,9 +2953,9 @@ function createLegacyEngine(dependencies) {
     }
     return {
       \uC774\uBC88\uB2EC: \uC6D4\uC774\uB984_(\uC624\uB298),
-      \uC21C\uC704: \uC815\uB9AC(m1),
+      \uC21C\uC704: \uC815\uB9AC2(m1),
       \uC9C0\uB09C\uB2EC: \uC6D4\uC774\uB984_(\uC9C0\uB09C\uB0A0),
-      \uC2DC\uC0C1: \uC815\uB9AC(m2).slice(0, 3)
+      \uC2DC\uC0C1: \uC815\uB9AC2(m2).slice(0, 3)
     };
   }
   function \uC810\uC218\uC785\uB825\uD45C() {
@@ -3102,6 +3109,7 @@ function createLegacyEngine(dependencies) {
     \uB2E8\uC5B4\uC218\uC815: 1,
     \uB2E8\uC5B4\uC0AD\uC81C: 1,
     \uB2E8\uC5B4\uBD99\uC5EC\uB123\uAE30: 1,
+    \uD574\uBC95\uB2E8\uC5B4\uC7A5\uB123\uAE30: 1,
     \uADF8\uB9BC\uC62C\uB9AC\uAE30: 1,
     \uADF8\uB9BC\uC5EC\uB7EC\uAC1C: 1,
     \uADF8\uB9BC\uC9C0\uC6B0\uAE30: 1,
@@ -3606,16 +3614,16 @@ function createLegacyEngine(dependencies) {
           if (!\uB0B8\uB0A0) return;
           if (\uC2DC\uC791 && \uB0B8\uB0A0 < \uC2DC\uC791) return;
           var \uCE782 = \uD45C[key] = \uD45C[key] || {};
-          var \uD558\uB8E82 = \uCE782[\uB0B8\uB0A0] = \uCE782[\uB0B8\uB0A0] || { \uCD1D: 0, \uB0B8: 0 };
-          \uD558\uB8E82.\uCD1D++;
-          \uD558\uB8E82.\uB0B8++;
+          var \uD558\uB8E822 = \uCE782[\uB0B8\uB0A0] = \uCE782[\uB0B8\uB0A0] || { \uCD1D: 0, \uB0B8: 0 };
+          \uD558\uB8E822.\uCD1D++;
+          \uD558\uB8E822.\uB0B8++;
           return;
         }
         if (\uC2DC\uC791 && \uB0A0 < \uC2DC\uC791) return;
         var \uCE78 = \uD45C[key] = \uD45C[key] || {};
-        var \uD558\uB8E83 = \uCE78[\uB0A0] = \uCE78[\uB0A0] || { \uCD1D: 0, \uB0B8: 0 };
-        \uD558\uB8E83.\uCD1D++;
-        if (\uADF8\uB0A0\uB0C8\uB098_(\uB0A0\uB4E4, \uC885\uB958, \uB4F1\uB85D, \uB0A0)) \uD558\uB8E83.\uB0B8++;
+        var \uD558\uB8E84 = \uCE78[\uB0A0] = \uCE78[\uB0A0] || { \uCD1D: 0, \uB0B8: 0 };
+        \uD558\uB8E84.\uCD1D++;
+        if (\uADF8\uB0A0\uB0C8\uB098_(\uB0A0\uB4E4, \uC885\uB958, \uB4F1\uB85D, \uB0A0)) \uD558\uB8E84.\uB0B8++;
       });
     });
     return \uD45C;
@@ -4397,7 +4405,7 @@ function createLegacyEngine(dependencies) {
     if (\uC804.\uB0A0\uC9DC !== \uB0A0\uC9DC || \uC804.\uC2DC\uAC01 !== \uC2DC\uAC01 || \uC804.\uBABB\uB0C4) sh.getRange(n, \uC219\uC81C\uC608\uC57D\uCE78_.\uBCF4\uB0B8\uB54C).setValue("");
     return { ok: true, \uC608\uC57D: \uC219\uC81C\uC608\uC57D\uBAA9\uB85D(\uBE44\uBC88).\uC608\uC57D };
   }
-  function \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30(\uBE44\uBC88, \uD589, \uD0A4) {
+  function \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE302(\uBE44\uBC88, \uD589, \uD0A4) {
     if (!\uC120\uC0DD\uB2D8\uD655\uC778_(\uBE44\uBC88)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uBE44\uBC00\uBC88\uD638\uAC00 \uB2E4\uB985\uB2C8\uB2E4." };
     var sh = \uC219\uC81C\uC608\uC57D\uC2DC\uD2B8_();
     var n = \uC608\uC57D\uC904\uD655\uC778_(sh, \uD589, \uD0A4);
@@ -4653,7 +4661,7 @@ function createLegacyEngine(dependencies) {
     for (var i = 0; i < 6; i++) \uAF2C\uB9AC += \uAE00.charAt(Math.floor(Math.random() * \uAE00.length));
     return "g" + \uAF2C\uB9AC;
   }
-  function \uC9C4\uB3C4\uC219\uC81C\uB0B4\uAE30(\uBE44\uBC88, \uC904\uB4E4, \uACF5\uD1B5, \uC2DC\uD5D8) {
+  function \uC9C4\uB3C4\uC219\uC81C\uB0B4\uAE30(\uBE44\uBC88, \uC904\uB4E4, \uACF5\uD1B5, \uC2DC\uD5D8, \uC608\uC57D) {
     if (!\uC120\uC0DD\uB2D8\uD655\uC778_(\uBE44\uBC88)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uBE44\uBC00\uBC88\uD638\uAC00 \uB2E4\uB985\uB2C8\uB2E4." };
     \uC904\uB4E4 = Object.prototype.toString.call(\uC904\uB4E4) === "[object Array]" ? \uC904\uB4E4 : [];
     \uACF5\uD1B5 = \uACF5\uD1B5 && typeof \uACF5\uD1B5 === "object" ? \uACF5\uD1B5 : {};
@@ -4671,6 +4679,9 @@ function createLegacyEngine(dependencies) {
         \uC2DC\uD5D8\uBA85\uB2E8[n] = 1;
       });
     }
+    if (\uC608\uC57D && typeof \uC608\uC57D === "object" && Object.keys(\uC608\uC57D).length) {
+      return \uC9C4\uB3C4\uC219\uC81C\uC608\uC57D_(\uC904\uB4E4, \uACF5\uD1B5, \uC2DC\uD5D8\uAC78\uAE4C ? \uC2DC\uD5D8 : null, \uC2DC\uD5D8\uBA85\uB2E8, \uC608\uC57D);
+    }
     var \uB0B8\uC218 = 0, \uC2DC\uD5D8\uC218 = 0, \uBABB\uB0B8 = [], \uBB36\uC74C = \uC2DC\uD5D8\uAC78\uAE4C ? \uBB36\uC74C\uB9CC\uB4E4\uAE30_() : "";
     var \uBA85\uB2E8 = \uC804\uCCB4\uBA85\uB2E8_(), \uBCF8 = {};
     \uC904\uB4E4.forEach(function(\uC904) {
@@ -4680,18 +4691,8 @@ function createLegacyEngine(dependencies) {
       try {
         \uAE4C\uB2ED = \uC9C4\uB3C4\uC904\uB530\uC9C0\uAE30_(\uC904, \uBA85\uB2E8, \uBCF8);
         if (!\uAE4C\uB2ED) {
-          \uBCF8[\uC774\uB984] = 1;
-          var h = {};
-          Object.keys(\uACF5\uD1B5).forEach(function(k) {
-            h[k] = \uACF5\uD1B5[k];
-          });
-          h.\uB2E8\uC5B4\uC7A5 = s_(\uC904.\uB2E8\uC5B4\uC7A5);
-          h.\uAD50\uC7AC = "";
-          h.\uC2DC\uC791 = Number(\uC904.\uC2DC\uC791);
-          h.\uB05D = Number(\uC904.\uB05D);
-          h.\uD559\uC0DD\uB4E4 = [\uC774\uB984];
-          h.\uD559\uC0DD = "";
-          h.\uCE78 = "";
+          \uBCF8[\uC774\uB984 + "" + s_(\uC904.\uB2E8\uC5B4\uC7A5)] = 1;
+          var h = \uC9C4\uB3C4\uC219\uC81C\uAFB8\uB7EC\uBBF8_(\uACF5\uD1B5, \uC904);
           h.\uBC14\uB010\uC904\uB9CC = true;
           var r = \uC219\uC81C\uB4F1\uB85D\uC548_(h);
           if (!r || !r.ok) \uAE4C\uB2ED = s_(r && r.\uBA54\uC2DC\uC9C0) || "\uC219\uC81C\uB97C \uB0B4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4";
@@ -4730,13 +4731,94 @@ function createLegacyEngine(dependencies) {
     });
     return { ok: true, \uB0B8\uC218, \uC2DC\uD5D8\uC218, \uBB36\uC74C: \uC2DC\uD5D8\uC218 ? \uBB36\uC74C : "", \uBABB\uB0B8 };
   }
+  function \uC9C4\uB3C4\uC219\uC81C\uAFB8\uB7EC\uBBF8_(\uACF5\uD1B5, \uC904) {
+    var h = {};
+    Object.keys(\uACF5\uD1B5 || {}).forEach(function(k) {
+      h[k] = \uACF5\uD1B5[k];
+    });
+    h.\uB2E8\uC5B4\uC7A5 = s_(\uC904.\uB2E8\uC5B4\uC7A5);
+    h.\uAD50\uC7AC = "";
+    h.\uC2DC\uC791 = Number(\uC904.\uC2DC\uC791);
+    h.\uB05D = Number(\uC904.\uB05D);
+    h.\uD559\uC0DD\uB4E4 = [s_(\uC904.\uC774\uB984)];
+    h.\uD559\uC0DD = "";
+    h.\uCE78 = "";
+    return h;
+  }
+  function \uC9C4\uB3C4\uC219\uC81C\uC608\uC57D_(\uC904\uB4E4, \uACF5\uD1B5, \uC2DC\uD5D8, \uC2DC\uD5D8\uBA85\uB2E8, \uC608\uC57D) {
+    var \uD2C0\uB9BC = \uC219\uC81C\uC608\uC57D\uB530\uC9C0\uAE30_({
+      \uB0A0\uC9DC: \uC608\uC57D.\uB0A0\uC9DC,
+      \uC2DC\uAC01: \uC608\uC57D.\uC2DC\uAC01,
+      \uB0B4\uC6A9: \uC9C4\uB3C4\uC219\uC81C\uAFB8\uB7EC\uBBF8_(\uACF5\uD1B5, { \uC774\uB984: "", \uB2E8\uC5B4\uC7A5: "\uD655\uC778", \uC2DC\uC791: 1, \uB05D: 1 })
+    });
+    if (!\uD2C0\uB9BC.\uC904) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC219\uC81C \uC608\uC57D: " + \uD2C0\uB9BC.\uBA54\uC2DC\uC9C0 };
+    var \uBA85\uB2E8 = \uC804\uCCB4\uBA85\uB2E8_(), \uBCF8 = {}, \uAC78 = [], \uBABB\uB0B8 = [];
+    \uC904\uB4E4.forEach(function(\uC904) {
+      \uC904 = \uC904 || {};
+      var \uC774\uB984 = s_(\uC904.\uC774\uB984), \uAE4C\uB2ED = "", \uB530\uC9D0 = null;
+      try {
+        \uAE4C\uB2ED = \uC9C4\uB3C4\uC904\uB530\uC9C0\uAE30_(\uC904, \uBA85\uB2E8, \uBCF8);
+        if (!\uAE4C\uB2ED) {
+          \uB530\uC9D0 = \uC219\uC81C\uC608\uC57D\uB530\uC9C0\uAE30_({
+            \uB0A0\uC9DC: \uC608\uC57D.\uB0A0\uC9DC,
+            \uC2DC\uAC01: \uC608\uC57D.\uC2DC\uAC01,
+            \uC54C\uB9BC\uD568\uAED8: \uC608\uC57D.\uC54C\uB9BC\uD568\uAED8,
+            \uB0B4\uC6A9: \uC9C4\uB3C4\uC219\uC81C\uAFB8\uB7EC\uBBF8_(\uACF5\uD1B5, \uC904)
+          });
+          if (!\uB530\uC9D0.\uC904) \uAE4C\uB2ED = \uB530\uC9D0.\uBA54\uC2DC\uC9C0;
+        }
+      } catch (e) {
+        \uAE4C\uB2ED = String(e && e.message || e);
+      }
+      if (\uAE4C\uB2ED) {
+        \uBABB\uB0B8.push({ \uC774\uB984, \uAE4C\uB2ED });
+        return;
+      }
+      \uBCF8[\uC774\uB984 + "" + s_(\uC904.\uB2E8\uC5B4\uC7A5)] = 1;
+      \uAC78.push({ \uC774\uB984, \uC904, \uC608\uC57D\uC904: \uB530\uC9D0.\uC904 });
+    });
+    var \uBB36\uC74C = \uBB36\uC74C\uB9CC\uB4E4\uAE30_(), \uC608\uC57D\uC218 = 0, \uC2DC\uD5D8\uC218 = 0;
+    \uAC78.forEach(function(x) {
+      try {
+        \uC219\uC81C\uC608\uC57D\uB123\uAE30_(x.\uC608\uC57D\uC904, \uBB36\uC74C);
+        \uC608\uC57D\uC218 += 1;
+      } catch (e) {
+        \uBABB\uB0B8.push({ \uC774\uB984: x.\uC774\uB984, \uAE4C\uB2ED: String(e && e.message || e) });
+        return;
+      }
+      if (!\uC2DC\uD5D8 || !\uC2DC\uD5D8\uBA85\uB2E8[x.\uC774\uB984]) return;
+      delete \uC2DC\uD5D8\uBA85\uB2E8[x.\uC774\uB984];
+      try {
+        var \uC608 = \uC219\uC81C\uC608\uC57D\uB530\uC9C0\uAE30_({
+          \uB0A0\uC9DC: \uC2DC\uD5D8.\uB0A0\uC9DC,
+          \uC2DC\uAC01: \uC2DC\uD5D8.\uC2DC\uAC01,
+          \uC54C\uB9BC\uD568\uAED8: \uC2DC\uD5D8.\uC54C\uB9BC\uD568\uAED8,
+          \uB0B4\uC6A9: \uC9C4\uB3C4\uC2DC\uD5D8\uAFB8\uB7EC\uBBF8_(\uACF5\uD1B5, x.\uC904, \uC2DC\uD5D8)
+        });
+        if (!\uC608.\uC904) {
+          \uBABB\uB0B8.push({ \uC774\uB984: x.\uC774\uB984, \uAE4C\uB2ED: "\uC2DC\uD5D8 \uC608\uC57D: " + \uC608.\uBA54\uC2DC\uC9C0 });
+          return;
+        }
+        \uC219\uC81C\uC608\uC57D\uB123\uAE30_(\uC608.\uC904, \uBB36\uC74C);
+        \uC2DC\uD5D8\uC218 += 1;
+      } catch (e2) {
+        \uBABB\uB0B8.push({ \uC774\uB984: x.\uC774\uB984, \uAE4C\uB2ED: "\uC2DC\uD5D8 \uC608\uC57D: " + String(e2 && e2.message || e2) });
+      }
+    });
+    Object.keys(\uC2DC\uD5D8\uBA85\uB2E8).forEach(function(n) {
+      if (!\uBABB\uB0B8.some(function(x) {
+        return x.\uC774\uB984 === n;
+      })) \uBABB\uB0B8.push({ \uC774\uB984: n, \uAE4C\uB2ED: "\uC2DC\uD5D8 \uC608\uC57D: \uC219\uC81C \uC904\uC774 \uC5C6\uC5B4\uC694" });
+    });
+    return { ok: true, \uB0B8\uC218: 0, \uC608\uC57D\uC218, \uC2DC\uD5D8\uC218, \uBB36\uC74C: \uC608\uC57D\uC218 + \uC2DC\uD5D8\uC218 ? \uBB36\uC74C : "", \uBABB\uB0B8 };
+  }
   function \uC9C4\uB3C4\uC904\uB530\uC9C0\uAE30_(\uC904, \uBA85\uB2E8, \uBCF8) {
     var \uC774\uB984 = s_(\uC904.\uC774\uB984);
     if (!\uC774\uB984) return "\uC774\uB984\uC774 \uBE44\uC5C8\uC5B4\uC694";
     if (\uBA85\uB2E8.indexOf(\uC774\uB984) < 0) return "\uBA85\uB2E8\uC5D0 \uC5C6\uB294 \uC774\uB984\uC774\uC5D0\uC694";
-    if (\uBCF8[\uC774\uB984]) return "\uAC19\uC740 \uC544\uC774\uAC00 \uB450 \uBC88 \uB4E4\uC5B4 \uC788\uC5B4\uC694";
     var \uB2E8\uC5B4\uC7A5 = s_(\uC904.\uB2E8\uC5B4\uC7A5);
     if (!\uB2E8\uC5B4\uC7A5) return "\uAD50\uC7AC\uAC00 \uC548 \uC801\uD600 \uC788\uC5B4\uC694";
+    if (\uBCF8[\uC774\uB984 + "" + \uB2E8\uC5B4\uC7A5]) return "\uAC19\uC740 \uC544\uC774 \uAC19\uC740 \uAD50\uC7AC\uAC00 \uB450 \uBC88 \uB4E4\uC5B4 \uC788\uC5B4\uC694";
     if (\uC11E\uC778\uC219\uC81C\uC778\uAC00_(\uB2E8\uC5B4\uC7A5)) return "\uAD50\uC7AC\uB294 \uD558\uB098\uB9CC \uC801\uC5B4 \uC8FC\uC138\uC694";
     var b = \uB2E8\uC5B4\uC7A5\uCC3E\uAE30_(\uB2E8\uC5B4\uC7A5);
     if (!b) return "\uAD50\uC7AC\uB97C \uB2E8\uC5B4\uC7A5\uC5D0\uC11C \uBABB \uCC3E\uC558\uC5B4\uC694";
@@ -6533,14 +6615,14 @@ function createLegacyEngine(dependencies) {
     if (!\uC120\uC0DD\uB2D8\uD655\uC778_(\uBE44\uBC88)) return { ok: false };
     \uC774\uB984 = s_(\uC774\uB984);
     if (!\uC774\uB984) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD2C0 \uC774\uB984\uC744 \uC801\uC5B4 \uC8FC\uC138\uC694." };
-    var \uC815\uB9AC = \uD2C0\uB2E8\uACC4\uC815\uB9AC_(\uB2E8\uACC4);
-    if (!\uC815\uB9AC.length) return { ok: false, \uBA54\uC2DC\uC9C0: "\uB2E8\uACC4\uB97C \uD558\uB098 \uC774\uC0C1 \uB123\uC5B4 \uC8FC\uC138\uC694." };
+    var \uC815\uB9AC2 = \uD2C0\uB2E8\uACC4\uC815\uB9AC_(\uB2E8\uACC4);
+    if (!\uC815\uB9AC2.length) return { ok: false, \uBA54\uC2DC\uC9C0: "\uB2E8\uACC4\uB97C \uD558\uB098 \uC774\uC0C1 \uB123\uC5B4 \uC8FC\uC138\uC694." };
     var sh = \uC218\uC5C5\uD2C0\uC2DC\uD2B8_();
     var \uC788\uB358 = null;
     \uC218\uC5C5\uD2C0\uC77D\uAE30_().forEach(function(t) {
       if (t.\uC774\uB984 === \uC774\uB984) \uC788\uB358 = t;
     });
-    var \uC904 = [[\uC774\uB984, JSON.stringify(\uC815\uB9AC), new Date2()]];
+    var \uC904 = [[\uC774\uB984, JSON.stringify(\uC815\uB9AC2), new Date2()]];
     if (\uC788\uB358) sh.getRange(\uC788\uB358.\uD589, 1, 1, 3).setValues(\uC904);
     else sh.getRange(sh.getLastRow() + 1, 1, 1, 3).setValues(\uC904);
     return \uC218\uC5C5\uD2C0\uBAA9\uB85D(\uBE44\uBC88);
@@ -6837,29 +6919,29 @@ function createLegacyEngine(dependencies) {
     } catch (e) {
       return { ok: false, \uBA54\uC2DC\uC9C0: "\uC7A0\uC2DC \uD6C4 \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694" };
     }
-    var \uC815\uB9AC = [];
+    var \uC815\uB9AC2 = [];
     try {
       var \uBCF8\uAC83 = {};
       (\uD589\uB4E4 || []).forEach(function(r) {
         var n = r && typeof r === "object" ? \uC219\uC81C\uC904\uCC3E\uAE30_(sh, r.\uD589, r.\uB0B8\uB54C) : \uC219\uC81C\uC904\uCC3E\uAE30_(sh, r, 0);
         if (n && !\uBCF8\uAC83[n]) {
           \uBCF8\uAC83[n] = 1;
-          \uC815\uB9AC.push(n);
+          \uC815\uB9AC2.push(n);
         }
       });
-      \uC815\uB9AC.sort(function(a, b) {
+      \uC815\uB9AC2.sort(function(a, b) {
         return b - a;
       });
-      \uBB36\uC74C\uC904\uB4E4_(\uC815\uB9AC).forEach(function(m) {
+      \uBB36\uC74C\uC904\uB4E4_(\uC815\uB9AC2).forEach(function(m) {
         sh.deleteRows(m.\uC2DC\uC791, m.\uAC1C\uC218);
       });
     } finally {
       lock.releaseLock();
     }
-    \uC815\uB9AC.sort(function(a, b) {
+    \uC815\uB9AC2.sort(function(a, b) {
       return a - b;
     });
-    var \uB2F5 = { ok: true, \uAC1C\uC218: \uC815\uB9AC.length, \uC9C0\uC6B4\uD589: \uC815\uB9AC };
+    var \uB2F5 = { ok: true, \uAC1C\uC218: \uC815\uB9AC2.length, \uC9C0\uC6B4\uD589: \uC815\uB9AC2 };
     if (!\uBC14\uB010\uC904\uB9CC) \uB2F5.\uC219\uC81C\uBAA9\uB85D = \uC804\uCCB4\uC219\uC81C();
     return \uB2F5;
   }
@@ -7226,6 +7308,33 @@ function createLegacyEngine(dependencies) {
     });
     sh.getRange(sh.getLastRow() + 1, 1, \uAC12.length, \uD3ED2).setValues(\uAC12);
     return { ok: true, \uAC1C\uC218: \uD56D\uBAA9.length, \uADF8\uB9BC\uC218, \uB2E8\uC5B4\uC7A5\uBAA9\uB85D: \uB2E8\uC5B4\uC7A5\uBAA9\uB85D() };
+  }
+  var \uD574\uBC95\uB2E8\uC5B4\uC7A5\uBA38\uB9AC_ = "\uD574\uBC95 ";
+  function \uD574\uBC95\uB2E8\uC5B4\uC7A5\uB123\uAE30(\uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30) {
+    return \uBA38\uB9AC\uB2E8\uC5B4\uC7A5\uB123\uAE30_(\uD574\uBC95\uB2E8\uC5B4\uC7A5\uBA38\uB9AC_, \uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30);
+  }
+  var \uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uBA38\uB9AC_ = "\uCCB4\uD5D8 ";
+  function \uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uB123\uAE30(\uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30) {
+    return \uBA38\uB9AC\uB2E8\uC5B4\uC7A5\uB123\uAE30_(\uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uBA38\uB9AC_, \uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30);
+  }
+  function \uBA38\uB9AC\uB2E8\uC5B4\uC7A5\uB123\uAE30_(\uBA38\uB9AC, \uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30) {
+    if (!\uC120\uC0DD\uB2D8\uD655\uC778_(\uBE44\uBC88)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uBE44\uBC00\uBC88\uD638\uAC00 \uB2E4\uB985\uB2C8\uB2E4." };
+    var \uC774\uB984 = s_(\uB2E8\uC5B4\uC7A5);
+    if (\uC774\uB984.indexOf(\uBA38\uB9AC) !== 0) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC774\uB984\uC774 \u300C" + \uBA38\uB9AC + "\u300D \uC73C\uB85C \uC2DC\uC791\uD558\uB294 \uB2E8\uC5B4\uC7A5\uB9CC \uB123\uC744 \uC218 \uC788\uC5B4\uC694: " + \uC774\uB984 };
+    var b = \uB2E8\uC5B4\uC7A5\uCC3E\uAE30_(\uC774\uB984);
+    if (b && s_(b.\uC885\uB958)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uAC19\uC740 \uC774\uB984\uC758 \u300C" + b.\uC885\uB958 + "\u300D \uB2E8\uC5B4\uC7A5\uC774 \uC788\uC5B4 \uBC14\uAFC0 \uC218 \uC5C6\uC5B4\uC694: " + \uC774\uB984 };
+    var \uD06C\uAE30 = null;
+    if (\uB808\uC2A8\uD06C\uAE30 !== void 0 && \uB808\uC2A8\uD06C\uAE30 !== null && s_(\uB808\uC2A8\uD06C\uAE30) !== "") {
+      \uD06C\uAE30 = Number(\uB808\uC2A8\uD06C\uAE30);
+      if (!(\uD06C\uAE30 >= 1 && \uD06C\uAE30 <= 500)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uB808\uC2A8\uC740 1~500 \uC0AC\uC774\uB85C \uC815\uD574 \uC8FC\uC138\uC694." };
+    }
+    var r = \uB2E8\uC5B4\uBD99\uC5EC\uB123\uAE30(\uBE44\uBC88, \uC774\uB984, \uBCF8\uBB38, true, "");
+    if (!r || !r.ok) return { ok: false, \uBA54\uC2DC\uC9C0: s_(r && r.\uBA54\uC2DC\uC9C0) || "\uB2E8\uC5B4\uC7A5\uC744 \uB123\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4." };
+    if (\uD06C\uAE30 !== null) {
+      var k = \uB808\uC2A8\uD06C\uAE30\uC800\uC7A5(\uBE44\uBC88, \uC774\uB984, \uD06C\uAE30);
+      if (!k || !k.ok) return { ok: false, \uBA54\uC2DC\uC9C0: s_(k && k.\uBA54\uC2DC\uC9C0) || "\uB808\uC2A8 \uBB36\uC74C\uC744 \uB9DE\uCD94\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4." };
+    }
+    return { ok: true, \uAC1C\uC218: r.\uAC1C\uC218, \uC0C8\uB85C\uB9CC\uB4E6: !b };
   }
   function \uB2E8\uC5B4\uBAA9\uB85D(\uBE44\uBC88, \uB2E8\uC5B4\uC7A5) {
     if (!\uC120\uC0DD\uB2D8\uD655\uC778_(\uBE44\uBC88)) return { ok: false };
@@ -7899,6 +8008,13 @@ function createLegacyEngine(dependencies) {
     writeNoticeLog(rows) {
       return \uC54C\uB9BC\uAE30\uB85D\uC4F0\uAE30_(rows);
     },
+    assistant(name, args = []) {
+      if (!["\uC120\uC0DD\uB2D8\uAE30\uBCF8", "\uC120\uC0DD\uB2D8\uAE30\uB85D", "\uCCB4\uD06C\uC790\uB8CC", "\uC219\uC81C\uC608\uC57D\uBAA9\uB85D", "\uB2E4\uC74C\uC219\uC81C\uBF51\uAE30", "\uC9C4\uB3C4\uC219\uC81C\uB0B4\uAE30", "\uBA85\uB2E8\uAC00\uC838\uC624\uAE30", "\uAD50\uC7AC\uC77C\uAD04", "\uD574\uBC95\uB2E8\uC5B4\uC7A5\uB123\uAE30", "\uC624\uB798\uB41C\uAE30\uB85D\uC815\uB9ACAPI", "\uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uB123\uAE30"].includes(name) || !Object.prototype.hasOwnProperty.call(\uC5F4\uB9B0\uAE30\uB2A5_, name)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uBE44\uC11C\uAC00 \uBD80\uB97C \uC218 \uC5C6\uB294 \uAE30\uB2A5\uC785\uB2C8\uB2E4: " + name };
+      \uC77D\uC740\uAC83_ = null;
+      const result = \uC5F4\uB9B0\uAE30\uB2A5_[name].apply(null, [setting_("\uC120\uC0DD\uB2D8\uBE44\uBC00\uBC88\uD638", "1234")].concat(Array.isArray(args) ? args : []));
+      \uB2F4\uC740\uAC83\uBC84\uB9AC\uAE30_(name);
+      return result;
+    },
     names: Object.keys(\uC5F4\uB9B0\uAE30\uB2A5_)
   };
 }
@@ -8121,7 +8237,8 @@ function \uAC12\uB9DE\uCD94\uAE30(\uC61B\uAC12, \uC0C8\uAC12, \uBA38\uB9AC = "")
   if (typeof \uC61B\uAC12 === "boolean" && /^(true|false)$/i.test(\uAE00)) return /^true$/i.test(\uAE00);
   return \uAE00;
 }
-function \uD45C\uCC3E\uAE30(store, \uC774\uB984) {
+function \uD45C\uCC3E\uAE30(store, \uC774\uB984, \uB354\uC5F4\uD45C = []) {
+  if (\uB354\uC5F4\uD45C.includes(\uC774\uB984) && store.getSheetByName(\uC774\uB984)) return store.getSheetByName(\uC774\uB984);
   if (!\uACE0\uCE60\uC218\uC788\uB098(store, \uC774\uB984)) throw new Error("\uACE0\uCE60 \uC218 \uC5C6\uB294 \uD45C\uC608\uC694: " + \uC774\uB984);
   return store.getSheetByName(\uC774\uB984);
 }
@@ -8147,8 +8264,8 @@ function \uD734\uC9C0\uD1B5(store) {
   }
   return sheet;
 }
-function \uC904\uC9C0\uC6B0\uAE30(store, { \uD45C, \uC904\uB4E4 } = {}, { \uC9C0\uAE08 = Date.now(), \uB204\uAC00 = "\uC120\uC0DD\uB2D8", \uBC88\uD638 } = {}) {
-  const sheet = \uD45C\uCC3E\uAE30(store, \uD45C);
+function \uC904\uC9C0\uC6B0\uAE30(store, { \uD45C, \uC904\uB4E4 } = {}, { \uC9C0\uAE08 = Date.now(), \uB204\uAC00 = "\uC120\uC0DD\uB2D8", \uBC88\uD638, \uB354\uC5F4\uD45C = [] } = {}) {
+  const sheet = \uD45C\uCC3E\uAE30(store, \uD45C, \uB354\uC5F4\uD45C);
   if (!Array.isArray(\uC904\uB4E4) || !\uC904\uB4E4.length) throw new Error("\uC9C0\uC6B8 \uC904\uC744 \uACE8\uB77C \uC8FC\uC138\uC694.");
   const \uD589\uB4E4 = \uC904\uB4E4.map((j) => j.\uD589);
   if (!\uD589\uB4E4.every(\uD589\uB9DE\uB098) || new Set(\uD589\uB4E4).size !== \uD589\uB4E4.length) throw new Error("\uC9C0\uC6B8 \uC904\uC774 \uB9DE\uC9C0 \uC54A\uC544\uC694.");
@@ -8246,6 +8363,146 @@ function \uD734\uC9C0\uD1B5\uACF5\uAC1C(table) {
   return { ...table, cells };
 }
 
+// services/assistant-tables.mjs
+var \uCD5C\uB300\uC904 = 300;
+var \uD558\uB8E82 = 864e5;
+var \uC11C\uC6B8\uAE00 = (d) => new Date(d.getTime() + 9 * 36e5).toISOString().slice(0, 10);
+function \uB0A0\uC9DC\uAE00(v) {
+  if (v instanceof Date) return isNaN(v) ? "" : \uC11C\uC6B8\uAE00(v);
+  const d = \uC11C\uC6B8\uB0A0\uC9DC(String(v ?? "").trim());
+  return d ? \uC11C\uC6B8\uAE00(d) : "";
+}
+function \uD655\uC778\uAC12\uB9CC\uB4E4\uAE30(\uC904\uB4E4, \uB05D\uD589 = 0) {
+  const \uAE00 = pack([\uB05D\uD589, \uC904\uB4E4.map((j) => j.\uD560\uC77C ? [j.\uD589, j.\uC804\uC904, j.\uD560\uC77C] : [j.\uD589, j.\uC804\uC904])]);
+  let a = 2166136261, b = 16777619 ^ \uAE00.length;
+  for (let i = 0; i < \uAE00.length; i++) {
+    const c = \uAE00.charCodeAt(i);
+    a = Math.imul(a ^ c, 16777619) >>> 0;
+    b = Math.imul(b ^ c, 1540483477) >>> 0;
+  }
+  return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
+}
+function \uACE0\uB974\uAE30(store, \uD45C, \uB9DE\uB098) {
+  const sheet = store.getSheetByName(\uD45C);
+  if (!sheet) return { \uB05D: 0, \uACE0\uB978: [] };
+  const \uB05D = sheet.getLastRow(), \uB108\uBE44 = Math.max(1, sheet.getLastColumn());
+  if (\uB05D < 2) return { \uB05D, \uACE0\uB978: [] };
+  return { \uB05D, \uACE0\uB978: sheet.getRange(2, 1, \uB05D - 1, \uB108\uBE44).getValues().map((\uC904, i) => ({ \uD589: i + 2, \uC804\uC904: \uC904 })).filter((j) => \uB9DE\uB098(j.\uC804\uC904, j.\uD589)) };
+}
+function \uC815\uB9AC(store, \uD45C, \uACE8\uB77C, \uBCF4\uC77C\uAF34, \uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12, how) {
+  const { \uB05D, \uACE0\uB978 } = \uACE0\uB974\uAE30(store, \uD45C, \uACE8\uB77C);
+  const \uAC12 = \uD655\uC778\uAC12\uB9CC\uB4E4\uAE30(\uACE0\uB978, \uB05D);
+  if (\uACE0\uB978.length > \uCD5C\uB300\uC904) return { ok: false, \uAC1C\uC218: \uACE0\uB978.length, \uBA54\uC2DC\uC9C0: "\uB108\uBB34 \uB9CE\uC544\uC694 \u2014 \uD55C \uBC88\uC5D0 " + \uCD5C\uB300\uC904 + "\uC904\uAE4C\uC9C0\uB9CC \uC9C0\uC6B8 \uC218 \uC788\uC5B4\uC694 (" + \uACE0\uB978.length + "\uC904)." };
+  if (!\uC9C0\uC6B8\uAE4C) return { ok: true, \uAC1C\uC218: \uACE0\uB978.length, \uC904\uB4E4: \uACE0\uB978.map((j) => ({ \uD589: j.\uD589, ...\uBCF4\uC77C\uAF34(j.\uC804\uC904) })), \uD655\uC778\uAC12: \uAC12 };
+  if (String(\uD655\uC778\uAC12 ?? "") !== \uAC12) return { ok: false, \uBA54\uC2DC\uC9C0: "\uADF8 \uC0AC\uC774 " + \uD45C + " \uD45C\uAC00 \uBC14\uB00C\uC5C8\uC5B4\uC694. \uB2E4\uC2DC \uBCF4\uC5EC \uB4DC\uB9B4\uAC8C\uC694." };
+  if (!\uACE0\uB978.length) return { ok: true, \uAC1C\uC218: 0, \uC9C0\uC6B4: [] };
+  const \uB2F5 = \uC904\uC9C0\uC6B0\uAE30(store, { \uD45C, \uC904\uB4E4: \uACE0\uB978 }, { ...how, \uB204\uAC00: "\uBE44\uC11C", \uB354\uC5F4\uD45C: [\uD45C] });
+  return { ok: true, \uAC1C\uC218: \uB2F5.\uC9C0\uC6B4.length, \uC9C0\uC6B4: \uB2F5.\uC9C0\uC6B4.map((j) => ({ \uD589: j.\uD589, \uBC88\uD638: j.\uBC88\uD638, ...\uBCF4\uC77C\uAF34(j.\uC904) })) };
+}
+function \uC61B\uC219\uC81C\uC815\uB9AC(store, [\uC77C\uC218, \uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12] = [], how = {}) {
+  const n = \uC77C\uC218 === void 0 || \uC77C\uC218 === null || \uC77C\uC218 === "" ? 30 : Number(\uC77C\uC218);
+  if (!(Number.isInteger(n) && n >= 0 && n <= 3650)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC77C\uC218\uB294 0\uC5D0\uC11C 3650 \uC0AC\uC774 \uC815\uC218\uB85C \uC8FC\uC138\uC694." };
+  const \uAE30\uC900 = \uC11C\uC6B8\uAE00(new Date((how.\uC9C0\uAE08 ?? Date.now()) - n * \uD558\uB8E82));
+  const \uBCF4\uC77C\uAF34 = (\uC904) => ({
+    \uB9C8\uAC10\uC77C: \uB0A0\uC9DC\uAE00(\uC904[5]),
+    \uB2E8\uC5B4\uC7A5: String(\uC904[1] ?? ""),
+    \uBC94\uC704: \uC904[2] === "" && \uC904[3] === "" ? "" : \uC904[2] + "~" + \uC904[3],
+    \uC885\uB958: String(\uC904[8] ?? ""),
+    \uD559\uC0DD: String(\uC904[7] ?? "")
+  });
+  return \uC815\uB9AC(store, "\uC219\uC81C", (\uC904) => {
+    const d = \uB0A0\uC9DC\uAE00(\uC904[5]);
+    return !!d && d < \uAE30\uC900;
+  }, \uBCF4\uC77C\uAF34, !!\uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12, how);
+}
+function \uC219\uC81C\uC608\uC57D\uC815\uB9AC(store, [\uBC94\uC704, \uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12] = [], how = {}) {
+  if (\uBC94\uC704 !== "\uC804\uBD80" && \uBC94\uC704 !== "\uBCF4\uB0B8\uAC83") return { ok: false, \uBA54\uC2DC\uC9C0: "\uBC94\uC704\uB294 \u300C\uC804\uBD80\u300D \uB098 \u300C\uBCF4\uB0B8\uAC83\u300D \uC73C\uB85C \uC8FC\uC138\uC694." };
+  const \uCC3C\uB2E4 = (v) => v instanceof Date || String(v ?? "").trim() !== "";
+  const \uAE00 = (v) => v instanceof Date ? \uB0A0\uC9DC\uAE00(v) : String(v ?? "");
+  const \uBCF4\uC77C\uAF34 = (\uC904) => ({ \uB0A0\uC9DC: \uAE00(\uC904[1]), \uC2DC\uAC01: \uAE00(\uC904[2]), \uC694\uC57D: String(\uC904[3] ?? ""), \uBCF4\uB0B8\uB54C: v\uBCF4\uB0B8(\uC904[6]), \uBB36\uC74C: String(\uC904[8] ?? "") });
+  const v\uBCF4\uB0B8 = (v) => v instanceof Date ? new Date(v.getTime() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ") : String(v ?? "");
+  return \uC815\uB9AC(store, "\uC219\uC81C\uC608\uC57D", \uBC94\uC704 === "\uC804\uBD80" ? (\uC904) => \uC904.some(\uCC3C\uB2E4) : (\uC904) => \uCC3C\uB2E4(\uC904[6]), \uBCF4\uC77C\uAF34, !!\uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12, how);
+}
+var \uACE0\uB974\uB77C = { ok: false, \uBA54\uC2DC\uC9C0: "\uBB34\uC5C7\uC744 \uC9C0\uC6B8\uC9C0 \uACE8\uB77C \uC8FC\uC138\uC694." };
+var \uBCF4\uD1B5 = (v) => v !== void 0 && v !== null && String(v).trim() !== "";
+var \uD589\uB4E4\uB9DE\uB098 = (\uD589\uB4E4) => Array.isArray(\uD589\uB4E4) && \uD589\uB4E4.length > 0 && \uD589\uB4E4.every((n) => Number.isInteger(n) && n >= 2);
+var \uC774\uB984\uB4E4\uD480\uAE30 = (v) => [...new Set(String(v ?? "").split(/\s*[,|]\s*/).map((x) => x.trim()).filter(Boolean))];
+var \uC219\uC81C\uBCF4\uC77C\uAF34 = (\uC904) => ({
+  \uB9C8\uAC10\uC77C: \uB0A0\uC9DC\uAE00(\uC904[5]),
+  \uB2E8\uC5B4\uC7A5: String(\uC904[1] ?? ""),
+  \uBC94\uC704: \uC904[2] === "" && \uC904[3] === "" ? "" : \uC904[2] + "~" + \uC904[3],
+  \uC885\uB958: String(\uC904[8] ?? ""),
+  \uD559\uC0DD: String(\uC904[7] ?? "")
+});
+var \uBABB\uBE8C = "\uAD50\uC7AC\uB85C \uB098\uAC04 \uC219\uC81C\uB77C \uD55C \uC544\uC774\uB9CC \uBE84 \uC218 \uC5C6\uC5B4\uC694 \u2014 \uC120\uC0DD\uB2D8 \uD654\uBA74\uC5D0\uC11C";
+function \uC219\uC81C\uC9C0\uC6B0\uAE30(store, [\uACE8\uB77C, \uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12] = [], how = {}) {
+  if (!\uACE8\uB77C || typeof \uACE8\uB77C !== "object" || Array.isArray(\uACE8\uB77C)) return \uACE0\uB974\uB77C;
+  const \uD589\uC73C\uB85C = \uACE8\uB77C.\uD589\uB4E4 !== void 0;
+  let \uB9DE\uB098;
+  const \uD559\uC0DD = \uBCF4\uD1B5(\uACE8\uB77C.\uD559\uC0DD) ? String(\uACE8\uB77C.\uD559\uC0DD).trim() : "";
+  if (\uD589\uC73C\uB85C) {
+    if (!\uD589\uB4E4\uB9DE\uB098(\uACE8\uB77C.\uD589\uB4E4)) return \uACE0\uB974\uB77C;
+    const \uACE0\uB978\uD589 = new Set(\uACE8\uB77C.\uD589\uB4E4);
+    \uB9DE\uB098 = (\uC904, \uD589) => \uACE0\uB978\uD589.has(\uD589);
+  } else {
+    if (!\uD559\uC0DD && !\uBCF4\uD1B5(\uACE8\uB77C.\uB2E8\uC5B4\uC7A5) && !\uBCF4\uD1B5(\uACE8\uB77C.\uB9C8\uAC10\uC77C)) return \uACE0\uB974\uB77C;
+    const \uB9C8\uAC10 = \uBCF4\uD1B5(\uACE8\uB77C.\uB9C8\uAC10\uC77C) ? \uB0A0\uC9DC\uAE00(\uACE8\uB77C.\uB9C8\uAC10\uC77C) : "";
+    if (\uBCF4\uD1B5(\uACE8\uB77C.\uB9C8\uAC10\uC77C) && !\uB9C8\uAC10) return { ok: false, \uBA54\uC2DC\uC9C0: "\uB9C8\uAC10\uC77C\uC744 \uB0A0\uC9DC\uB85C \uC8FC\uC138\uC694." };
+    const \uC218 = (k) => \uBCF4\uD1B5(\uACE8\uB77C[k]) ? Number(\uACE8\uB77C[k]) : null;
+    const \uC2DC\uC791 = \uC218("\uC2DC\uC791"), \uB05D = \uC218("\uB05D");
+    if ([\uC2DC\uC791, \uB05D].some((n) => n !== null && !Number.isFinite(n))) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC2DC\uC791 \xB7 \uB05D\uC740 \uC22B\uC790\uB85C \uC8FC\uC138\uC694." };
+    \uB9DE\uB098 = (\uC904) => (!\uD559\uC0DD || \uC904[7] === "" || \uC904[7] == null || \uC774\uB984\uB4E4\uD480\uAE30(\uC904[7]).includes(\uD559\uC0DD)) && (!\uBCF4\uD1B5(\uACE8\uB77C.\uB2E8\uC5B4\uC7A5) || String(\uC904[1] ?? "").trim() === String(\uACE8\uB77C.\uB2E8\uC5B4\uC7A5).trim()) && (!\uB9C8\uAC10 || \uB0A0\uC9DC\uAE00(\uC904[5]) === \uB9C8\uAC10) && (\uC2DC\uC791 === null || Number(\uC904[2]) === \uC2DC\uC791) && (\uB05D === null || Number(\uC904[3]) === \uB05D) && (!\uBCF4\uD1B5(\uACE8\uB77C.\uC885\uB958) || String(\uC904[8] ?? "").trim() === String(\uACE8\uB77C.\uC885\uB958).trim());
+  }
+  const sheet = store.getSheetByName("\uC219\uC81C");
+  const \uB05D\uD589 = sheet ? sheet.getLastRow() : 0, \uB108\uBE44 = sheet ? Math.max(1, sheet.getLastColumn()) : 1;
+  const \uC904\uB4E4 = \uB05D\uD589 < 2 ? [] : sheet.getRange(2, 1, \uB05D\uD589 - 1, \uB108\uBE44).getValues().map((\uC904, i) => ({ \uD589: i + 2, \uC804\uC904: \uC904 }));
+  const \uACE0\uB978 = \uC904\uB4E4.filter((j) => \uB9DE\uB098(j.\uC804\uC904, j.\uD589)).map((j) => {
+    const \uC774\uB984\uB4E4 = \uC774\uB984\uB4E4\uD480\uAE30(j.\uC804\uC904[7]);
+    const \uD560\uC77C = !\uD559\uC0DD ? "\uC9C0\uC6C0" : !\uC774\uB984\uB4E4.length ? "\uBABB\uD568" : \uC774\uB984\uB4E4.length === 1 && \uC774\uB984\uB4E4[0] === \uD559\uC0DD ? "\uC9C0\uC6C0" : \uC774\uB984\uB4E4.includes(\uD559\uC0DD) ? "\uC774\uB984\uBE8C" : "\uBABB\uD568";
+    return { ...j, \uD560\uC77C, \uC774\uB984\uB4E4 };
+  });
+  if (\uACE0\uB978.length > \uCD5C\uB300\uC904) return { ok: false, \uAC1C\uC218: \uACE0\uB978.length, \uBA54\uC2DC\uC9C0: "\uB108\uBB34 \uB9CE\uC544\uC694 \u2014 \uD55C \uBC88\uC5D0 " + \uCD5C\uB300\uC904 + "\uC904\uAE4C\uC9C0\uB9CC \uC9C0\uC6B8 \uC218 \uC788\uC5B4\uC694 (" + \uACE0\uB978.length + "\uC904)." };
+  const \uAC12 = \uD655\uC778\uAC12\uB9CC\uB4E4\uAE30(\uACE0\uB978, \uB05D\uD589);
+  if (!\uC9C0\uC6B8\uAE4C) return { ok: true, \uAC1C\uC218: \uACE0\uB978.length, \uC904\uB4E4: \uACE0\uB978.map((j) => ({
+    \uD589: j.\uD589,
+    \uD560\uC77C: j.\uD560\uC77C,
+    ...j.\uD560\uC77C === "\uBABB\uD568" ? { \uAE4C\uB2ED: \uBABB\uBE8C } : {},
+    ...\uC219\uC81C\uBCF4\uC77C\uAF34(j.\uC804\uC904),
+    \uAD50\uC7AC\uB85C\uBC1B\uC74C: !j.\uC774\uB984\uB4E4.length
+  })), \uD655\uC778\uAC12: \uAC12 };
+  if (String(\uD655\uC778\uAC12 ?? "") !== \uAC12) return { ok: false, \uBA54\uC2DC\uC9C0: "\uADF8 \uC0AC\uC774 \uC219\uC81C \uD45C\uAC00 \uBC14\uB00C\uC5C8\uC5B4\uC694. \uB2E4\uC2DC \uBCF4\uC5EC \uB4DC\uB9B4\uAC8C\uC694." };
+  const \uBABB\uD55C = \uACE0\uB978.filter((j) => j.\uD560\uC77C === "\uBABB\uD568").map((j) => ({ \uD589: j.\uD589, \uAE4C\uB2ED: \uBABB\uBE8C }));
+  const \uC774\uB984\uBE80 = \uACE0\uB978.filter((j) => j.\uD560\uC77C === "\uC774\uB984\uBE8C").map((j) => {
+    const \uB2F5 = \uCE78\uACE0\uCE58\uAE30(store, { \uD45C: "\uC219\uC81C", \uD589: j.\uD589, \uC5F4: 8, \uC804\uC904: j.\uC804\uC904, \uAC12: j.\uC774\uB984\uB4E4.filter((n) => n !== \uD559\uC0DD).join(", ") });
+    return { \uD589: j.\uD589, \uC804: String(\uB2F5.\uC804 ?? ""), \uD559\uC0DD: String(\uB2F5.\uD6C4 ?? "") };
+  });
+  const \uC9C0\uC6B8 = \uACE0\uB978.filter((j) => j.\uD560\uC77C === "\uC9C0\uC6C0");
+  const \uC9C0\uC6B4 = \uC9C0\uC6B8.length ? \uC904\uC9C0\uC6B0\uAE30(store, { \uD45C: "\uC219\uC81C", \uC904\uB4E4: \uC9C0\uC6B8 }, { ...how, \uB204\uAC00: "\uBE44\uC11C", \uB354\uC5F4\uD45C: ["\uC219\uC81C"] }).\uC9C0\uC6B4.map((j) => ({ \uD589: j.\uD589, \uBC88\uD638: j.\uBC88\uD638, ...\uC219\uC81C\uBCF4\uC77C\uAF34(j.\uC904) })) : [];
+  return { ok: true, \uAC1C\uC218: \uC9C0\uC6B4.length + \uC774\uB984\uBE80.length, \uC9C0\uC6B4, \uC774\uB984\uBE80, \uBABB\uD55C };
+}
+function \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30(store, [\uACE8\uB77C, \uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12] = [], how = {}) {
+  if (!\uACE8\uB77C || typeof \uACE8\uB77C !== "object" || Array.isArray(\uACE8\uB77C)) return \uACE0\uB974\uB77C;
+  const \uCC3C\uB2E4 = (v) => v instanceof Date || String(v ?? "").trim() !== "";
+  const \uAE00 = (v) => v instanceof Date ? \uB0A0\uC9DC\uAE00(v) : String(v ?? "").trim();
+  let \uB9DE\uB098;
+  if (\uACE8\uB77C.\uD589\uB4E4 !== void 0) {
+    if (!\uD589\uB4E4\uB9DE\uB098(\uACE8\uB77C.\uD589\uB4E4)) return \uACE0\uB974\uB77C;
+    const \uACE0\uB978\uD589 = new Set(\uACE8\uB77C.\uD589\uB4E4);
+    \uB9DE\uB098 = (\uC904, \uD589) => \uACE0\uB978\uD589.has(\uD589) && \uC904.some(\uCC3C\uB2E4);
+  } else if (\uBCF4\uD1B5(\uACE8\uB77C.\uBB36\uC74C)) {
+    const \uBB36\uC74C = String(\uACE8\uB77C.\uBB36\uC74C).trim();
+    \uB9DE\uB098 = (\uC904) => String(\uC904[8] ?? "").trim() === \uBB36\uC74C;
+  } else if (\uBCF4\uD1B5(\uACE8\uB77C.\uB0A0\uC9DC)) {
+    const \uB0A0 = \uB0A0\uC9DC\uAE00(\uACE8\uB77C.\uB0A0\uC9DC);
+    if (!\uB0A0) return { ok: false, \uBA54\uC2DC\uC9C0: "\uB0A0\uC9DC\uB97C \uB0A0\uC9DC\uB85C \uC8FC\uC138\uC694." };
+    \uB9DE\uB098 = (\uC904) => (\uAE00(\uC904[1]) === \uB0A0 || \uB0A0\uC9DC\uAE00(\uC904[1]) === \uB0A0) && (!\uACE8\uB77C.\uBCF4\uB0B8\uAC83\uB9CC || \uCC3C\uB2E4(\uC904[6]));
+  } else return \uACE0\uB974\uB77C;
+  const \uBCF4\uC77C\uAF34 = (\uC904) => ({ \uB0A0\uC9DC: \uAE00(\uC904[1]), \uC2DC\uAC01: \uAE00(\uC904[2]), \uC694\uC57D: String(\uC904[3] ?? ""), \uBCF4\uB0B8\uB54C: v\uBCF4\uB0B8(\uC904[6]), \uBB36\uC74C: String(\uC904[8] ?? "") });
+  const v\uBCF4\uB0B8 = (v) => v instanceof Date ? new Date(v.getTime() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ") : String(v ?? "");
+  return \uC815\uB9AC(store, "\uC219\uC81C\uC608\uC57D", \uB9DE\uB098, \uBCF4\uC77C\uAF34, !!\uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12, how);
+}
+var \uBE44\uC11C\uD45C\uD568\uC218 = { \uC61B\uC219\uC81C\uC815\uB9AC, \uC219\uC81C\uC608\uC57D\uC815\uB9AC, \uC219\uC81C\uC9C0\uC6B0\uAE30, \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30 };
+
 // services/firestore-repository.mjs
 var digest = async (text) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))), (b) => b.toString(16).padStart(2, "0")).join("");
 var jsonResult = (result) => result === void 0 ? void 0 : JSON.parse(JSON.stringify(result));
@@ -8286,10 +8543,20 @@ var \uB2E4\uB9AC\uD568\uC218 = {
   __\uC608\uC57D\uC219\uC81C: (engine, args) => engine.scheduledHomework(args[0]),
   __\uC8FD\uC740\uAD6C\uB3C5\uC9C0\uC6B0\uAE30: (engine, args) => engine.dropDeadPushes(args[0]),
   __\uC54C\uB9BC\uAC70\uB9AC: (engine, args) => engine.noticeTargets(args[0], args[1], args[2], args[3]),
-  __\uC54C\uB9BC\uAE30\uB85D\uC4F0\uAE30: (engine, args) => engine.writeNoticeLog(args[0])
+  __\uC54C\uB9BC\uAE30\uB85D\uC4F0\uAE30: (engine, args) => engine.writeNoticeLog(args[0]),
+  __\uBE44\uC11C: (engine, args) => engine.assistant(String(args[0] ?? ""), Array.isArray(args[1]) ? args[1] : [])
 };
-var \uB2E4\uB9AC\uB9CC = ["__\uC608\uC57D\uC54C\uB9BC", "__\uC608\uC57D\uC219\uC81C", "__\uC8FD\uC740\uAD6C\uB3C5\uC9C0\uC6B0\uAE30", "__\uC54C\uB9BC\uAC70\uB9AC", "__\uC54C\uB9BC\uAE30\uB85D\uC4F0\uAE30"];
+var \uB2E4\uB9AC\uB9CC = ["__\uC608\uC57D\uC54C\uB9BC", "__\uC608\uC57D\uC219\uC81C", "__\uC8FD\uC740\uAD6C\uB3C5\uC9C0\uC6B0\uAE30", "__\uC54C\uB9BC\uAC70\uB9AC", "__\uC54C\uB9BC\uAE30\uB85D\uC4F0\uAE30", "__\uBE44\uC11C"];
 var \uC801\uC744\uB2F5 = (fn, answer) => ["__\uC608\uC57D\uC54C\uB9BC", "__\uC608\uC57D\uC219\uC81C", "__\uC54C\uB9BC\uAC70\uB9AC"].includes(fn) && answer && answer.\uD478\uC2DC\uBE44\uBC00\uD0A4 ? { ...answer, \uD478\uC2DC\uBE44\uBC00\uD0A4: "(\uBE8C)" } : answer;
+var \uBE44\uC11C\uD45C\uD558\uAE30 = (\uC77C, store, args, how) => {
+  try {
+    return \uC77C(store, Array.isArray(args[1]) ? args[1] : [], how);
+  } catch (e) {
+    if (e instanceof Error && !e.code?.startsWith?.("permission")) return { ok: false, \uCDA9\uB3CC: e.code === "\uCDA9\uB3CC", \uBA54\uC2DC\uC9C0: e.message };
+    throw e;
+  }
+};
+var \uBE44\uC11C\uD45C\uC774\uB984 = { \uC61B\uC219\uC81C\uC815\uB9AC: "\uC219\uC81C", \uC219\uC81C\uC608\uC57D\uC815\uB9AC: "\uC219\uC81C\uC608\uC57D", \uC219\uC81C\uC9C0\uC6B0\uAE30: "\uC219\uC81C", \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30: "\uC219\uC81C\uC608\uC57D" };
 var \uC790\uB8CC\uD558\uAE30 = (\uC77C, store, args, how) => {
   try {
     return { ok: true, \uC790\uB8CC: pack(\uC77C(store, args[0] ?? {}, how)) };
@@ -8315,12 +8582,13 @@ var FirestoreRepository = class {
     if (!d.exists()) throw new Error("\uC790\uB8CC \uC774\uAD00 \uC900\uBE44\uAC00 \uB05D\uB098\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4.");
     return d.data();
   }
-  async load(catalog, reader, { publicOnly = false, fresh = false, also = [] } = {}) {
+  async load(catalog, reader, { publicOnly = false, fresh = false, also = [], only = null } = {}) {
     const role = this.identity.role;
     const appends = /* @__PURE__ */ new Map();
     const tables = await Promise.all(catalog.tables.map(async (meta) => {
       const isPublic = ["\uD559\uC0DD", "\uC124\uC815", "\uB2E8\uC5B4\uC7A5\uBAA9\uB85D", "\uACF5\uC9C0"].includes(meta.name) || meta.name.startsWith("\uB2E8\uC5B4_");
       if (publicOnly && !isPublic && !also.includes(meta.name)) return null;
+      if (only && !only(meta.name)) return null;
       const id = sheetId(meta.name), version = meta.version;
       const fetchData = async (section, expected) => {
         const key = section + "/" + id;
@@ -8470,12 +8738,14 @@ var FirestoreRepository = class {
     if (fn === "\uD559\uBD80\uBAA8\uBCF4\uAE30") {
       if (!await this.parentLogin(args[0])) return { ok: false, \uBA54\uC2DC\uC9C0: "\uB9C1\uD06C\uAC00 \uB9DE\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uC120\uC0DD\uB2D8\uAED8 \uBB38\uC758\uD574 \uC8FC\uC138\uC694." };
     }
-    const \uC790\uB8CC\uC77C = \uC790\uB8CC\uD568\uC218[fn];
-    if (\uC790\uB8CC\uC77C && this.identity.role !== "teacher") return { ok: false, \uBA54\uC2DC\uC9C0: "\uC120\uC0DD\uB2D8\uB9CC \uD560 \uC218 \uC788\uC5B4\uC694." };
+    const \uBE44\uC11C\uD45C = fn === "__\uBE44\uC11C" && Object.prototype.hasOwnProperty.call(\uBE44\uC11C\uD45C\uD568\uC218, String(args[0] ?? "")) ? String(args[0]) : "";
+    const \uC790\uB8CC\uC77C = \uC790\uB8CC\uD568\uC218[fn] || (\uBE44\uC11C\uD45C ? \uBE44\uC11C\uD45C\uD568\uC218[\uBE44\uC11C\uD45C] : null);
+    if (\uC790\uB8CC\uD568\uC218[fn] && this.identity.role !== "teacher") return { ok: false, \uBA54\uC2DC\uC9C0: "\uC120\uC0DD\uB2D8\uB9CC \uD560 \uC218 \uC788\uC5B4\uC694." };
     if (fn === "__\uC870\uAC01\uD569\uCE58\uAE30" && !privileged(this.identity.role)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC120\uC0DD\uB2D8\uB9CC \uD560 \uC218 \uC788\uC5B4\uC694." };
     if (\uB2E4\uB9AC\uB9CC.includes(fn) && this.identity.role !== "bridge") return { ok: false, \uBA54\uC2DC\uC9C0: "\uC608\uC57D \uC54C\uB9BC \uD568\uC218\uB9CC \uBD80\uB97C \uC218 \uC788\uC5B4\uC694." };
-    const \uB204\uAC00 = "\uC120\uC0DD\uB2D8 \xB7 " + String(this.identity.user?.uid ?? "").slice(0, 6);
-    const publicOnly = ["\uC2DC\uC791\uC815\uBCF4", "\uD478\uC2DC\uACF5\uAC1C\uD0A4", "\uACF5\uC9C0\uAC00\uC838\uC624\uAE30"].includes(fn) && !this.identity.role;
+    const \uB204\uAC00 = \uBE44\uC11C\uD45C ? "\uBE44\uC11C" : "\uC120\uC0DD\uB2D8 \xB7 " + String(this.identity.user?.uid ?? "").slice(0, 6);
+    const \uCCB4\uD5D8\uB2E8\uC5B4 = fn === "\uB2E8\uC5B4\uAC00\uC838\uC624\uAE30" && !this.identity.role && String(args[0] ?? "").startsWith("\uCCB4\uD5D8 ");
+    const publicOnly = (["\uC2DC\uC791\uC815\uBCF4", "\uD478\uC2DC\uACF5\uAC1C\uD0A4", "\uACF5\uC9C0\uAC00\uC838\uC624\uAE30"].includes(fn) || \uCCB4\uD5D8\uB2E8\uC5B4) && !this.identity.role;
     if (\uB2E4\uC2DC\uBCF4\uB0C4 && this.identity.user) {
       const receipt = await getDoc(this.ref(`journal/${requestId}`));
       if (receipt.exists()) return unpack(receipt.data().result);
@@ -8486,7 +8756,7 @@ var FirestoreRepository = class {
       return args[1] ? { ok: true, \uC774\uB984: value.\uC774\uB984, \uC548\uB0B8\uC218: value.\uC548\uB0B8\uC218 } : jsonResult(value);
     }
     if (fn === "\uD478\uC2DC\uC804\uC1A1" || fn === "\uC54C\uB9BC\uBCF4\uB0B4\uAE30") return this.auxiliary(fn, args);
-    const store = await this.load(catalog, (ref) => getDoc(ref), { publicOnly });
+    const store = await this.load(catalog, (ref) => getDoc(ref), { publicOnly, only: \uCCB4\uD5D8\uB2E8\uC5B4 ? ((name) => ["\uB2E8\uC5B4\uC7A5\uBAA9\uB85D", "\uC124\uC815"].includes(name) || name.startsWith("\uB2E8\uC5B4_\uCCB4\uD5D8 ")) : null });
     const started = Date.now();
     const ids = [];
     const imageOperation = ["\uADF8\uB9BC\uC62C\uB9AC\uAE30", "\uADF8\uB9BC\uC5EC\uB7EC\uAC1C"].includes(fn);
@@ -8509,6 +8779,7 @@ var FirestoreRepository = class {
         const i = index++;
         return ids[i] ?? (ids[i] = randomId());
       };
+      if (\uBE44\uC11C\uD45C) return \uBE44\uC11C\uD45C\uD558\uAE30(\uC790\uB8CC\uC77C, current, args, { \uC9C0\uAE08: started, \uBC88\uD638: uuid });
       if (\uC790\uB8CC\uC77C) return \uC790\uB8CC\uD558\uAE30(\uC790\uB8CC\uC77C, current, args, { \uC9C0\uAE08: started, \uB204\uAC00, \uBC88\uD638: uuid });
       if (fn === "__\uC870\uAC01\uD569\uCE58\uAE30") {
         let \uD569\uCE5C = 0;
@@ -8630,7 +8901,7 @@ var FirestoreRepository = class {
           if (/^[0-9a-f]{32,128}$/.test(token) && !nextPaths.has("links/" + token)) transaction.delete(this.ref("links/" + token));
         }
       }
-      transaction.set(this.ref(`journal/${requestId}`), { actor: this.identity.user.uid, fn, result: pack(\uC801\uC744\uB2F5(fn, answer)), changes, at: started, ...\uC790\uB8CC\uC77C ? { \uB204\uAC00, \uD45C: String(args[0]?.\uD45C ?? \uD734\uC9C0\uD1B5\uC774\uB984) } : {} });
+      transaction.set(this.ref(`journal/${requestId}`), { actor: this.identity.user.uid, fn, result: pack(\uC801\uC744\uB2F5(fn, answer)), changes, at: started, ...\uC790\uB8CC\uC77C ? { \uB204\uAC00, \uD45C: \uBE44\uC11C\uD45C ? \uBE44\uC11C\uD45C\uC774\uB984[\uBE44\uC11C\uD45C] : String(args[0]?.\uD45C ?? \uD734\uC9C0\uD1B5\uC774\uB984) } : {} });
       this.cache.clear();
       if (fn === "\uD559\uBD80\uBAA8\uBCF4\uAE30" && !args[1] && answer?.ok) this.parentCache = { token: this.identity.token, revision: currentCatalog.revision, until: started + 6e4, value: answer };
       return answer;
@@ -8816,6 +9087,114 @@ async function sendNoticeWith(repo, { \uC81C\uBAA9 = "", \uB0B4\uC6A9 = "", \uB3
   };
 }
 
+// functions/src/trial.mjs
+import { createHash, randomInt } from "node:crypto";
+var \uCCB4\uD5D8\uD559\uB144 = {
+  \uC800\uD559\uB144: { \uB2E8\uC5B4\uC7A5: "\uCCB4\uD5D8 \uC800\uD559\uB144", \uD558\uB8E8\uBAAB: 10, \uB2E8\uC5B4\uC218: 30, \uD559\uB144\uAD6C\uBD84: "\uCD08\uB4F1", \uC720\uD615: "\uB73B \uACE0\uB974\uAE30" },
+  \uACE0\uD559\uB144: { \uB2E8\uC5B4\uC7A5: "\uCCB4\uD5D8 \uACE0\uD559\uB144", \uD558\uB8E8\uBAAB: 10, \uB2E8\uC5B4\uC218: 30, \uD559\uB144\uAD6C\uBD84: "\uCD08\uB4F1", \uC720\uD615: "\uB73B \uACE0\uB974\uAE30" },
+  \uC911\uD559\uC0DD: { \uB2E8\uC5B4\uC7A5: "\uCCB4\uD5D8 \uC911\uD559\uC0DD", \uD558\uB8E8\uBAAB: 20, \uB2E8\uC5B4\uC218: 60, \uD559\uB144\uAD6C\uBD84: "\uC911\uB4F1", \uC720\uD615: "\uC2A4\uD3A0\uB9C1" },
+  \uACE0\uB4F1\uD559\uC0DD: { \uB2E8\uC5B4\uC7A5: "\uCCB4\uD5D8 \uACE0\uB4F1\uD559\uC0DD", \uD558\uB8E8\uBAAB: 20, \uB2E8\uC5B4\uC218: 60, \uD559\uB144\uAD6C\uBD84: "\uACE0\uB4F1", \uC720\uD615: "\uC2A4\uD3A0\uB9C1" }
+};
+var \uCCB4\uD5D8\uC77C\uC218 = 3;
+var \uD558\uB8E8\uCD5C\uB300 = 20;
+var \uB0A8\uACA8\uB458\uC77C\uC218 = 30;
+var \uD559\uC6D0\uC5F0\uB77D\uCC98 = "010-7760-4758";
+var \uD558\uB8E83 = 864e5;
+var \uC11C\uC6B8\uB0A0 = (t) => new Date(Number(t) + 9 * 36e5).toISOString().slice(0, 10);
+var \uC11C\uC6B8\uC790\uC815 = (t) => Date.parse(\uC11C\uC6B8\uB0A0(t) + "T00:00:00+09:00");
+var \uCCB4\uD5D8\uB05D = (\uC2DC\uC791) => \uC11C\uC6B8\uC790\uC815(\uC2DC\uC791) + \uCCB4\uD5D8\uC77C\uC218 * \uD558\uB8E83;
+var \uBA87\uC9F8\uB0A0 = (\uC2DC\uC791, \uC9C0\uAE08) => Math.round((\uC11C\uC6B8\uC790\uC815(\uC9C0\uAE08) - \uC11C\uC6B8\uC790\uC815(\uC2DC\uC791)) / \uD558\uB8E83);
+function \uC804\uD654\uC815\uB9AC(v) {
+  const d = String(v ?? "").replace(/\D/g, "");
+  return /^01[016789]\d{7,8}$/.test(d) ? d : "";
+}
+var \uD574\uC2DC = (t) => createHash("sha256").update(String(t)).digest("hex");
+var \uB05D\uB09C\uB9D0 = () => "\uCCB4\uD5D8\uC774 \uB05D\uB0AC\uC5B4\uC694. \uACC4\uC18D\uD558\uB824\uBA74 \uD559\uC6D0\uC5D0 \uBB38\uC758\uD574 \uC8FC\uC138\uC694 " + \uD559\uC6D0\uC5F0\uB77D\uCC98;
+async function \uCCB4\uD5D8\uC2E0\uCCAD(db2, base, \uAC12, \uC9C0\uAE08 = Date.now()) {
+  const \uC774\uB984 = String(\uAC12?.\uC774\uB984 ?? "").trim(), \uD559\uB144 = String(\uAC12?.\uD559\uB144 ?? ""), \uC804\uD654 = \uC804\uD654\uC815\uB9AC(\uAC12?.\uC804\uD654);
+  if (\uAC12?.\uB3D9\uC758 !== true) return { ok: false, \uBA54\uC2DC\uC9C0: "\uAC1C\uC778\uC815\uBCF4 \uC218\uC9D1 \xB7 \uC774\uC6A9\uC5D0 \uB3D9\uC758\uD574 \uC8FC\uC154\uC57C \uCCB4\uD5D8\uC744 \uC2DC\uC791\uD560 \uC218 \uC788\uC5B4\uC694." };
+  if (!\uC774\uB984 || \uC774\uB984.length > 20) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC544\uC774 \uC774\uB984\uC744 \uC801\uC5B4 \uC8FC\uC138\uC694." };
+  if (!Object.hasOwn(\uCCB4\uD5D8\uD559\uB144, \uD559\uB144)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD559\uB144\uC744 \uACE8\uB77C \uC8FC\uC138\uC694." };
+  if (!\uC804\uD654) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD559\uBD80\uBAA8\uB2D8 \uD734\uB300\uC804\uD654 \uBC88\uD638\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694." };
+  const \uD3F0 = \uD574\uC2DC("\uCCB4\uD5D8|" + \uC804\uD654);
+  const \uBAA9\uB85DRef = db2.doc(`${base}/trialMeta/index`);
+  return db2.runTransaction(async (t) => {
+    const \uBAA9\uB85D = (await t.get(\uBAA9\uB85DRef)).data() ?? {};
+    const \uBC84\uB9B4\uB54C = \uC9C0\uAE08 - \uB0A8\uACA8\uB458\uC77C\uC218 * \uD558\uB8E83;
+    const \uB0A8\uAE38 = [], \uBC84\uB9B4 = [];
+    for (const x of \uBAA9\uB85D.\uC904 ?? []) (x.\uB05D\uB0A0\uB54C < \uBC84\uB9B4\uB54C ? \uBC84\uB9B4 : \uB0A8\uAE38).push(x);
+    if (\uB0A8\uAE38.some((x) => x.\uD3F0 === \uD3F0)) return { ok: false, \uC774\uBBF8: true, \uBA54\uC2DC\uC9C0: "\uC774 \uBC88\uD638\uB85C\uB294 \uC774\uBBF8 \uCCB4\uD5D8\uD558\uC168\uC5B4\uC694. \uACC4\uC18D\uD558\uC2DC\uB824\uBA74 \uD559\uC6D0\uC5D0 \uBB38\uC758\uD574 \uC8FC\uC138\uC694 " + \uD559\uC6D0\uC5F0\uB77D\uCC98 };
+    const \uC624\uB298 = \uC11C\uC6B8\uB0A0(\uC9C0\uAE08), \uB0A0 = {};
+    for (const [d, n] of Object.entries(\uBAA9\uB85D.\uB0A0 ?? {})) if (d >= \uC11C\uC6B8\uB0A0(\uBC84\uB9B4\uB54C)) \uB0A0[d] = n;
+    if ((\uB0A0[\uC624\uB298] ?? 0) >= \uD558\uB8E8\uCD5C\uB300) return { ok: false, \uB9C8\uAC10: true, \uBA54\uC2DC\uC9C0: "\uC624\uB298 \uCCB4\uD5D8 \uC2E0\uCCAD\uC774 \uB9C8\uAC10\uB410\uC5B4\uC694. \uB0B4\uC77C \uB2E4\uC2DC \uC2E0\uCCAD\uD574 \uC8FC\uC138\uC694." };
+    const \uC4F0\uB294 = new Set(\uB0A8\uAE38.map((x) => x.\uC544\uC774\uB514));
+    let \uC544\uC774\uB514 = "";
+    for (let i = 0; i < 60 && !\uC544\uC774\uB514; i++) {
+      const c = "\uCCB4\uD5D8" + randomInt(1e3, 1e4);
+      if (!\uC4F0\uB294.has(c)) \uC544\uC774\uB514 = c;
+    }
+    if (!\uC544\uC774\uB514) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC7A0\uC2DC \uB4A4\uC5D0 \uB2E4\uC2DC \uC2E0\uCCAD\uD574 \uC8FC\uC138\uC694." };
+    const \uBE44\uBC88 = String(randomInt(1e3, 1e4)), \uB05D\uB0A0\uB54C = \uCCB4\uD5D8\uB05D(\uC9C0\uAE08), \uC815\uBCF4 = \uCCB4\uD5D8\uD559\uB144[\uD559\uB144];
+    t.set(db2.doc(`${base}/trials/${\uC544\uC774\uB514}`), {
+      \uC544\uC774\uB514,
+      \uC774\uB984,
+      \uD559\uB144,
+      \uC804\uD654,
+      \uBE44\uBC88\uD574\uC2DC: \uD574\uC2DC(\uC544\uC774\uB514 + "|" + \uBE44\uBC88),
+      \uB9CC\uB4E0\uB54C: \uC9C0\uAE08,
+      \uB05D\uB0A0\uB54C,
+      \uC5F4\uC5B4\uBCF8\uC218: 0,
+      \uB9C8\uC9C0\uB9C9: 0,
+      \uB2E8\uC5B4\uC7A5: \uC815\uBCF4.\uB2E8\uC5B4\uC7A5
+    });
+    for (const x of \uBC84\uB9B4) t.delete(db2.doc(`${base}/trials/${x.\uC544\uC774\uB514}`));
+    \uB0A0[\uC624\uB298] = (\uB0A0[\uC624\uB298] ?? 0) + 1;
+    t.set(\uBAA9\uB85DRef, { \uC904: [...\uB0A8\uAE38, { \uC544\uC774\uB514, \uD3F0, \uB05D\uB0A0\uB54C }], \uB0A0 });
+    return { ok: true, \uC544\uC774\uB514, \uBE44\uBC88, \uC774\uB984, \uB05D\uB0A0\uB54C, \uB2E8\uC5B4\uC7A5: \uC815\uBCF4.\uB2E8\uC5B4\uC7A5 };
+  });
+}
+async function \uCCB4\uD5D8\uC5F4\uAE30(db2, base, \uAC12, \uC9C0\uAE08 = Date.now()) {
+  const \uC544\uC774\uB514 = String(\uAC12?.\uC544\uC774\uB514 ?? "").trim(), \uBE44\uBC88 = String(\uAC12?.\uBE44\uBC88 ?? "").trim();
+  if (!/^체험\d{4}$/.test(\uC544\uC774\uB514)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uCCB4\uD5D8 \uC544\uC774\uB514\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694." };
+  const ref = db2.doc(`${base}/trials/${\uC544\uC774\uB514}`);
+  const d = (await ref.get()).data();
+  if (!d || d.\uBE44\uBC88\uD574\uC2DC !== \uD574\uC2DC(\uC544\uC774\uB514 + "|" + \uBE44\uBC88)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC544\uC774\uB514\uB098 \uBE44\uBC00\uBC88\uD638\uAC00 \uB2EC\uB77C\uC694." };
+  if (\uC9C0\uAE08 >= d.\uB05D\uB0A0\uB54C) return { ok: false, \uB05D\uB0A8: true, \uC774\uB984: d.\uC774\uB984, \uBA54\uC2DC\uC9C0: \uB05D\uB09C\uB9D0() };
+  await ref.set({ \uC5F4\uC5B4\uBCF8\uC218: (Number(d.\uC5F4\uC5B4\uBCF8\uC218) || 0) + 1, \uB9C8\uC9C0\uB9C9: \uC9C0\uAE08 }, { merge: true });
+  const \uC815\uBCF4 = \uCCB4\uD5D8\uD559\uB144[d.\uD559\uB144] ?? \uCCB4\uD5D8\uD559\uB144.\uC800\uD559\uB144;
+  return {
+    ok: true,
+    \uC544\uC774\uB514,
+    \uC774\uB984: d.\uC774\uB984,
+    \uD559\uB144: d.\uD559\uB144,
+    \uD559\uB144\uAD6C\uBD84: \uC815\uBCF4.\uD559\uB144\uAD6C\uBD84,
+    \uB2E8\uC5B4\uC7A5: \uC815\uBCF4.\uB2E8\uC5B4\uC7A5,
+    \uD558\uB8E8\uBAAB: \uC815\uBCF4.\uD558\uB8E8\uBAAB,
+    \uB2E8\uC5B4\uC218: \uC815\uBCF4.\uB2E8\uC5B4\uC218,
+    \uC720\uD615: \uC815\uBCF4.\uC720\uD615,
+    \uC2DC\uC791: d.\uB9CC\uB4E0\uB54C,
+    \uB05D\uB0A0\uB54C: d.\uB05D\uB0A0\uB54C,
+    \uBA87\uC9F8\uB0A0: \uBA87\uC9F8\uB0A0(d.\uB9CC\uB4E0\uB54C, \uC9C0\uAE08),
+    \uC9C0\uAE08,
+    \uC5F0\uB77D\uCC98: \uD559\uC6D0\uC5F0\uB77D\uCC98
+  };
+}
+async function \uCCB4\uD5D8\uBAA9\uB85D(db2, base, \uC9C0\uAE08 = Date.now()) {
+  const \uBAA9\uB85D = (await db2.doc(`${base}/trialMeta/index`).get()).data() ?? {};
+  const \uC904 = await Promise.all((\uBAA9\uB85D.\uC904 ?? []).map((x) => db2.doc(`${base}/trials/${x.\uC544\uC774\uB514}`).get().then((s) => s.data())));
+  return \uC904.filter(Boolean).map((d) => ({
+    \uC544\uC774\uB514: d.\uC544\uC774\uB514,
+    \uC774\uB984: d.\uC774\uB984,
+    \uD559\uB144: d.\uD559\uB144,
+    \uC804\uD654: d.\uC804\uD654,
+    \uB9CC\uB4E0\uB54C: d.\uB9CC\uB4E0\uB54C,
+    \uB05D\uB0A0\uB54C: d.\uB05D\uB0A0\uB54C,
+    \uB05D\uB0A8: \uC9C0\uAE08 >= d.\uB05D\uB0A0\uB54C,
+    \uC5F4\uC5B4\uBCF8\uC218: Number(d.\uC5F4\uC5B4\uBCF8\uC218) || 0,
+    \uB9C8\uC9C0\uB9C9: Number(d.\uB9C8\uC9C0\uB9C9) || 0
+  })).sort((a, b) => b.\uB9CC\uB4E0\uB54C - a.\uB9CC\uB4E0\uB54C);
+}
+
 // functions/src/index.mjs
 initializeApp();
 var db = getFirestore();
@@ -8874,9 +9253,26 @@ var aux = onRequest({ region, cors: true, memory: "512MiB" }, async (req, res) =
     if (fn === "\uD478\uC2DC\uC804\uC1A1") return void res.json({ ok: true, \uAC12: await sendPush(args[1]) });
     if (fn === "__\uADF8\uB9BC\uD30C\uC77C") return void res.json({ ok: true, \uAC12: await saveImage(args[1], args[2], args[3], args[4]) });
     if (fn === "\uC54C\uB9BC\uBCF4\uB0B4\uAE30") return void res.json({ ok: true, \uAC12: await sendNowNotice(args[1]) });
+    if (fn === "\uCCB4\uD5D8\uBAA9\uB85D") return void res.json({ ok: true, \uAC12: await \uCCB4\uD5D8\uBAA9\uB85D(db, await \uCCB4\uD5D8\uBC14\uD0D5()) });
     res.status(400).json({ ok: false, \uBA54\uC2DC\uC9C0: "\uC4F8 \uC218 \uC5C6\uB294 \uAE30\uB2A5\uC785\uB2C8\uB2E4: " + fn });
   } catch (e) {
     res.status(500).json({ ok: false, \uBA54\uC2DC\uC9C0: String(e?.message ?? e) });
+  }
+});
+async function \uCCB4\uD5D8\uBC14\uD0D5() {
+  const { dataset, state } = (await db.doc("runtime/config").get()).data() ?? {};
+  if (state !== "active") throw new Error("runtime/config\uAC00 active\uAC00 \uC544\uB2D9\uB2C8\uB2E4.");
+  return `vocabDatasets/${dataset}`;
+}
+var trial = onRequest({ region, cors: true }, async (req, res) => {
+  try {
+    if (req.method !== "POST") return void res.status(405).json({ ok: false, \uBA54\uC2DC\uC9C0: "POST\uB9CC \uBC1B\uC2B5\uB2C8\uB2E4." });
+    const { fn, args = [] } = req.body ?? {};
+    if (fn === "\uC2E0\uCCAD") return void res.json(await \uCCB4\uD5D8\uC2E0\uCCAD(db, await \uCCB4\uD5D8\uBC14\uD0D5(), args[0]));
+    if (fn === "\uC5F4\uAE30") return void res.json(await \uCCB4\uD5D8\uC5F4\uAE30(db, await \uCCB4\uD5D8\uBC14\uD0D5(), args[0]));
+    res.status(400).json({ ok: false, \uBA54\uC2DC\uC9C0: "\uC4F8 \uC218 \uC5C6\uB294 \uAE30\uB2A5\uC785\uB2C8\uB2E4: " + fn });
+  } catch (e) {
+    res.status(500).json({ ok: false, \uBA54\uC2DC\uC9C0: "\uC7A0\uC2DC \uB4A4\uC5D0 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694." });
   }
 });
 async function runMonthlyAward() {
@@ -8949,5 +9345,6 @@ export {
   scheduledNotices,
   sendNowNotice,
   sendPush,
-  teacherOk
+  teacherOk,
+  trial
 };

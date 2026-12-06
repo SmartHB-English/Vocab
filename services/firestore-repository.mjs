@@ -70,12 +70,13 @@ export class FirestoreRepository {
     if (!d.exists()) throw new Error('자료 이관 준비가 끝나지 않았습니다.');
     return d.data();
   }
-  async load(catalog, reader, { publicOnly = false, fresh = false, also = [] } = {}) {
+  async load(catalog, reader, { publicOnly = false, fresh = false, also = [], only = null } = {}) {
     const role = this.identity.role;
     const appends = new Map();
     const tables = await Promise.all(catalog.tables.map(async meta => {
       const isPublic = ['학생','설정','단어장목록','공지'].includes(meta.name) || meta.name.startsWith('단어_');
       if (publicOnly && !isPublic && !also.includes(meta.name)) return null;
+      if (only && !only(meta.name)) return null;
       const id = sheetId(meta.name), version = meta.version;
       const fetchData = async (section, expected) => {
         const key = section + '/' + id;
@@ -208,7 +209,9 @@ export class FirestoreRepository {
     if (fn === '__조각합치기' && !privileged(this.identity.role)) return {ok:false,메시지:'선생님만 할 수 있어요.'};
     if (다리만.includes(fn) && this.identity.role !== 'bridge') return {ok:false,메시지:'예약 알림 함수만 부를 수 있어요.'};
     const 누가 = 비서표 ? '비서' : '선생님 · '+String(this.identity.user?.uid??'').slice(0,6);
-    const publicOnly = ['시작정보','푸시공개키','공지가져오기'].includes(fn) && !this.identity.role;
+    // 3일 체험 — 로그인 없이(역할 없음) 「체험 」 단어장만 읽는다. 단어장목록 · 설정 · 체험 단어장 표만 읽어 서버를 덜 쓴다
+    const 체험단어 = fn === '단어가져오기' && !this.identity.role && String(args[0] ?? '').startsWith('체험 ');
+    const publicOnly = (['시작정보','푸시공개키','공지가져오기'].includes(fn) || 체험단어) && !this.identity.role;
     // 다시 보낸 것이면 먼저 영수증부터 — 먼저 것이 들어갔는데 다시 계획하면 「이미 봤습니다」 처럼 다른 답이 나온다
     if (다시보냄 && this.identity.user) {
       const receipt = await getDoc(this.ref(`journal/${requestId}`));
@@ -218,8 +221,8 @@ export class FirestoreRepository {
     if(fn==='학부모보기' && this.parentCache?.token===this.identity.token && this.parentCache.revision===catalog.revision && this.parentCache.until>Date.now()) {
       const value=this.parentCache.value; return args[1]?{ok:true,이름:value.이름,안낸수:value.안낸수}:jsonResult(value);
     }
-    if(fn==='푸시전송'||fn==='알림보내기') return this.auxiliary(fn,args);
-    const store = await this.load(catalog,ref=>getDoc(ref),{publicOnly});
+    if(fn==='푸시전송'||fn==='알림보내기'||fn==='체험목록') return this.auxiliary(fn,args);
+    const store = await this.load(catalog,ref=>getDoc(ref),{publicOnly,only:체험단어?(name=>['단어장목록','설정'].includes(name)||name.startsWith('단어_체험 ')):null});
     const started = Date.now();
     const ids = [];
     const imageOperation=['그림올리기','그림여러개'].includes(fn);

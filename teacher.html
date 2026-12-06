@@ -3244,6 +3244,8 @@ var DEMO = {
       {키:'짝',이름:'짝 맞추기',내최고:내점(짝),전체:줄(짝)},
       {키:'퍼즐',이름:'글자 퍼즐',내최고:내점(퍼즐),전체:줄(퍼즐)}
     ]};},
+  /* 3일 체험 신청 — 진짜는 함수(aux 체험목록)가 준다. 미리보기는 한 줄 흉내 */
+  체험목록:function(){ var t=Date.now(); return [{아이디:'체험1234',이름:'김체험',학년:'중학생',전화:'01012345678',만든때:t-864e5,끝날때:t+2*864e5,끝남:false,열어본수:2,마지막:t-3600e3}]; },
   공지가져오기:function(){
     return DEMO_공지.map(function(n){
       return {키:n.키, 제목:n.제목, 내용:n.내용, 만든날:'2026-09-23'}; });
@@ -4602,6 +4604,11 @@ function api부르기_(fn, args, 번호){
 }
 function 부르기_(fn, args, 번호){
   return new Promise(function(res,rej){
+    /* 3일 체험 — 학생 화면(index.html)만 체험부르기_ 를 둔다. 맡을 것이면 약속을, 아니면 null 을 준다 */
+    if(typeof 체험부르기_ === 'function'){
+      var 체험답 = 체험부르기_(fn, args);
+      if(체험답){ 체험답.then(res, rej); return; }
+    }
     if(!GAS){
       var d = DEMO[fn];
       setTimeout(function(){
@@ -8050,6 +8057,39 @@ function drawTab(){
         else toast(r.메시지||'실패했습니다');
       });
     };
+
+    /* --- 3일 체험 신청 (trial.html) — 누를 때만 불러온다. 서버를 저절로 읽지 않는다 (functions trial.mjs 의 체험목록, 읽기 몇십 건) --- */
+    var 체험칸 = document.createElement('div');
+    체험칸.className = 'panel'; 체험칸.style.marginTop = '16px';
+    b.appendChild(체험칸);
+    function 체험때글(t){ var d=new Date(t), z=function(n){return n<10?'0'+n:''+n;}; return (d.getMonth()+1)+'/'+d.getDate()+' '+z(d.getHours())+':'+z(d.getMinutes()); }
+    function 체험그리기(){
+      var 목 = T.체험신청;
+      체험칸.innerHTML = '<div class="panel-b"><div class="row wrap" style="align-items:center;gap:10px">'+
+        '<b>3일 체험 신청</b><span class="sub">'+(목 ? 목.length+'건 · '+esc(T.체험때)+' 기준' : '체험 페이지(trial.html)로 들어온 신청')+'</span>'+
+        '<div class="grow"></div>'+
+        '<button class="btn line sm" id="btnTrial" style="width:auto;padding:8px 14px;margin:0">'+(목 ? '새로고침' : '불러오기')+'</button></div>'+
+        (!목 ? '' : !목.length ? '<div class="sub mt">아직 신청이 없습니다.</div>' :
+          '<div class="tscroll mt"><table class="tb"><thead><tr><th>신청</th><th>이름</th><th>학년</th><th>학부모 번호</th><th>열어 본 수</th><th>상태</th></tr></thead><tbody>'+
+          목.map(function(x){
+            var 번호 = String(x.전화||''), 보기 = 번호.length===11 ? 번호.slice(0,3)+'-'+번호.slice(3,7)+'-'+번호.slice(7) : 번호;
+            return '<tr><td>'+esc(체험때글(x.만든때))+'</td><td>'+esc(x.이름)+'</td><td>'+esc(x.학년)+'</td>'+
+              '<td><a href="tel:'+esc(번호)+'">'+esc(보기)+'</a></td>'+
+              '<td>'+(x.열어본수 ? x.열어본수+'번'+(x.마지막 ? ' · 마지막 '+esc(체험때글(x.마지막)) : '') : '아직 안 열어 봄')+'</td>'+
+              '<td>'+(x.끝남 ? '끝남' : '체험 중 · '+esc(체험때글(x.끝날때 - 1))+'까지')+'</td></tr>';
+          }).join('')+'</tbody></table></div>')+
+        '</div>';
+      $('btnTrial').onclick = function(){
+        var 단추 = this; 단추.disabled = true; 단추.textContent = '불러오는 중…';
+        api('체험목록').then(function(r){
+          T.체험신청 = Array.isArray(r) ? r : []; T.체험때 = 체험때글(Date.now()); 체험그리기();
+        }).catch(function(e){
+          단추.disabled = false; 단추.textContent = '다시 불러오기';
+          toast(String((e&&(e.message||e))||'불러오지 못했습니다'));
+        });
+      };
+    }
+    체험그리기();
   }
 
   /* ---------------- 설정 ---------------- */

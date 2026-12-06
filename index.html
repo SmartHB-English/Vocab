@@ -2516,6 +2516,10 @@ html[data-theme] body:not(.hb0) .mascot-slot.onbar{transition:left .5s var(--eas
 }
 /* END GENERATED services/shared-ui.css */
 /* 알 키우기 — 홈의 숙제 바로 아래. 그림에 색을 덧입히지 않는다 (그림마다 제 색 · 무늬가 있다) */
+/* 3일 체험 — 홈 맨 위 안내 띠 (체험띠그리기_) */
+.trialbar{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:rgba(255,149,0,.12);color:var(--text);font-size:14px;font-weight:700;line-height:1.5}
+.trialbar span{font-size:13px;color:var(--sub);font-weight:700}
+.trialbar a{color:var(--primary);font-weight:900;text-decoration:none}
 .eggcard{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:16px}
 .eggpic{position:relative;flex:0 0 auto;width:118px;height:128px;display:flex;align-items:flex-end;justify-content:center}
 .eggpic::before{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:96px;border-radius:50%;
@@ -3726,6 +3730,8 @@ var DEMO = {
       {키:'짝',이름:'짝 맞추기',내최고:내점(짝),전체:줄(짝)},
       {키:'퍼즐',이름:'글자 퍼즐',내최고:내점(퍼즐),전체:줄(퍼즐)}
     ]};},
+  /* 3일 체험 신청 — 진짜는 함수(aux 체험목록)가 준다. 미리보기는 한 줄 흉내 */
+  체험목록:function(){ var t=Date.now(); return [{아이디:'체험1234',이름:'김체험',학년:'중학생',전화:'01012345678',만든때:t-864e5,끝날때:t+2*864e5,끝남:false,열어본수:2,마지막:t-3600e3}]; },
   공지가져오기:function(){
     return DEMO_공지.map(function(n){
       return {키:n.키, 제목:n.제목, 내용:n.내용, 만든날:'2026-09-23'}; });
@@ -5084,6 +5090,11 @@ function api부르기_(fn, args, 번호){
 }
 function 부르기_(fn, args, 번호){
   return new Promise(function(res,rej){
+    /* 3일 체험 — 학생 화면(index.html)만 체험부르기_ 를 둔다. 맡을 것이면 약속을, 아니면 null 을 준다 */
+    if(typeof 체험부르기_ === 'function'){
+      var 체험답 = 체험부르기_(fn, args);
+      if(체험답){ 체험답.then(res, rej); return; }
+    }
     if(!GAS){
       var d = DEMO[fn];
       setTimeout(function(){
@@ -5506,6 +5517,84 @@ function 반짝(emoji){
 /* ================================================================
    로그인 화면
 ================================================================ */
+/* ================================================================
+   3일 무료 체험 — 학원 밖 신청 페이지(trial.html)에서 받은 체험 아이디(체험0000)로 들어온 아이.
+   학생 명단에 없다. 서버에 남는 건 「열어 본 횟수」 뿐이고 결과는 저장하지 않는다.
+   체험 단어장(「체험 」)만 서버에서 읽고, 숙제 · 순위 · 기록 · 펫 · 알림은 여기서 빈손으로 돌려준다.
+   공용 부르기(부르기_)가 체험부르기_ 를 먼저 묻는다 — 맡을 것이면 약속을, 아니면 null.
+================================================================ */
+var 체험주소_ = 'https://asia-northeast3-smarthb-vocab-20261007.cloudfunctions.net/trial';
+var 체험_ = null;
+function 체험아이디인가_(v){ return /^체험\d{4}$/.test(String(v||'').trim()); }
+function 체험끄기_(){ 체험_ = null; document.documentElement.classList.remove('trial'); var 띠=$('trialBar'); if(띠) 띠.remove(); }
+function 체험완료열쇠_(){ return 'hb_trial_done_' + 체험_.아이디 + '_' + 체험_.몇째날; }
+/* 오늘 몫 — 첫날 1~몫, 둘째 날 몫+1~2몫, 셋째 날 그다음 */
+function 체험오늘숙제_(){
+  var t = 체험_, d = Math.max(0, Math.min(2, Number(t.몇째날) || 0));
+  var 시작 = d * t.하루몫 + 1, 끝 = Math.min(t.단어수, (d + 1) * t.하루몫);
+  var 한 = null; try{ 한 = JSON.parse(localStorage.getItem(체험완료열쇠_()) || 'null'); }catch(e){}
+  var 지금 = new Date(), z = function(n){ return n < 10 ? '0' + n : '' + n; };
+  var 오늘 = 지금.getFullYear() + '-' + z(지금.getMonth() + 1) + '-' + z(지금.getDate());
+  return [{단어장:t.단어장, 시작:시작, 끝:끝, 유형:t.유형, 마감일:오늘, 개별:false, 색:'#FF9500', 종류:'당일', 남은일수:0,
+           완료:!!한, 점수:한 ? 한.점수 : 0, 낸때:7000 + d, 코드:''}];
+}
+function 체험부르기_(fn, args){
+  if(fn === '로그인'){
+    if(체험아이디인가_(args[0])) return 체험열기_(String(args[0]).trim(), String(args[1] || '').trim());
+    체험끄기_(); return null;            /* 원생으로 들어오면 체험은 끝 */
+  }
+  if(!체험_) return null;
+  if(fn === '시작정보') return null;
+  if(fn === '단어가져오기') return String(args[0] || '').indexOf('체험 ') === 0 ? null : Promise.resolve([]);
+  var 빈 = {
+    숙제가져오기: function(){ return 체험오늘숙제_(); },
+    결과저장: function(p){
+      var h = 체험오늘숙제_()[0];
+      if(p && p.숙제여부 && p.단어장 === h.단어장 && String(p.범위) === h.시작 + '~' + h.끝){
+        try{ localStorage.setItem(체험완료열쇠_(), JSON.stringify({점수:Number(p.점수) || 0})); }catch(e){}
+      }
+      return {ok:true, 체험:true};
+    },
+    게임저장: function(){ return {ok:true}; },
+    게임순위: function(){ return {ok:true, 오늘판:0, 게임:[]}; },
+    연속가져오기: function(){ return {ok:true, 연속:0, 최고:0, 오늘남음:false, 시작일:'', 전체순위:[]}; },
+    월간순위: function(){ return {이번달:'', 순위:[], 지난달:'', 시상:[]}; },
+    내기록: function(){ return []; },
+    내오답: function(){ return {ok:true, 단어:[]}; },
+    틀린전문: function(){ return {ok:false}; },
+    공지가져오기: function(){ return []; },
+    구독등록: function(){ return {ok:false, 메시지:'체험에서는 알림을 켤 수 없어요.'}; },
+    구독해제: function(){ return {ok:true}; },
+    푸시공개키: function(){ return ''; }
+  }[fn];
+  return Promise.resolve(빈 ? 빈.apply(null, args) : {ok:false, 메시지:'체험에서는 쓸 수 없는 기능이에요.'});
+}
+function 체험열기_(아이디, 비번){
+  return fetch(체험주소_, {method:'POST', headers:{'Content-Type':'application/json'},
+                         body:JSON.stringify({fn:'열기', args:[{아이디:아이디, 비번:비번}]})})
+    .then(function(r){ return r.json(); })
+    .then(function(r){
+      if(!r || !r.ok){ 체험끄기_(); return {ok:false, 메시지:(r && r.메시지) || '체험으로 들어가지 못했어요.'}; }
+      체험_ = r;
+      document.documentElement.classList.add('trial');
+      return {ok:true, 학생:{이름:r.이름, 학년구분:r.학년구분, 체험:true},
+              단어장목록:[{이름:r.단어장, 개수:r.단어수, 종류:'', 색:'#FF9500', 레슨:r.하루몫}], 펫:null};
+    });
+}
+/* 홈 맨 위 한 줄 — 며칠째인지, 언제까지인지, 학원 연락처 */
+function 체험띠그리기_(){
+  var 띠 = $('trialBar');
+  if(!띠){
+    var 자리 = $('eggBox'); if(!자리) return;
+    띠 = document.createElement('div'); 띠.id = 'trialBar'; 띠.className = 'trialbar';
+    자리.parentNode.insertBefore(띠, 자리);
+  }
+  var 날 = Math.max(0, Math.min(2, Number(체험_.몇째날) || 0)) + 1, 남은 = 3 - 날;
+  var 번호 = String(체험_.연락처 || '');
+  띠.innerHTML = '<b>무료 체험 ' + 날 + '일째</b> · ' + (남은 ? '앞으로 ' + 남은 + '일 더 할 수 있어요' : '오늘이 마지막 날이에요') +
+    '<br><span>학원 등록 문의 <a href="tel:' + esc(번호.replace(/\D/g, '')) + '">' + esc(번호) + '</a></span>';
+}
+
 function 자동로그인_(){
   var a = 자동읽기_(); if(!a || !GAS) return;
   /* 학생 사이트에는 선생님 입구가 없다 — 예전에 「선생님」 으로 기억해 둔 기기는 그 기억을 지우고 학생 로그인 화면을 그대로 보인다 */
@@ -5647,8 +5736,11 @@ function enterHome(){
     유치들어가기_();
     return;
   }
-  if(window.VocabNativePush) { 알림.됨=false; 알림.지금='끔'; 그리기_알림줄(); }
-  알림채비_().then(그리기_알림줄);
+  if(체험_){ 체험띠그리기_(); var 종=$('bellBox'); if(종) 종.innerHTML=''; }   /* 체험은 알림을 켜지 않는다 */
+  else {
+    if(window.VocabNativePush) { 알림.됨=false; 알림.지금='끔'; 그리기_알림줄(); }
+    알림채비_().then(그리기_알림줄);
+  }
   집자료받기_();
   show('home');
 }
@@ -6951,6 +7043,7 @@ function 결과보내기_(칸, 자료, 받음){
       api같은번호(번호, '결과저장', 자료).then(function(r){
         try{ 펫받음_(r); }catch(e){}
         if(r && (r.ok || r.demo || r.이미봄)) 받음(r); else 못보냄();
+        if(r && r.체험){ var 상자 = $(칸); if(상자) 상자.textContent = '체험 중이라 기록은 남지 않아요. 학원에 등록하면 선생님이 기록을 봐 드려요.'; }
       }, 못보냄);
     }, 늦춤);
   }
@@ -8084,7 +8177,7 @@ qsa('[data-back]').forEach(function(b){
   };
 });
 $('btnLogout').onclick=function(){
-  var leave=function(){ S.학생=null; 자동기억_(null); 로그인칸비우기_(); show('login'); };
+  var leave=function(){ S.학생=null; 체험끄기_(); 자동기억_(null); 로그인칸비우기_(); show('login'); };
   if(window.VocabNativePush) VocabNativePush.logout().then(leave).catch(function(){toast('알림 연결을 해제하지 못했어요. 다시 눌러 주세요');});
   else leave();
 };

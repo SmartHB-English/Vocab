@@ -10,6 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { FirestoreRepository } from '../../services/firestore-repository.mjs';
 import { pushAddressOk } from './push-address.mjs';
 import { sendScheduledNotices, noticeLogRows, sendNoticeWith } from './scheduled-push.mjs';
+import { 체험신청, 체험열기, 체험목록 } from './trial.mjs';
 export { pushAddressOk };
 
 initializeApp();
@@ -73,9 +74,29 @@ export const aux = onRequest({ region, cors: true, memory: '512MiB' }, async (re
     if (fn === '푸시전송') return void res.json({ ok: true, 값: await sendPush(args[1]) });
     if (fn === '__그림파일') return void res.json({ ok: true, 값: await saveImage(args[1], args[2], args[3], args[4]) });
     if (fn === '알림보내기') return void res.json({ ok: true, 값: await sendNowNotice(args[1]) });
+    if (fn === '체험목록') return void res.json({ ok: true, 값: await 체험목록(db, await 체험바탕()) });
     res.status(400).json({ ok: false, 메시지: '쓸 수 없는 기능입니다: ' + fn });
   } catch (e) {
     res.status(500).json({ ok: false, 메시지: String(e?.message ?? e) });
+  }
+});
+
+/* 3일 무료 체험 — 학원 밖 웹페이지(trial.html)와 앱 로그인 화면이 부른다. 선생님 확인 없이 열려 있으니 하는 일은 둘뿐:
+   신청(학부모가 이름 · 학년 · 번호 · 동의) 과 열기(체험 아이디 · 비번). 하루 20명 · 같은 번호 한 번은 trial.mjs 가 막는다 */
+async function 체험바탕() {
+  const { dataset, state } = (await db.doc('runtime/config').get()).data() ?? {};
+  if (state !== 'active') throw new Error('runtime/config가 active가 아닙니다.');
+  return `vocabDatasets/${dataset}`;
+}
+export const trial = onRequest({ region, cors: true }, async (req, res) => {
+  try {
+    if (req.method !== 'POST') return void res.status(405).json({ ok: false, 메시지: 'POST만 받습니다.' });
+    const { fn, args = [] } = req.body ?? {};
+    if (fn === '신청') return void res.json(await 체험신청(db, await 체험바탕(), args[0]));
+    if (fn === '열기') return void res.json(await 체험열기(db, await 체험바탕(), args[0]));
+    res.status(400).json({ ok: false, 메시지: '쓸 수 없는 기능입니다: ' + fn });
+  } catch (e) {
+    res.status(500).json({ ok: false, 메시지: '잠시 뒤에 다시 해 주세요.' });
   }
 });
 

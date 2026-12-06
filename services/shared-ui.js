@@ -517,6 +517,8 @@ var DEMO = {
       {키:'짝',이름:'짝 맞추기',내최고:내점(짝),전체:줄(짝)},
       {키:'퍼즐',이름:'글자 퍼즐',내최고:내점(퍼즐),전체:줄(퍼즐)}
     ]};},
+  /* 3일 체험 신청 — 진짜는 함수(aux 체험목록)가 준다. 미리보기는 한 줄 흉내 */
+  체험목록:function(){ var t=Date.now(); return [{아이디:'체험1234',이름:'김체험',학년:'중학생',전화:'01012345678',만든때:t-864e5,끝날때:t+2*864e5,끝남:false,열어본수:2,마지막:t-3600e3}]; },
   공지가져오기:function(){
     return DEMO_공지.map(function(n){
       return {키:n.키, 제목:n.제목, 내용:n.내용, 만든날:'2026-09-23'}; });
@@ -1875,6 +1877,11 @@ function api부르기_(fn, args, 번호){
 }
 function 부르기_(fn, args, 번호){
   return new Promise(function(res,rej){
+    /* 3일 체험 — 학생 화면(index.html)만 체험부르기_ 를 둔다. 맡을 것이면 약속을, 아니면 null 을 준다 */
+    if(typeof 체험부르기_ === 'function'){
+      var 체험답 = 체험부르기_(fn, args);
+      if(체험답){ 체험답.then(res, rej); return; }
+    }
     if(!GAS){
       var d = DEMO[fn];
       setTimeout(function(){
