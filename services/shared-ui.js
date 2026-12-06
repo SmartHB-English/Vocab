@@ -519,6 +519,8 @@ var DEMO = {
     ]};},
   /* 3일 체험 신청 — 진짜는 함수(aux 체험목록)가 준다. 미리보기는 한 줄 흉내 */
   체험목록:function(){ var t=Date.now(); return [{아이디:'체험1234',이름:'김체험',학년:'중학생',전화:'01012345678',만든때:t-864e5,끝날때:t+2*864e5,끝남:false,열어본수:2,마지막:t-3600e3}]; },
+  체험고치기:function(아이디,값){ var 목=DEMO.체험목록(); 목.forEach(function(x){ if(x.아이디===아이디){ x.이름=값.이름; x.학년=값.학년; x.전화=String(값.전화||'').replace(/\D/g,''); } }); return {ok:true, 목록:목}; },
+  체험지우기:function(아이디){ return {ok:true, 목록:DEMO.체험목록().filter(function(x){ return x.아이디!==아이디; })}; },
   공지가져오기:function(){
     return DEMO_공지.map(function(n){
       return {키:n.키, 제목:n.제목, 내용:n.내용, 만든날:'2026-09-23'}; });

@@ -79,3 +79,34 @@ export async function 체험목록(db, base, 지금 = Date.now()) {
     끝날때: d.끝날때, 끝남: 지금 >= d.끝날때, 열어본수: Number(d.열어본수) || 0, 마지막: Number(d.마지막) || 0 }))
     .sort((a, b) => b.만든때 - a.만든때);
 }
+
+/** 선생님 화면 — 이름 · 학년 · 번호 고치기. 학년이 바뀌면 체험 단어장도 바뀐다. 번호는 다른 체험과 겹치면 안 받는다. 고친 뒤 목록을 돌려준다 */
+export async function 체험고치기(db, base, 아이디, 값, 지금 = Date.now()) {
+  const 이름 = String(값?.이름 ?? '').trim(), 학년 = String(값?.학년 ?? ''), 전화 = 전화정리(값?.전화);
+  if (!이름 || 이름.length > 20) return { ok: false, 메시지: '이름을 입력해 주십시오.' };
+  if (!Object.hasOwn(체험학년, 학년)) return { ok: false, 메시지: '학년을 선택해 주십시오.' };
+  if (!전화) return { ok: false, 메시지: '휴대전화 번호를 확인해 주십시오.' };
+  const 목록Ref = db.doc(`${base}/trialMeta/index`), ref = db.doc(`${base}/trials/${String(아이디 ?? '')}`);
+  const r = await db.runTransaction(async t => {
+    const 목록 = (await t.get(목록Ref)).data() ?? {}, d = (await t.get(ref)).data();
+    if (!d) return { ok: false, 메시지: '이미 지워진 체험입니다.' };
+    const 폰 = 해시('체험|' + 전화), 줄 = 목록.줄 ?? [];
+    if (줄.some(x => x.폰 === 폰 && x.아이디 !== d.아이디)) return { ok: false, 메시지: '이 번호로 신청한 다른 체험이 있습니다.' };
+    t.set(ref, { ...d, 이름, 학년, 전화, 단어장: 체험학년[학년].단어장 });
+    t.set(목록Ref, { ...목록, 줄: 줄.map(x => (x.아이디 === d.아이디 ? { ...x, 폰 } : x)) });
+    return { ok: true };
+  });
+  return r.ok ? { ok: true, 목록: await 체험목록(db, base, 지금) } : r;
+}
+
+/** 선생님 화면 — 지우기. 목록에서도 빠지니 그 번호로 다시 신청할 수 있다. 지운 뒤 목록을 돌려준다 */
+export async function 체험지우기(db, base, 아이디, 지금 = Date.now()) {
+  const 목록Ref = db.doc(`${base}/trialMeta/index`), id = String(아이디 ?? '');
+  if (!/^체험\d{4}$/.test(id)) return { ok: false, 메시지: '체험 아이디가 맞지 않습니다.' };
+  await db.runTransaction(async t => {
+    const 목록 = (await t.get(목록Ref)).data() ?? {};
+    t.delete(db.doc(`${base}/trials/${id}`));
+    t.set(목록Ref, { ...목록, 줄: (목록.줄 ?? []).filter(x => x.아이디 !== id) });
+  });
+  return { ok: true, 목록: await 체험목록(db, base, 지금) };
+}

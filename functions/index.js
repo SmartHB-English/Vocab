@@ -8755,7 +8755,7 @@ var FirestoreRepository = class {
       const value = this.parentCache.value;
       return args[1] ? { ok: true, \uC774\uB984: value.\uC774\uB984, \uC548\uB0B8\uC218: value.\uC548\uB0B8\uC218 } : jsonResult(value);
     }
-    if (fn === "\uD478\uC2DC\uC804\uC1A1" || fn === "\uC54C\uB9BC\uBCF4\uB0B4\uAE30" || fn === "\uCCB4\uD5D8\uBAA9\uB85D") return this.auxiliary(fn, args);
+    if (fn === "\uD478\uC2DC\uC804\uC1A1" || fn === "\uC54C\uB9BC\uBCF4\uB0B4\uAE30" || ["\uCCB4\uD5D8\uBAA9\uB85D", "\uCCB4\uD5D8\uACE0\uCE58\uAE30", "\uCCB4\uD5D8\uC9C0\uC6B0\uAE30"].includes(fn)) return this.auxiliary(fn, args);
     const store = await this.load(catalog, (ref) => getDoc(ref), { publicOnly, only: \uCCB4\uD5D8\uB2E8\uC5B4 ? ((name) => ["\uB2E8\uC5B4\uC7A5\uBAA9\uB85D", "\uC124\uC815"].includes(name) || name.startsWith("\uB2E8\uC5B4_\uCCB4\uD5D8 ")) : null });
     const started = Date.now();
     const ids = [];
@@ -9194,6 +9194,33 @@ async function \uCCB4\uD5D8\uBAA9\uB85D(db2, base, \uC9C0\uAE08 = Date.now()) {
     \uB9C8\uC9C0\uB9C9: Number(d.\uB9C8\uC9C0\uB9C9) || 0
   })).sort((a, b) => b.\uB9CC\uB4E0\uB54C - a.\uB9CC\uB4E0\uB54C);
 }
+async function \uCCB4\uD5D8\uACE0\uCE58\uAE30(db2, base, \uC544\uC774\uB514, \uAC12, \uC9C0\uAE08 = Date.now()) {
+  const \uC774\uB984 = String(\uAC12?.\uC774\uB984 ?? "").trim(), \uD559\uB144 = String(\uAC12?.\uD559\uB144 ?? ""), \uC804\uD654 = \uC804\uD654\uC815\uB9AC(\uAC12?.\uC804\uD654);
+  if (!\uC774\uB984 || \uC774\uB984.length > 20) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC774\uB984\uC744 \uC785\uB825\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
+  if (!Object.hasOwn(\uCCB4\uD5D8\uD559\uB144, \uD559\uB144)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD559\uB144\uC744 \uC120\uD0DD\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
+  if (!\uC804\uD654) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD734\uB300\uC804\uD654 \uBC88\uD638\uB97C \uD655\uC778\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
+  const \uBAA9\uB85DRef = db2.doc(`${base}/trialMeta/index`), ref = db2.doc(`${base}/trials/${String(\uC544\uC774\uB514 ?? "")}`);
+  const r = await db2.runTransaction(async (t) => {
+    const \uBAA9\uB85D = (await t.get(\uBAA9\uB85DRef)).data() ?? {}, d = (await t.get(ref)).data();
+    if (!d) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC774\uBBF8 \uC9C0\uC6CC\uC9C4 \uCCB4\uD5D8\uC785\uB2C8\uB2E4." };
+    const \uD3F0 = \uD574\uC2DC("\uCCB4\uD5D8|" + \uC804\uD654), \uC904 = \uBAA9\uB85D.\uC904 ?? [];
+    if (\uC904.some((x) => x.\uD3F0 === \uD3F0 && x.\uC544\uC774\uB514 !== d.\uC544\uC774\uB514)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC774 \uBC88\uD638\uB85C \uC2E0\uCCAD\uD55C \uB2E4\uB978 \uCCB4\uD5D8\uC774 \uC788\uC2B5\uB2C8\uB2E4." };
+    t.set(ref, { ...d, \uC774\uB984, \uD559\uB144, \uC804\uD654, \uB2E8\uC5B4\uC7A5: \uCCB4\uD5D8\uD559\uB144[\uD559\uB144].\uB2E8\uC5B4\uC7A5 });
+    t.set(\uBAA9\uB85DRef, { ...\uBAA9\uB85D, \uC904: \uC904.map((x) => x.\uC544\uC774\uB514 === d.\uC544\uC774\uB514 ? { ...x, \uD3F0 } : x) });
+    return { ok: true };
+  });
+  return r.ok ? { ok: true, \uBAA9\uB85D: await \uCCB4\uD5D8\uBAA9\uB85D(db2, base, \uC9C0\uAE08) } : r;
+}
+async function \uCCB4\uD5D8\uC9C0\uC6B0\uAE30(db2, base, \uC544\uC774\uB514, \uC9C0\uAE08 = Date.now()) {
+  const \uBAA9\uB85DRef = db2.doc(`${base}/trialMeta/index`), id = String(\uC544\uC774\uB514 ?? "");
+  if (!/^체험\d{4}$/.test(id)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uCCB4\uD5D8 \uC544\uC774\uB514\uAC00 \uB9DE\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4." };
+  await db2.runTransaction(async (t) => {
+    const \uBAA9\uB85D = (await t.get(\uBAA9\uB85DRef)).data() ?? {};
+    t.delete(db2.doc(`${base}/trials/${id}`));
+    t.set(\uBAA9\uB85DRef, { ...\uBAA9\uB85D, \uC904: (\uBAA9\uB85D.\uC904 ?? []).filter((x) => x.\uC544\uC774\uB514 !== id) });
+  });
+  return { ok: true, \uBAA9\uB85D: await \uCCB4\uD5D8\uBAA9\uB85D(db2, base, \uC9C0\uAE08) };
+}
 
 // functions/src/index.mjs
 initializeApp();
@@ -9254,6 +9281,8 @@ var aux = onRequest({ region, cors: true, memory: "512MiB" }, async (req, res) =
     if (fn === "__\uADF8\uB9BC\uD30C\uC77C") return void res.json({ ok: true, \uAC12: await saveImage(args[1], args[2], args[3], args[4]) });
     if (fn === "\uC54C\uB9BC\uBCF4\uB0B4\uAE30") return void res.json({ ok: true, \uAC12: await sendNowNotice(args[1]) });
     if (fn === "\uCCB4\uD5D8\uBAA9\uB85D") return void res.json({ ok: true, \uAC12: await \uCCB4\uD5D8\uBAA9\uB85D(db, await \uCCB4\uD5D8\uBC14\uD0D5()) });
+    if (fn === "\uCCB4\uD5D8\uACE0\uCE58\uAE30") return void res.json({ ok: true, \uAC12: await \uCCB4\uD5D8\uACE0\uCE58\uAE30(db, await \uCCB4\uD5D8\uBC14\uD0D5(), args[0], args[1]) });
+    if (fn === "\uCCB4\uD5D8\uC9C0\uC6B0\uAE30") return void res.json({ ok: true, \uAC12: await \uCCB4\uD5D8\uC9C0\uC6B0\uAE30(db, await \uCCB4\uD5D8\uBC14\uD0D5(), args[0]) });
     res.status(400).json({ ok: false, \uBA54\uC2DC\uC9C0: "\uC4F8 \uC218 \uC5C6\uB294 \uAE30\uB2A5\uC785\uB2C8\uB2E4: " + fn });
   } catch (e) {
     res.status(500).json({ ok: false, \uBA54\uC2DC\uC9C0: String(e?.message ?? e) });

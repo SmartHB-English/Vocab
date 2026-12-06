@@ -221,7 +221,7 @@ export class FirestoreRepository {
     if(fn==='학부모보기' && this.parentCache?.token===this.identity.token && this.parentCache.revision===catalog.revision && this.parentCache.until>Date.now()) {
       const value=this.parentCache.value; return args[1]?{ok:true,이름:value.이름,안낸수:value.안낸수}:jsonResult(value);
     }
-    if(fn==='푸시전송'||fn==='알림보내기'||fn==='체험목록') return this.auxiliary(fn,args);
+    if(fn==='푸시전송'||fn==='알림보내기'||['체험목록','체험고치기','체험지우기'].includes(fn)) return this.auxiliary(fn,args);
     const store = await this.load(catalog,ref=>getDoc(ref),{publicOnly,only:체험단어?(name=>['단어장목록','설정'].includes(name)||name.startsWith('단어_체험 ')):null});
     const started = Date.now();
     const ids = [];

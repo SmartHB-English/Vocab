@@ -2517,6 +2517,19 @@ html[data-theme] body:not(.hb0) .mascot-slot.onbar{transition:left .5s var(--eas
 /* END GENERATED services/shared-ui.css */
 /* 알 키우기 — 홈의 숙제 바로 아래. 그림에 색을 덧입히지 않는다 (그림마다 제 색 · 무늬가 있다) */
 /* 3일 체험 — 홈 맨 위 안내 띠 (체험띠그리기_) */
+/* 3일 체험 — 처음 들어올 때 탭을 돌며 보여 주는 안내 (체험안내_) · 체험에는 문장 탭이 없다 */
+html.trial [data-hbt="sent"]{display:none}
+html.trial #noti,html.trial #bellBox{display:none!important}   /* 「오늘 챙길 것」 — 체험은 띠와 안내로 대신한다 */
+.tour{position:fixed;inset:0;z-index:2147483000}
+.tour .hole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(20,16,12,.62);transition:all .28s ease;pointer-events:none}
+.tour .hole.none{box-shadow:none;background:rgba(20,16,12,.62);inset:0!important;border-radius:0;width:auto!important;height:auto!important}
+.tour .tip{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;padding:18px 18px 14px;border-radius:18px;background:var(--card,#fff);color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.25);transition:top .28s ease}
+.tour .tip .n{font-size:12px;font-weight:800;color:var(--primary)}
+.tour .tip h3{margin:4px 0 6px;font-size:18px;letter-spacing:-.3px}
+.tour .tip p{margin:0;font-size:15px;line-height:1.55;color:var(--sub)}
+.tour .tip .acts{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tour .tip .skip{background:none;border:0;padding:10px 4px;color:var(--sub);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tour .tip .next{margin-left:auto;padding:11px 22px;border:0;border-radius:12px;background:var(--primary);color:#fff;font:inherit;font-size:15px;font-weight:900;cursor:pointer}
 .trialbar{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:rgba(255,149,0,.12);color:var(--text);font-size:14px;font-weight:700;line-height:1.5}
 .trialbar span{font-size:13px;color:var(--sub);font-weight:700}
 .trialbar a{color:var(--primary);font-weight:900;text-decoration:none}
@@ -3732,6 +3745,8 @@ var DEMO = {
     ]};},
   /* 3일 체험 신청 — 진짜는 함수(aux 체험목록)가 준다. 미리보기는 한 줄 흉내 */
   체험목록:function(){ var t=Date.now(); return [{아이디:'체험1234',이름:'김체험',학년:'중학생',전화:'01012345678',만든때:t-864e5,끝날때:t+2*864e5,끝남:false,열어본수:2,마지막:t-3600e3}]; },
+  체험고치기:function(아이디,값){ var 목=DEMO.체험목록(); 목.forEach(function(x){ if(x.아이디===아이디){ x.이름=값.이름; x.학년=값.학년; x.전화=String(값.전화||'').replace(/\D/g,''); } }); return {ok:true, 목록:목}; },
+  체험지우기:function(아이디){ return {ok:true, 목록:DEMO.체험목록().filter(function(x){ return x.아이디!==아이디; })}; },
   공지가져오기:function(){
     return DEMO_공지.map(function(n){
       return {키:n.키, 제목:n.제목, 내용:n.내용, 만든날:'2026-09-23'}; });
@@ -5595,6 +5610,58 @@ function 체험띠그리기_(){
     '<br><span>학원 등록 문의 <a href="tel:' + esc(번호.replace(/\D/g, '')) + '">' + esc(번호) + '</a></span>';
 }
 
+/* 처음 들어온 체험생에게 탭을 하나씩 넘기며 보여 준다 — 그 기기에 한 번. 서버는 안 쓴다.
+   비추는 곳은 아래 탭 단추(있으면 그 화면의 첫 숙제 칸 대신 탭) · 마지막은 체험 띠. 아이와 학부모가 같이 보니 습니다체 */
+var 체험안내단계_ = [
+  {탭:'hw',   제목:'숙제', 글:'오늘의 체험 숙제입니다. 「시작」 을 누르면 단어를 외운 뒤 바로 시험까지 봅니다.'},
+  {탭:'mem',  제목:'외우기', 글:'단어 카드를 넘기면서 외웁니다. 소리도 들을 수 있습니다.'},
+  {탭:'test', 제목:'시험', 글:'혼자 시험을 볼 수 있습니다. 학원에 다니면 선생님이 낸 시험도 여기에 뜹니다.'},
+  {탭:'game', 제목:'게임', 글:'외운 단어로 게임을 합니다. 짝 맞추기와 글자 퍼즐이 있습니다.'},
+  {탭:'hw', 곳:'trialBar', 제목:'체험 기간', 글:'체험이 며칠 남았는지는 여기에서 볼 수 있습니다. 오늘 숙제부터 시작해 보십시오.'}
+];
+function 체험안내열쇠_(){ return 'hb_trial_tour_' + (체험_ && 체험_.아이디); }
+function 체험안내_(){
+  if(!체험_ || document.querySelector('.tour')) return;
+  try{ if(localStorage.getItem(체험안내열쇠_())) return; localStorage.setItem(체험안내열쇠_(), '1'); }catch(e){}
+  var 판 = document.createElement('div'); 판.className = 'tour'; 판.setAttribute('role', 'dialog'); 판.setAttribute('aria-label', '체험 안내');
+  판.innerHTML = '<div class="hole"></div><div class="tip"><span class="n"></span><h3></h3><p></p>' +
+    '<div class="acts"><button type="button" class="skip">건너뛰기</button><button type="button" class="next"></button></div></div>';
+  document.body.appendChild(판);
+  var 구멍 = 판.querySelector('.hole'), 말 = 판.querySelector('.tip'), i = 0;
+  function 탭단추(t){ return document.querySelector('[data-hbt="' + t + '"]'); }
+  function 맞추기(){
+    var 단 = 체험안내단계_[i];
+    var 곳 = 단.곳 ? $(단.곳) : 탭단추(단.탭);
+    var r = 곳 && 곳.getBoundingClientRect();
+    var 보임 = r && r.width > 0 && r.height > 0;
+    구멍.classList.toggle('none', !보임);
+    if(보임){
+      var 여 = 6;
+      구멍.style.left = (r.left - 여) + 'px'; 구멍.style.top = (r.top - 여) + 'px';
+      구멍.style.width = (r.width + 여 * 2) + 'px'; 구멍.style.height = (r.height + 여 * 2) + 'px';
+    }
+    var 높이 = 말.offsetHeight || 170, 창 = window.innerHeight;
+    var 위 = !보임 ? (창 - 높이) / 2 : (r.top + r.height / 2 > 창 / 2 ? r.top - 높이 - 18 : r.bottom + 18);
+    말.style.top = Math.max(12, Math.min(창 - 높이 - 12, 위)) + 'px';
+  }
+  function 그리기(){
+    var 단 = 체험안내단계_[i], 마지막 = i === 체험안내단계_.length - 1;
+    말.querySelector('.n').textContent = (i + 1) + ' / ' + 체험안내단계_.length;
+    말.querySelector('h3').textContent = 단.제목;
+    말.querySelector('p').textContent = 단.글;
+    말.querySelector('.next').textContent = 마지막 ? '시작하기' : '다음';
+    var 단추 = 탭단추(단.탭);
+    try{ if(단추 && 단추.onclick) 단추.onclick(); }catch(e){}
+    if(단.곳 === 'trialBar'){ var 띠 = $('trialBar'); if(띠 && 띠.scrollIntoView) 띠.scrollIntoView({block:'center'}); }
+    setTimeout(맞추기, 320);
+  }
+  function 닫기(){ window.removeEventListener('resize', 맞추기); 판.remove(); try{ show('home'); }catch(e){} }
+  말.querySelector('.next').onclick = function(){ if(i >= 체험안내단계_.length - 1) return 닫기(); i++; 그리기(); };
+  말.querySelector('.skip').onclick = 닫기;
+  window.addEventListener('resize', 맞추기);
+  그리기();
+}
+
 function 자동로그인_(){
   var a = 자동읽기_(); if(!a || !GAS) return;
   /* 학생 사이트에는 선생님 입구가 없다 — 예전에 「선생님」 으로 기억해 둔 기기는 그 기억을 지우고 학생 로그인 화면을 그대로 보인다 */
@@ -5738,7 +5805,7 @@ function enterHome(){
     유치들어가기_();
     return;
   }
-  if(체험_){ 체험띠그리기_(); var 종=$('bellBox'); if(종) 종.innerHTML=''; }   /* 체험은 알림을 켜지 않는다 */
+  if(체험_){ 체험띠그리기_(); var 종=$('bellBox'); if(종) 종.innerHTML=''; setTimeout(체험안내_, 700); }   /* 체험은 알림을 켜지 않는다 · 처음이면 탭 안내 */
   else {
     if(window.VocabNativePush) { 알림.됨=false; 알림.지금='끔'; 그리기_알림줄(); }
     알림채비_().then(그리기_알림줄);

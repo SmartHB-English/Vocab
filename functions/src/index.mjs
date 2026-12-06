@@ -10,7 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { FirestoreRepository } from '../../services/firestore-repository.mjs';
 import { pushAddressOk } from './push-address.mjs';
 import { sendScheduledNotices, noticeLogRows, sendNoticeWith } from './scheduled-push.mjs';
-import { 체험신청, 체험열기, 체험목록 } from './trial.mjs';
+import { 체험신청, 체험열기, 체험목록, 체험고치기, 체험지우기 } from './trial.mjs';
 export { pushAddressOk };
 
 initializeApp();
@@ -75,6 +75,8 @@ export const aux = onRequest({ region, cors: true, memory: '512MiB' }, async (re
     if (fn === '__그림파일') return void res.json({ ok: true, 값: await saveImage(args[1], args[2], args[3], args[4]) });
     if (fn === '알림보내기') return void res.json({ ok: true, 값: await sendNowNotice(args[1]) });
     if (fn === '체험목록') return void res.json({ ok: true, 값: await 체험목록(db, await 체험바탕()) });
+    if (fn === '체험고치기') return void res.json({ ok: true, 값: await 체험고치기(db, await 체험바탕(), args[0], args[1]) });
+    if (fn === '체험지우기') return void res.json({ ok: true, 값: await 체험지우기(db, await 체험바탕(), args[0]) });
     res.status(400).json({ ok: false, 메시지: '쓸 수 없는 기능입니다: ' + fn });
   } catch (e) {
     res.status(500).json({ ok: false, 메시지: String(e?.message ?? e) });

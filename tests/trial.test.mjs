@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { 체험신청, 체험열기, 체험목록, 체험끝, 몇째날, 전화정리, 하루최대 } from '../functions/src/trial.mjs';
+import { 체험신청, 체험열기, 체험목록, 체험고치기, 체험지우기, 체험끝, 몇째날, 전화정리, 하루최대 } from '../functions/src/trial.mjs';
 
 function 판() {
   const docs = new Map();
@@ -109,6 +109,47 @@ test('함수 — 손님용 trial(신청 · 열기)은 따로, 목록은 선생�
   const src = readFileSync(new URL('../functions/src/index.mjs', import.meta.url), 'utf8');
   assert.match(src, /export const trial = onRequest\(/);
   assert.match(src, /fn === '체험목록'/);
-  const aux = src.slice(src.indexOf('export const aux'), src.indexOf('export const aux') + 900);
+  const aux = src.slice(src.indexOf('export const aux'), src.indexOf('export const aux') + 2000);
   assert.ok(aux.indexOf('teacherOk') < aux.indexOf('체험목록'), '체험목록은 선생님 확인 뒤에');
+  for (const f of ['체험고치기', '체험지우기']) assert.ok(aux.indexOf('teacherOk') < aux.indexOf(`'${f}'`), f + ' 도 선생님 확인 뒤에');
+});
+
+test('선생님이 고치기 — 학년을 바꾸면 단어장도 바뀌고, 번호를 바꾸면 옛 번호는 풀린다', async () => {
+  const db = 판(), t = 서울('2026-12-06T15:00:00');
+  const r = await 체험신청(db, B, 값(), t);
+  const 답 = await 체험고치기(db, B, r.아이디, { 이름: '김고침', 학년: '고학년', 전화: '010-9999-0000' }, t + 1);
+  assert.equal(답.ok, true);
+  const d = db.docs.get(`${B}/trials/${r.아이디}`);
+  assert.deepEqual([d.이름, d.학년, d.전화, d.단어장], ['김고침', '고학년', '01099990000', '체험 고학년']);
+  assert.equal(답.목록[0].이름, '김고침');
+  assert.ok(!JSON.stringify(답.목록).includes('비번'));
+  assert.equal((await 체험신청(db, B, 값({ 이름: '새사람' }), t + 2)).ok, true, '옛 번호로 다시 신청 가능');
+  assert.equal((await 체험신청(db, B, 값({ 전화: '01099990000' }), t + 3)).ok, false, '새 번호는 막힌다');
+  const 열기 = await 체험열기(db, B, { 아이디: r.아이디, 비번: r.비번 }, t + 4);
+  assert.equal(열기.단어장, '체험 고학년');
+});
+
+test('고치기 — 다른 체험이 쓰는 번호로는 못 바꾸고, 틀린 값도 안 받는다', async () => {
+  const db = 판(), t = 서울('2026-12-06T15:00:00');
+  const 하나 = await 체험신청(db, B, 값({ 전화: '01000000001' }), t);
+  await 체험신청(db, B, 값({ 전화: '01000000002' }), t);
+  const 겹침 = await 체험고치기(db, B, 하나.아이디, { 이름: '김체험', 학년: '중학생', 전화: '01000000002' }, t);
+  assert.equal(겹침.ok, false);
+  assert.match(겹침.메시지, /다른 체험/);
+  assert.equal((await 체험고치기(db, B, 하나.아이디, { 이름: '', 학년: '중학생', 전화: '01000000001' }, t)).ok, false);
+  assert.equal((await 체험고치기(db, B, 하나.아이디, { 이름: '김', 학년: '대학생', 전화: '01000000001' }, t)).ok, false);
+  assert.equal((await 체험고치기(db, B, '체험0000', { 이름: '김', 학년: '중학생', 전화: '01000000003' }, t)).ok, false);
+});
+
+test('선생님이 지우기 — 문서와 목록 줄이 사라지고, 그 번호로 다시 신청할 수 있다', async () => {
+  const db = 판(), t = 서울('2026-12-06T15:00:00');
+  const r = await 체험신청(db, B, 값(), t);
+  const 답 = await 체험지우기(db, B, r.아이디, t + 1);
+  assert.equal(답.ok, true);
+  assert.deepEqual(답.목록, []);
+  assert.ok(!db.docs.has(`${B}/trials/${r.아이디}`));
+  assert.equal(db.docs.get(`${B}/trialMeta/index`).줄.length, 0);
+  assert.equal((await 체험열기(db, B, { 아이디: r.아이디, 비번: r.비번 }, t + 2)).ok, false);
+  assert.equal((await 체험신청(db, B, 값(), t + 3)).ok, true);
+  assert.equal((await 체험지우기(db, B, '아무거나', t)).ok, false);
 });
