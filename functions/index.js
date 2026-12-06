@@ -8755,7 +8755,7 @@ var FirestoreRepository = class {
       const value = this.parentCache.value;
       return args[1] ? { ok: true, \uC774\uB984: value.\uC774\uB984, \uC548\uB0B8\uC218: value.\uC548\uB0B8\uC218 } : jsonResult(value);
     }
-    if (fn === "\uD478\uC2DC\uC804\uC1A1" || fn === "\uC54C\uB9BC\uBCF4\uB0B4\uAE30") return this.auxiliary(fn, args);
+    if (fn === "\uD478\uC2DC\uC804\uC1A1" || fn === "\uC54C\uB9BC\uBCF4\uB0B4\uAE30" || fn === "\uCCB4\uD5D8\uBAA9\uB85D") return this.auxiliary(fn, args);
     const store = await this.load(catalog, (ref) => getDoc(ref), { publicOnly, only: \uCCB4\uD5D8\uB2E8\uC5B4 ? ((name) => ["\uB2E8\uC5B4\uC7A5\uBAA9\uB85D", "\uC124\uC815"].includes(name) || name.startsWith("\uB2E8\uC5B4_\uCCB4\uD5D8 ")) : null });
     const started = Date.now();
     const ids = [];
@@ -9109,13 +9109,13 @@ function \uC804\uD654\uC815\uB9AC(v) {
   return /^01[016789]\d{7,8}$/.test(d) ? d : "";
 }
 var \uD574\uC2DC = (t) => createHash("sha256").update(String(t)).digest("hex");
-var \uB05D\uB09C\uB9D0 = () => "\uCCB4\uD5D8\uC774 \uB05D\uB0AC\uC5B4\uC694. \uACC4\uC18D\uD558\uB824\uBA74 \uD559\uC6D0\uC5D0 \uBB38\uC758\uD574 \uC8FC\uC138\uC694 " + \uD559\uC6D0\uC5F0\uB77D\uCC98;
+var \uB05D\uB09C\uB9D0 = () => "\uCCB4\uD5D8\uC774 \uB05D\uB0AC\uC2B5\uB2C8\uB2E4. \uACC4\uC18D\uD558\uC2DC\uB824\uBA74 \uD559\uC6D0\uC5D0 \uBB38\uC758\uD574 \uC8FC\uC2ED\uC2DC\uC624 " + \uD559\uC6D0\uC5F0\uB77D\uCC98;
 async function \uCCB4\uD5D8\uC2E0\uCCAD(db2, base, \uAC12, \uC9C0\uAE08 = Date.now()) {
   const \uC774\uB984 = String(\uAC12?.\uC774\uB984 ?? "").trim(), \uD559\uB144 = String(\uAC12?.\uD559\uB144 ?? ""), \uC804\uD654 = \uC804\uD654\uC815\uB9AC(\uAC12?.\uC804\uD654);
-  if (\uAC12?.\uB3D9\uC758 !== true) return { ok: false, \uBA54\uC2DC\uC9C0: "\uAC1C\uC778\uC815\uBCF4 \uC218\uC9D1 \xB7 \uC774\uC6A9\uC5D0 \uB3D9\uC758\uD574 \uC8FC\uC154\uC57C \uCCB4\uD5D8\uC744 \uC2DC\uC791\uD560 \uC218 \uC788\uC5B4\uC694." };
-  if (!\uC774\uB984 || \uC774\uB984.length > 20) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC544\uC774 \uC774\uB984\uC744 \uC801\uC5B4 \uC8FC\uC138\uC694." };
-  if (!Object.hasOwn(\uCCB4\uD5D8\uD559\uB144, \uD559\uB144)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD559\uB144\uC744 \uACE8\uB77C \uC8FC\uC138\uC694." };
-  if (!\uC804\uD654) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD559\uBD80\uBAA8\uB2D8 \uD734\uB300\uC804\uD654 \uBC88\uD638\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694." };
+  if (\uAC12?.\uB3D9\uC758 !== true) return { ok: false, \uBA54\uC2DC\uC9C0: "\uAC1C\uC778\uC815\uBCF4 \uC218\uC9D1 \xB7 \uC774\uC6A9\uC5D0 \uB3D9\uC758\uD574 \uC8FC\uC154\uC57C \uCCB4\uD5D8\uC744 \uC2DC\uC791\uD558\uC2E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4." };
+  if (!\uC774\uB984 || \uC774\uB984.length > 20) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC544\uC774 \uC774\uB984\uC744 \uC785\uB825\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
+  if (!Object.hasOwn(\uCCB4\uD5D8\uD559\uB144, \uD559\uB144)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD559\uB144\uC744 \uC120\uD0DD\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
+  if (!\uC804\uD654) return { ok: false, \uBA54\uC2DC\uC9C0: "\uD559\uBD80\uBAA8\uB2D8 \uD734\uB300\uC804\uD654 \uBC88\uD638\uB97C \uD655\uC778\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
   const \uD3F0 = \uD574\uC2DC("\uCCB4\uD5D8|" + \uC804\uD654);
   const \uBAA9\uB85DRef = db2.doc(`${base}/trialMeta/index`);
   return db2.runTransaction(async (t) => {
@@ -9123,17 +9123,17 @@ async function \uCCB4\uD5D8\uC2E0\uCCAD(db2, base, \uAC12, \uC9C0\uAE08 = Date.n
     const \uBC84\uB9B4\uB54C = \uC9C0\uAE08 - \uB0A8\uACA8\uB458\uC77C\uC218 * \uD558\uB8E83;
     const \uB0A8\uAE38 = [], \uBC84\uB9B4 = [];
     for (const x of \uBAA9\uB85D.\uC904 ?? []) (x.\uB05D\uB0A0\uB54C < \uBC84\uB9B4\uB54C ? \uBC84\uB9B4 : \uB0A8\uAE38).push(x);
-    if (\uB0A8\uAE38.some((x) => x.\uD3F0 === \uD3F0)) return { ok: false, \uC774\uBBF8: true, \uBA54\uC2DC\uC9C0: "\uC774 \uBC88\uD638\uB85C\uB294 \uC774\uBBF8 \uCCB4\uD5D8\uD558\uC168\uC5B4\uC694. \uACC4\uC18D\uD558\uC2DC\uB824\uBA74 \uD559\uC6D0\uC5D0 \uBB38\uC758\uD574 \uC8FC\uC138\uC694 " + \uD559\uC6D0\uC5F0\uB77D\uCC98 };
+    if (\uB0A8\uAE38.some((x) => x.\uD3F0 === \uD3F0)) return { ok: false, \uC774\uBBF8: true, \uBA54\uC2DC\uC9C0: "\uC774 \uBC88\uD638\uB85C\uB294 \uC774\uBBF8 \uCCB4\uD5D8\uD558\uC168\uC2B5\uB2C8\uB2E4. \uACC4\uC18D\uD558\uC2DC\uB824\uBA74 \uD559\uC6D0\uC5D0 \uBB38\uC758\uD574 \uC8FC\uC2ED\uC2DC\uC624 " + \uD559\uC6D0\uC5F0\uB77D\uCC98 };
     const \uC624\uB298 = \uC11C\uC6B8\uB0A0(\uC9C0\uAE08), \uB0A0 = {};
     for (const [d, n] of Object.entries(\uBAA9\uB85D.\uB0A0 ?? {})) if (d >= \uC11C\uC6B8\uB0A0(\uBC84\uB9B4\uB54C)) \uB0A0[d] = n;
-    if ((\uB0A0[\uC624\uB298] ?? 0) >= \uD558\uB8E8\uCD5C\uB300) return { ok: false, \uB9C8\uAC10: true, \uBA54\uC2DC\uC9C0: "\uC624\uB298 \uCCB4\uD5D8 \uC2E0\uCCAD\uC774 \uB9C8\uAC10\uB410\uC5B4\uC694. \uB0B4\uC77C \uB2E4\uC2DC \uC2E0\uCCAD\uD574 \uC8FC\uC138\uC694." };
+    if ((\uB0A0[\uC624\uB298] ?? 0) >= \uD558\uB8E8\uCD5C\uB300) return { ok: false, \uB9C8\uAC10: true, \uBA54\uC2DC\uC9C0: "\uC624\uB298 \uCCB4\uD5D8 \uC2E0\uCCAD\uC774 \uB9C8\uAC10\uB418\uC5C8\uC2B5\uB2C8\uB2E4. \uB0B4\uC77C \uB2E4\uC2DC \uC2E0\uCCAD\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
     const \uC4F0\uB294 = new Set(\uB0A8\uAE38.map((x) => x.\uC544\uC774\uB514));
     let \uC544\uC774\uB514 = "";
     for (let i = 0; i < 60 && !\uC544\uC774\uB514; i++) {
       const c = "\uCCB4\uD5D8" + randomInt(1e3, 1e4);
       if (!\uC4F0\uB294.has(c)) \uC544\uC774\uB514 = c;
     }
-    if (!\uC544\uC774\uB514) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC7A0\uC2DC \uB4A4\uC5D0 \uB2E4\uC2DC \uC2E0\uCCAD\uD574 \uC8FC\uC138\uC694." };
+    if (!\uC544\uC774\uB514) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC7A0\uC2DC \uD6C4 \uB2E4\uC2DC \uC2E0\uCCAD\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
     const \uBE44\uBC88 = String(randomInt(1e3, 1e4)), \uB05D\uB0A0\uB54C = \uCCB4\uD5D8\uB05D(\uC9C0\uAE08), \uC815\uBCF4 = \uCCB4\uD5D8\uD559\uB144[\uD559\uB144];
     t.set(db2.doc(`${base}/trials/${\uC544\uC774\uB514}`), {
       \uC544\uC774\uB514,
@@ -9155,10 +9155,10 @@ async function \uCCB4\uD5D8\uC2E0\uCCAD(db2, base, \uAC12, \uC9C0\uAE08 = Date.n
 }
 async function \uCCB4\uD5D8\uC5F4\uAE30(db2, base, \uAC12, \uC9C0\uAE08 = Date.now()) {
   const \uC544\uC774\uB514 = String(\uAC12?.\uC544\uC774\uB514 ?? "").trim(), \uBE44\uBC88 = String(\uAC12?.\uBE44\uBC88 ?? "").trim();
-  if (!/^체험\d{4}$/.test(\uC544\uC774\uB514)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uCCB4\uD5D8 \uC544\uC774\uB514\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694." };
+  if (!/^체험\d{4}$/.test(\uC544\uC774\uB514)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uCCB4\uD5D8 \uC544\uC774\uB514\uB97C \uD655\uC778\uD574 \uC8FC\uC2ED\uC2DC\uC624." };
   const ref = db2.doc(`${base}/trials/${\uC544\uC774\uB514}`);
   const d = (await ref.get()).data();
-  if (!d || d.\uBE44\uBC88\uD574\uC2DC !== \uD574\uC2DC(\uC544\uC774\uB514 + "|" + \uBE44\uBC88)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC544\uC774\uB514\uB098 \uBE44\uBC00\uBC88\uD638\uAC00 \uB2EC\uB77C\uC694." };
+  if (!d || d.\uBE44\uBC88\uD574\uC2DC !== \uD574\uC2DC(\uC544\uC774\uB514 + "|" + \uBE44\uBC88)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uC544\uC774\uB514\uB098 \uBE44\uBC00\uBC88\uD638\uAC00 \uB2E4\uB985\uB2C8\uB2E4." };
   if (\uC9C0\uAE08 >= d.\uB05D\uB0A0\uB54C) return { ok: false, \uB05D\uB0A8: true, \uC774\uB984: d.\uC774\uB984, \uBA54\uC2DC\uC9C0: \uB05D\uB09C\uB9D0() };
   await ref.set({ \uC5F4\uC5B4\uBCF8\uC218: (Number(d.\uC5F4\uC5B4\uBCF8\uC218) || 0) + 1, \uB9C8\uC9C0\uB9C9: \uC9C0\uAE08 }, { merge: true });
   const \uC815\uBCF4 = \uCCB4\uD5D8\uD559\uB144[d.\uD559\uB144] ?? \uCCB4\uD5D8\uD559\uB144.\uC800\uD559\uB144;
@@ -9272,7 +9272,7 @@ var trial = onRequest({ region, cors: true }, async (req, res) => {
     if (fn === "\uC5F4\uAE30") return void res.json(await \uCCB4\uD5D8\uC5F4\uAE30(db, await \uCCB4\uD5D8\uBC14\uD0D5(), args[0]));
     res.status(400).json({ ok: false, \uBA54\uC2DC\uC9C0: "\uC4F8 \uC218 \uC5C6\uB294 \uAE30\uB2A5\uC785\uB2C8\uB2E4: " + fn });
   } catch (e) {
-    res.status(500).json({ ok: false, \uBA54\uC2DC\uC9C0: "\uC7A0\uC2DC \uB4A4\uC5D0 \uB2E4\uC2DC \uD574 \uC8FC\uC138\uC694." });
+    res.status(500).json({ ok: false, \uBA54\uC2DC\uC9C0: "\uC7A0\uC2DC \uD6C4 \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC2ED\uC2DC\uC624." });
   }
 });
 async function runMonthlyAward() {

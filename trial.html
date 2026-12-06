@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>인왕보카 3일 무료 체험</title>
-<meta name="description" content="홍제인왕해법영어 학생들이 쓰는 영단어 앱을 3일 동안 무료로 써 보세요.">
+<meta name="description" content="홍제인왕해법영어 학생들이 쓰는 영단어 앱을 3일 동안 무료로 체험하실 수 있습니다.">
 <link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#F6F4F1;--card:#fff;--text:#1C1917;--sub:#78716C;--line:#E7E5E4;--primary:#FF9500;--primary-ink:#fff;--ng:#DC2626;--soft:rgba(255,149,0,.12)}
@@ -43,10 +43,10 @@ button.line{background:transparent;color:var(--text);border:1.5px solid var(--li
 </style>
 </head><body><main>
 <h1>인왕보카<br>3일 무료 체험</h1>
-<p class="lead">홍제인왕해법영어 학생들이 쓰는 영단어 앱이에요. 학년에 맞는 단어를 하루 몫씩, 사흘 동안 풀어 볼 수 있어요.</p>
+<p class="lead">홍제인왕해법영어 학생들이 쓰는 영단어 앱입니다. 학년에 맞는 단어를 하루 몫씩, 사흘 동안 풀어 보실 수 있습니다.</p>
 
 <section class="card" id="formCard">
-  <p class="who">학부모님이 직접 입력해 주세요.</p>
+  <p class="who">학부모님께서 직접 입력해 주십시오.</p>
   <div class="row"><label class="f" for="nm">아이 이름</label><input id="nm" type="text" maxlength="20" autocomplete="off"></div>
   <div class="row"><span class="f" style="display:block;margin-bottom:6px;font-size:14px;font-weight:800">학년</span>
     <div class="grades" role="radiogroup">
@@ -61,10 +61,10 @@ button.line{background:transparent;color:var(--text);border:1.5px solid var(--li
     <table>
       <tr><th>수집 항목</th><td>아이 이름, 학년, 학부모님 휴대전화 번호</td></tr>
       <tr><th>이용 목적</th><td>체험 계정 만들기, 체험 안내와 학원 등록 상담 연락</td></tr>
-      <tr><th>보관 기간</th><td>체험이 끝나고 30일 뒤 지워요</td></tr>
+      <tr><th>보관 기간</th><td>체험이 끝나고 30일 뒤</td></tr>
     </table>
-    동의하지 않으셔도 되지만, 그러면 체험을 시작할 수 없어요. 만 14세 미만 아이는 보호자가 직접 동의해 주셔야 해요.
-    자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 있어요.
+    동의하지 않으실 수 있으나, 동의하지 않으시면 체험을 시작할 수 없습니다. 만 14세 미만 아동은 보호자께서 직접 동의해 주셔야 합니다.
+    자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인하실 수 있습니다.
     <label class="check"><input id="ok" type="checkbox">위 내용에 동의합니다 (보호자)</label>
   </div>
   <button id="go" style="margin-top:18px">3일 체험 시작하기</button>
@@ -72,10 +72,10 @@ button.line{background:transparent;color:var(--text);border:1.5px solid var(--li
 </section>
 
 <section class="card done hide" id="doneCard">
-  <h2>체험이 시작됐어요</h2>
+  <h2>체험이 시작되었습니다</h2>
   <p class="small" id="until"></p>
   <div class="id"><span>아이디</span><b id="outId"></b><span>비밀번호</span><b id="outPw"></b></div>
-  <p class="small">아이디와 비밀번호를 꼭 적어 두세요. 다른 기기나 인왕보카 앱에서도 이 아이디로 들어갈 수 있어요. 로그인 화면의 이름 칸에 아이디를, 비밀번호 칸에 비밀번호를 넣으면 돼요.</p>
+  <p class="small">아이디와 비밀번호를 꼭 적어 두십시오. 다른 기기나 인왕보카 앱에서도 이 아이디로 들어가실 수 있습니다. 로그인 화면의 이름 칸에 아이디를, 비밀번호 칸에 비밀번호를 입력하시면 됩니다.</p>
   <button id="start">바로 시작하기</button>
 </section>
 
@@ -93,23 +93,23 @@ button.line{background:transparent;color:var(--text);border:1.5px solid var(--li
   $('go').onclick = function(){
     var 학년 = (document.querySelector('input[name=g]:checked') || {}).value || '';
     var 값 = { 이름: $('nm').value.trim(), 학년: 학년, 전화: $('ph').value, 동의: $('ok').checked };
-    if(!값.이름){ $('msg').textContent = '아이 이름을 적어 주세요.'; $('nm').focus(); return; }
-    if(!학년){ $('msg').textContent = '학년을 골라 주세요.'; return; }
-    if(!/^01[016789]\d{7,8}$/.test(값.전화.replace(/\D/g, ''))){ $('msg').textContent = '학부모님 휴대전화 번호를 확인해 주세요.'; $('ph').focus(); return; }
-    if(!값.동의){ $('msg').textContent = '개인정보 수집 · 이용에 동의해 주셔야 체험을 시작할 수 있어요.'; return; }
+    if(!값.이름){ $('msg').textContent = '아이 이름을 입력해 주십시오.'; $('nm').focus(); return; }
+    if(!학년){ $('msg').textContent = '학년을 선택해 주십시오.'; return; }
+    if(!/^01[016789]\d{7,8}$/.test(값.전화.replace(/\D/g, ''))){ $('msg').textContent = '학부모님 휴대전화 번호를 확인해 주십시오.'; $('ph').focus(); return; }
+    if(!값.동의){ $('msg').textContent = '개인정보 수집 · 이용에 동의해 주셔야 체험을 시작하실 수 있습니다.'; return; }
     var 단추 = this; 단추.disabled = true; 단추.textContent = '만드는 중…'; $('msg').textContent = '';
     fetch(주소, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fn: '신청', args: [값] }) })
       .then(function(r){ return r.json(); })
       .then(function(r){
-        if(!r || !r.ok){ $('msg').textContent = (r && r.메시지) || '신청하지 못했어요. 잠시 뒤에 다시 해 주세요.'; return; }
+        if(!r || !r.ok){ $('msg').textContent = (r && r.메시지) || '신청하지 못했습니다. 잠시 후 다시 시도해 주십시오.'; return; }
         받은 = r;
         $('outId').textContent = r.아이디; $('outPw').textContent = r.비번;
         var 끝 = new Date(r.끝날때 - 1);
-        $('until').textContent = (끝.getMonth() + 1) + '월 ' + 끝.getDate() + '일 밤까지 쓸 수 있어요.';
+        $('until').textContent = (끝.getMonth() + 1) + '월 ' + 끝.getDate() + '일 밤까지 이용하실 수 있습니다.';
         $('formCard').classList.add('hide'); $('doneCard').classList.remove('hide');
         window.scrollTo(0, 0);
       })
-      .catch(function(){ $('msg').textContent = '연결이 잠깐 끊겼어요. 다시 눌러 주세요.'; })
+      .catch(function(){ $('msg').textContent = '연결이 잠시 끊겼습니다. 다시 눌러 주십시오.'; })
       .then(function(){ 단추.disabled = false; 단추.textContent = '3일 체험 시작하기'; });
   };
   /* 같은 주소(깃헙 페이지)의 학생 화면이 이 기억으로 바로 들어간다 — index.html 의 자동로그인_ */

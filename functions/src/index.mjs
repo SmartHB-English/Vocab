@@ -96,7 +96,7 @@ export const trial = onRequest({ region, cors: true }, async (req, res) => {
     if (fn === '열기') return void res.json(await 체험열기(db, await 체험바탕(), args[0]));
     res.status(400).json({ ok: false, 메시지: '쓸 수 없는 기능입니다: ' + fn });
   } catch (e) {
-    res.status(500).json({ ok: false, 메시지: '잠시 뒤에 다시 해 주세요.' });
+    res.status(500).json({ ok: false, 메시지: '잠시 후 다시 시도해 주십시오.' });
   }
 });
 

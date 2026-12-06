@@ -82,7 +82,7 @@ test('열기 — 맞는 비번이면 단어장 · 하루 몫 · 몇째 날을 �
   assert.equal(db.docs.get(`${B}/trials/${r.아이디}`).열어본수, 2);
   const 끝 = await 체험열기(db, B, { 아이디: r.아이디, 비번: r.비번 }, 서울('2026-12-09T00:00:01'));
   assert.deepEqual([끝.ok, 끝.끝남], [false, true]);
-  assert.match(끝.메시지, /학원에 문의해 주세요 010-7760-4758/);
+  assert.match(끝.메시지, /학원에 문의해 주십시오 010-7760-4758/);
   assert.equal(db.docs.get(`${B}/trials/${r.아이디}`).열어본수, 2, '끝난 뒤에는 안 센다');
 });
 

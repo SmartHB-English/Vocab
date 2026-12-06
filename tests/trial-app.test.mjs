@@ -136,8 +136,8 @@ test('신청 페이지(trial.html)는 웹에만 — 앱 번들(FILES)에 안 들
   const 만들기 = readFileSync(new URL('../scripts/build-app.mjs', import.meta.url), 'utf8');
   assert.ok(!만들기.includes('trial.html'), '앱 안에서 개인정보를 받지 않는다');
   const 쪽 = readFileSync(new URL('../trial.html', import.meta.url), 'utf8');
-  assert.match(쪽, /학부모님이 직접 입력해 주세요/);
-  assert.match(쪽, /체험이 끝나고 30일 뒤 지워요/);
+  assert.match(쪽, /학부모님께서 직접 입력해 주십시오/);
+  assert.match(쪽, /<td>체험이 끝나고 30일 뒤<\/td>/);
   assert.match(쪽, /if\(!값\.동의\)/);
   assert.match(쪽, /fn: '신청'/);
   const 방침 = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
