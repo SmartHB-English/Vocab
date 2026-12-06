@@ -2577,7 +2577,7 @@ html[data-theme="high"]{--eggglow:rgba(255,255,255,.16)}
       <button class="btn" id="btnLogin">시작하기</button>
       <div id="loginMsg" class="center sub mt"></div>
     </div>
-    <div class="mt"><button class="btn line sm" id="btnGuide">처음이신가요? 사용법 보기</button></div>
+    <div class="mt"><button class="btn line sm" id="btnGuide">가입 · 3일 무료 체험</button></div>
     <div class="mt"><button class="btn line sm" id="btnParentGo">학부모이신가요?</button></div>
     <div class="foot"><span id="verTag" style="opacity:.55"></span></div>
   </section>
@@ -5691,7 +5691,9 @@ function 사용법열기(){
   if(!앱주소){ toast('구글에 올린 뒤에 열 수 있어요'); return; }
   window.open(앱주소+'?p=guide','_blank');
 }
-$('btnGuide').onclick=사용법열기;
+/* 로그인 아래 — 가입 · 3일 무료 체험 (학원 밖 신청 페이지 trial.html). 바깥 주소라 앱 안에서는 기기 브라우저로 열린다
+   (Capacitor 는 앱 주소가 아닌 곳을 브라우저로 넘긴다) — 앱 안에서는 개인정보를 받지 않는다. 사용법은 홈의 「사용법 보기」 에 그대로 있다 */
+$('btnGuide').onclick=function(){ location.href='https://smarthb-english.github.io/Vocab/trial.html'; };
 $('btnGuide2').onclick=사용법열기;
 
 /* ================================================================

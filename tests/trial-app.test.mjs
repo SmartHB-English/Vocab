@@ -143,3 +143,11 @@ test('신청 페이지(trial.html)는 웹에만 — 앱 번들(FILES)에 안 들
   const 방침 = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
   assert.match(방침, /3일 무료 체험 신청/);
 });
+
+test('로그인 화면 — 「처음이신가요」 자리에 「가입 · 3일 무료 체험」, 바깥 주소(앱에서는 브라우저로)', () => {
+  assert.match(html, /id="btnGuide">가입 · 3일 무료 체험<\/button>/);
+  assert.ok(!html.includes('처음이신가요'));
+  assert.match(html, /\$\('btnGuide'\)\.onclick=function\(\)\{ location\.href='https:\/\/smarthb-english\.github\.io\/Vocab\/trial\.html'; \};/);
+  const 설정 = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
+  assert.ok(!(설정.server?.allowNavigation ?? []).some(h => String(h).includes('github.io')), '앱 안에서 열리게 바꾸지 않는다');
+});
