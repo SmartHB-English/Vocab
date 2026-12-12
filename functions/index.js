@@ -677,6 +677,7 @@ function createLegacyEngine(dependencies) {
     \uACFC\uB123\uAE30,
     \uD574\uBC95\uB2E8\uC5B4\uC7A5\uB123\uAE30,
     \uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uB123\uAE30,
+    \uD544\uC218\uB2E8\uC5B4\uC7A5\uB123\uAE30,
     \uC7AC\uC751\uC2DC\uB354\uC8FC\uAE30,
     \uC218\uC5C5\uD2C0\uC800\uC7A5,
     \uC218\uC5C5\uD2C0\uC0AD\uC81C,
@@ -3110,6 +3111,7 @@ function createLegacyEngine(dependencies) {
     \uB2E8\uC5B4\uC0AD\uC81C: 1,
     \uB2E8\uC5B4\uBD99\uC5EC\uB123\uAE30: 1,
     \uD574\uBC95\uB2E8\uC5B4\uC7A5\uB123\uAE30: 1,
+    \uD544\uC218\uB2E8\uC5B4\uC7A5\uB123\uAE30: 1,
     \uADF8\uB9BC\uC62C\uB9AC\uAE30: 1,
     \uADF8\uB9BC\uC5EC\uB7EC\uAC1C: 1,
     \uADF8\uB9BC\uC9C0\uC6B0\uAE30: 1,
@@ -7317,6 +7319,10 @@ function createLegacyEngine(dependencies) {
   function \uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uB123\uAE30(\uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30) {
     return \uBA38\uB9AC\uB2E8\uC5B4\uC7A5\uB123\uAE30_(\uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uBA38\uB9AC_, \uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30);
   }
+  var \uD544\uC218\uB2E8\uC5B4\uC7A5\uBA38\uB9AC_ = "\uD544\uC218 ";
+  function \uD544\uC218\uB2E8\uC5B4\uC7A5\uB123\uAE30(\uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30) {
+    return \uBA38\uB9AC\uB2E8\uC5B4\uC7A5\uB123\uAE30_(\uD544\uC218\uB2E8\uC5B4\uC7A5\uBA38\uB9AC_, \uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30);
+  }
   function \uBA38\uB9AC\uB2E8\uC5B4\uC7A5\uB123\uAE30_(\uBA38\uB9AC, \uBE44\uBC88, \uB2E8\uC5B4\uC7A5, \uBCF8\uBB38, \uB808\uC2A8\uD06C\uAE30) {
     if (!\uC120\uC0DD\uB2D8\uD655\uC778_(\uBE44\uBC88)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uBE44\uBC00\uBC88\uD638\uAC00 \uB2E4\uB985\uB2C8\uB2E4." };
     var \uC774\uB984 = s_(\uB2E8\uC5B4\uC7A5);
@@ -8009,7 +8015,7 @@ function createLegacyEngine(dependencies) {
       return \uC54C\uB9BC\uAE30\uB85D\uC4F0\uAE30_(rows);
     },
     assistant(name, args = []) {
-      if (!["\uC120\uC0DD\uB2D8\uAE30\uBCF8", "\uC120\uC0DD\uB2D8\uAE30\uB85D", "\uCCB4\uD06C\uC790\uB8CC", "\uC219\uC81C\uC608\uC57D\uBAA9\uB85D", "\uB2E4\uC74C\uC219\uC81C\uBF51\uAE30", "\uC9C4\uB3C4\uC219\uC81C\uB0B4\uAE30", "\uBA85\uB2E8\uAC00\uC838\uC624\uAE30", "\uAD50\uC7AC\uC77C\uAD04", "\uD574\uBC95\uB2E8\uC5B4\uC7A5\uB123\uAE30", "\uC624\uB798\uB41C\uAE30\uB85D\uC815\uB9ACAPI", "\uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uB123\uAE30"].includes(name) || !Object.prototype.hasOwnProperty.call(\uC5F4\uB9B0\uAE30\uB2A5_, name)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uBE44\uC11C\uAC00 \uBD80\uB97C \uC218 \uC5C6\uB294 \uAE30\uB2A5\uC785\uB2C8\uB2E4: " + name };
+      if (!["\uC120\uC0DD\uB2D8\uAE30\uBCF8", "\uC120\uC0DD\uB2D8\uAE30\uB85D", "\uCCB4\uD06C\uC790\uB8CC", "\uC219\uC81C\uC608\uC57D\uBAA9\uB85D", "\uB2E4\uC74C\uC219\uC81C\uBF51\uAE30", "\uC9C4\uB3C4\uC219\uC81C\uB0B4\uAE30", "\uBA85\uB2E8\uAC00\uC838\uC624\uAE30", "\uAD50\uC7AC\uC77C\uAD04", "\uD574\uBC95\uB2E8\uC5B4\uC7A5\uB123\uAE30", "\uC624\uB798\uB41C\uAE30\uB85D\uC815\uB9ACAPI", "\uCCB4\uD5D8\uB2E8\uC5B4\uC7A5\uB123\uAE30", "\uD544\uC218\uB2E8\uC5B4\uC7A5\uB123\uAE30"].includes(name) || !Object.prototype.hasOwnProperty.call(\uC5F4\uB9B0\uAE30\uB2A5_, name)) return { ok: false, \uBA54\uC2DC\uC9C0: "\uBE44\uC11C\uAC00 \uBD80\uB97C \uC218 \uC5C6\uB294 \uAE30\uB2A5\uC785\uB2C8\uB2E4: " + name };
       \uC77D\uC740\uAC83_ = null;
       const result = \uC5F4\uB9B0\uAE30\uB2A5_[name].apply(null, [setting_("\uC120\uC0DD\uB2D8\uBE44\uBC00\uBC88\uD638", "1234")].concat(Array.isArray(args) ? args : []));
       \uB2F4\uC740\uAC83\uBC84\uB9AC\uAE30_(name);
@@ -8284,6 +8290,42 @@ function \uC904\uC9C0\uC6B0\uAE30(store, { \uD45C, \uC904\uB4E4 } = {}, { \uC9C0
   for (const \uD589 of [...\uD589\uB4E4].sort((a, b) => b - a)) sheet.deleteRow(\uD589);
   return { \uD45C, \uC9C0\uC6B4 };
 }
+var \uD1B5\uC9F8\uD589 = "\uD45C";
+var \uBCF4\uAD00\uBA38\uB9AC = "\uD734\uC9C0\uD1B5_";
+function \uD45C\uD1B5\uC9F8\uC9C0\uC6B0\uAE30(store, \uC774\uB984, { \uC9C0\uAE08 = Date.now(), \uB204\uAC00 = "\uC120\uC0DD\uB2D8", \uBC88\uD638 } = {}) {
+  const sheet = store.getSheetByName(\uC774\uB984);
+  if (!sheet) throw new Error("\u300C" + \uC774\uB984 + "\u300D \uD45C\uAC00 \uC5C6\uC5B4\uC694.");
+  if (\uC774\uB984 === \uD734\uC9C0\uD1B5\uC774\uB984 || \uC774\uB984.startsWith(\uBCF4\uAD00\uBA38\uB9AC)) throw new Error("\uD734\uC9C0\uD1B5 \uD45C\uB294 \uC9C0\uC6B8 \uC218 \uC5C6\uC5B4\uC694.");
+  const n = \uBC88\uD638 ? \uBC88\uD638() : Math.random().toString(36).slice(2, 12);
+  const \uBCF4\uAD00 = \uBCF4\uAD00\uBA38\uB9AC + n;
+  const \uB05D = sheet.getLastRow(), \uC904\uC218 = Math.max(0, \uB05D - 1);
+  const \uB9DB\uBCF4\uAE30 = \uB05D < 2 ? [] : sheet.getRange(2, 1, Math.min(\uC904\uC218, 3), \uD3ED(sheet)).getValues().map((\uC904) => \uC904.slice(1).filter((v) => v !== "" && v != null).join(" "));
+  const \uD1B5 = \uD734\uC9C0\uD1B5(store);
+  sheet.setName(\uBCF4\uAD00);
+  \uD1B5.appendRow([new Date(\uC9C0\uAE08), \uC774\uB984, \uD1B5\uC9F8\uD589, pack(["\uD45C \uD1B5\uC9F8 \xB7 " + \uC904\uC218 + "\uC904", ...\uB9DB\uBCF4\uAE30]), pack({ \uBCF4\uAD00\uD45C: \uBCF4\uAD00 }), "", n, \uB204\uAC00]);
+  return { \uD45C: \uC774\uB984, \uBC88\uD638: n, \uC904\uC218, \uBCF4\uAD00\uD45C: \uBCF4\uAD00 };
+}
+var \uC9C0\uC6B4\uB54C\uAC12 = (v) => v instanceof Date ? v.getTime() : String(v);
+function \uC9DD\uBC88\uD638\uB4E4(\uD1B5, \uACE0\uB978\uD589\uB4E4) {
+  const \uB05D = \uD1B5.getLastRow();
+  if (\uB05D < 2) return [];
+  const \uC904\uB4E4 = \uD1B5.getRange(2, 1, \uB05D - 1, 7).getValues().map(([\uB54C, \uD45C, \uC6D0\uB798\uD589, \uB0B4\uC6A9, , , \uBC88\uD638]) => {
+    let \uC2DC\uD2B8 = "";
+    if (String(\uD45C) === "\uB2E8\uC5B4\uC7A5\uBAA9\uB85D") {
+      try {
+        \uC2DC\uD2B8 = String((JSON.parse(\uB0B4\uC6A9 || "[]") || [])[2] ?? "").trim();
+      } catch (e) {
+      }
+    }
+    return { \uB54C: \uC9C0\uC6B4\uB54C\uAC12(\uB54C), \uD45C: String(\uD45C), \uD1B5\uC9F8: String(\uC6D0\uB798\uD589) === \uD1B5\uC9F8\uD589, \uC2DC\uD2B8, \uBC88\uD638: String(\uBC88\uD638) };
+  });
+  const \uB354 = [];
+  for (const r of \uACE0\uB978\uD589\uB4E4) {
+    const j = \uC904\uB4E4[r - 2];
+    for (const k of \uC904\uB4E4) if (k !== j && k.\uB54C === j.\uB54C && (j.\uD1B5\uC9F8 && !k.\uD1B5\uC9F8 && k.\uD45C === "\uB2E8\uC5B4\uC7A5\uBAA9\uB85D" && k.\uC2DC\uD2B8 === j.\uD45C || !j.\uD1B5\uC9F8 && j.\uC2DC\uD2B8 && k.\uD1B5\uC9F8 && k.\uD45C === j.\uC2DC\uD2B8)) \uB354.push(k.\uBC88\uD638);
+  }
+  return \uB354;
+}
 function \uC904\uB07C\uC6B0\uAE30(sheet, \uD589, \uAC12\uB4E4, \uBA54\uBAA8\uB4E4) {
   const cells = {};
   for (const [key, cell] of Object.entries(sheet.cells)) {
@@ -8301,17 +8343,32 @@ var \uD480\uAE30 = (\uAE00) => \uAE00 ? JSON.parse(\uAE00, (_, v) => v && typeof
 function \uB418\uC0B4\uB9AC\uAE30(store, { \uBC88\uD638\uB4E4 } = {}) {
   const \uD1B5 = store.getSheetByName(\uD734\uC9C0\uD1B5\uC774\uB984);
   if (!Array.isArray(\uBC88\uD638\uB4E4) || !\uBC88\uD638\uB4E4.length) throw new Error("\uB418\uC0B4\uB9B4 \uC904\uC744 \uACE8\uB77C \uC8FC\uC138\uC694.");
-  const \uCC3E\uC74C = [];
-  for (const n of \uBC88\uD638\uB4E4) {
-    let \uD589 = 0;
+  const \uD589\uCC3E\uAE30 = (n) => {
     if (\uD1B5) {
-      for (let r = 2; r <= \uD1B5.getLastRow(); r++) if (String(\uD1B5.getRange(r, 7).getValue()) === String(n)) {
-        \uD589 = r;
-        break;
-      }
+      for (let r = 2; r <= \uD1B5.getLastRow(); r++) if (String(\uD1B5.getRange(r, 7).getValue()) === String(n)) return r;
     }
+    return 0;
+  };
+  const \uACE0\uB978\uD589\uB4E4 = \uBC88\uD638\uB4E4.map(\uD589\uCC3E\uAE30);
+  if (\uACE0\uB978\uD589\uB4E4.some((r) => !r)) throw new \uCDA9\uB3CC("\uC774\uBBF8 \uB418\uC0B4\uB838\uAC70\uB098 \uD734\uC9C0\uD1B5\uC5D0\uC11C \uBE44\uC6B4 \uC904\uC774\uC5D0\uC694. \uC0C8\uB85C \uBD88\uB7EC\uC640 \uC8FC\uC138\uC694.");
+  const \uBAA8\uB450 = [.../* @__PURE__ */ new Set([...\uBC88\uD638\uB4E4.map(String), ...\uC9DD\uBC88\uD638\uB4E4(\uD1B5, \uACE0\uB978\uD589\uB4E4)])];
+  const \uCC3E\uC74C = [], \uD1B5\uC9F8 = [];
+  for (const n of \uBAA8\uB450) {
+    const \uD589 = \uD589\uCC3E\uAE30(n);
     if (!\uD589) throw new \uCDA9\uB3CC("\uC774\uBBF8 \uB418\uC0B4\uB838\uAC70\uB098 \uD734\uC9C0\uD1B5\uC5D0\uC11C \uBE44\uC6B4 \uC904\uC774\uC5D0\uC694. \uC0C8\uB85C \uBD88\uB7EC\uC640 \uC8FC\uC138\uC694.");
     const [\uC9C0\uC6B4\uB54C, \uD45C, \uC6D0\uB798\uD589, \uB0B4\uC6A9, \uBA54\uBAA8, \uC228\uAE40] = \uD1B5.getRange(\uD589, 1, 1, 6).getValues()[0];
+    if (String(\uC6D0\uB798\uD589) === \uD1B5\uC9F8\uD589) {
+      const \uBCF4\uAD00 = store.getSheetByName(String((\uD480\uAE30(\uBA54\uBAA8) || {}).\uBCF4\uAD00\uD45C ?? ""));
+      if (!\uBCF4\uAD00) throw new Error("\u300C" + \uD45C + "\u300D \uD45C\uB97C \uBCF4\uAD00\uD574 \uB454 \uAC83\uC774 \uC5C6\uC5B4 \uB418\uC0B4\uB9B4 \uC218 \uC5C6\uC5B4\uC694.");
+      if (store.getSheetByName(\uD45C)) throw new \uCDA9\uB3CC("\u300C" + \uD45C + "\u300D \uD45C\uAC00 \uC774\uBBF8 \uC788\uC5B4\uC694 \u2014 \uAC19\uC740 \uC774\uB984\uC73C\uB85C \uC0C8\uB85C \uB9CC\uB4E0 \uAC83\uC744 \uBA3C\uC800 \uC9C0\uC6B0\uAC70\uB098 \uC774\uB984\uC744 \uBC14\uAFD4 \uC8FC\uC138\uC694.");
+      \uD1B5\uC9F8.push({ \uD1B5\uD589: \uD589, \uBC88\uD638: n, \uD45C, \uBCF4\uAD00 });
+      continue;
+    }
+    if (String(\uD45C) === "\uB2E8\uC5B4\uC7A5\uBAA9\uB85D") {
+      const \uC774\uB984 = String((\uD480\uAE30(\uB0B4\uC6A9) || [])[0] ?? "").trim(), \uCC45 = store.getSheetByName("\uB2E8\uC5B4\uC7A5\uBAA9\uB85D");
+      if (\uC774\uB984 && \uCC45 && \uCC45.getLastRow() >= 2 && \uCC45.getRange(2, 1, \uCC45.getLastRow() - 1, 1).getValues().some(([v]) => String(v ?? "").trim() === \uC774\uB984))
+        throw new \uCDA9\uB3CC("\u300C" + \uC774\uB984 + "\u300D \uB2E8\uC5B4\uC7A5\uC774 \uC774\uBBF8 \uC788\uC5B4\uC694 \u2014 \uAC19\uC740 \uC774\uB984\uC73C\uB85C \uC0C8\uB85C \uB9CC\uB4E0 \uAC83\uC744 \uBA3C\uC800 \uC9C0\uC6B0\uAC70\uB098 \uC774\uB984\uC744 \uBC14\uAFD4 \uC8FC\uC138\uC694.");
+    }
     if (!store.getSheetByName(\uD45C)) throw new Error("\u300C" + \uD45C + "\u300D \uD45C\uAC00 \uC5C6\uC5B4\uC11C \uB418\uC0B4\uB9B4 \uC218 \uC5C6\uC5B4\uC694.");
     const \uAC12\uB4E4 = \uD480\uAE30(\uB0B4\uC6A9) || [];
     const \uBE44\uBC00 = \uD480\uAE30(\uC228\uAE40) || {};
@@ -8319,13 +8376,17 @@ function \uB418\uC0B4\uB9AC\uAE30(store, { \uBC88\uD638\uB4E4 } = {}) {
     \uCC3E\uC74C.push({ \uD1B5\uD589: \uD589, \uBC88\uD638: n, \uC9C0\uC6B4\uB54C, \uD45C, \uC6D0\uB798\uD589: Number(\uC6D0\uB798\uD589) || 2, \uAC12\uB4E4: \uAC12\uB4E4.map((v) => v ?? ""), \uBA54\uBAA8\uB4E4: \uD480\uAE30(\uBA54\uBAA8) });
   }
   const \uB418\uC0B4\uB9B0 = [];
+  for (const j of \uD1B5\uC9F8) {
+    j.\uBCF4\uAD00.setName(j.\uD45C);
+    \uB418\uC0B4\uB9B0.push({ \uD45C: j.\uD45C, \uD589: \uD1B5\uC9F8\uD589, \uBC88\uD638: j.\uBC88\uD638, \uC904: [], \uC904\uC218: Math.max(0, j.\uBCF4\uAD00.getLastRow() - 1) });
+  }
   for (const j of [...\uCC3E\uC74C].sort((a, b) => a.\uD45C < b.\uD45C ? -1 : a.\uD45C > b.\uD45C ? 1 : a.\uC6D0\uB798\uD589 - b.\uC6D0\uB798\uD589)) {
     const sheet = store.getSheetByName(j.\uD45C);
     const \uD589 = Math.max(2, Math.min(j.\uC6D0\uB798\uD589, sheet.getLastRow() + 1));
     \uC904\uB07C\uC6B0\uAE30(sheet, \uD589, j.\uAC12\uB4E4, j.\uBA54\uBAA8\uB4E4);
     \uB418\uC0B4\uB9B0.push({ \uD45C: j.\uD45C, \uD589, \uBC88\uD638: j.\uBC88\uD638, \uC904: j.\uAC12\uB4E4.map((v, i) => (\uBE44\uBC00\uCE78\uB4E4[j.\uD45C] || []).includes(i + 1) ? "" : v) });
   }
-  for (const \uD589 of \uCC3E\uC74C.map((j) => j.\uD1B5\uD589).sort((a, b) => b - a)) \uD1B5.deleteRow(\uD589);
+  for (const \uD589 of [...\uCC3E\uC74C, ...\uD1B5\uC9F8].map((j) => j.\uD1B5\uD589).sort((a, b) => b - a)) \uD1B5.deleteRow(\uD589);
   return { \uB418\uC0B4\uB9B0 };
 }
 function \uD734\uC9C0\uD1B5\uBE44\uC6B0\uAE30(store, _ = {}, { \uC9C0\uAE08 = Date.now() } = {}) {
@@ -8336,6 +8397,11 @@ function \uD734\uC9C0\uD1B5\uBE44\uC6B0\uAE30(store, _ = {}, { \uC9C0\uAE08 = Da
     const t = \uD1B5.getRange(r, 1).getValue();
     const ms = t instanceof Date ? t.getTime() : NaN;
     if (!isNaN(ms) && ms < \uAE30\uD55C) \uC9C0\uC6B8.push(r);
+  }
+  for (const r of \uC9C0\uC6B8) if (String(\uD1B5.getRange(r, 3).getValue()) === \uD1B5\uC9F8\uD589) {
+    const \uC774\uB984 = String((\uD480\uAE30(\uD1B5.getRange(r, 5).getValue()) || {}).\uBCF4\uAD00\uD45C ?? "");
+    const \uBCF4\uAD00 = \uC774\uB984.startsWith(\uBCF4\uAD00\uBA38\uB9AC) ? store.getSheetByName(\uC774\uB984) : null;
+    if (\uBCF4\uAD00) store.deleteSheet(\uBCF4\uAD00);
   }
   for (const r of \uC9C0\uC6B8.sort((a, b) => b - a)) \uD1B5.deleteRow(r);
   return { \uBE44\uC6B4: \uC9C0\uC6B8.length };
@@ -8501,7 +8567,68 @@ function \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30(store, [\uACE8\uB77C, \uC9C0
   const v\uBCF4\uB0B8 = (v) => v instanceof Date ? new Date(v.getTime() + 9 * 36e5).toISOString().slice(0, 16).replace("T", " ") : String(v ?? "");
   return \uC815\uB9AC(store, "\uC219\uC81C\uC608\uC57D", \uB9DE\uB098, \uBCF4\uC77C\uAF34, !!\uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12, how);
 }
-var \uBE44\uC11C\uD45C\uD568\uC218 = { \uC61B\uC219\uC81C\uC815\uB9AC, \uC219\uC81C\uC608\uC57D\uC815\uB9AC, \uC219\uC81C\uC9C0\uC6B0\uAE30, \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30 };
+var \uCD5C\uB300\uB2E8\uC5B4\uC7A5 = 50;
+var \uCC45\uB4E4\uD480\uAE30 = (v) => String(v ?? "").split("|").map((x) => x.trim()).filter(Boolean);
+function \uB2E8\uC5B4\uC7A5\uC9C0\uC6B0\uAE30(store, [\uC774\uB984\uB4E4, \uC9C0\uC6B8\uAE4C, \uD655\uC778\uAC12] = [], how = {}) {
+  if (!Array.isArray(\uC774\uB984\uB4E4) || !\uC774\uB984\uB4E4.length || !\uC774\uB984\uB4E4.every(\uBCF4\uD1B5)) return \uACE0\uB974\uB77C;
+  if (\uC774\uB984\uB4E4.length > \uCD5C\uB300\uB2E8\uC5B4\uC7A5) return { ok: false, \uAC1C\uC218: \uC774\uB984\uB4E4.length, \uBA54\uC2DC\uC9C0: "\uD55C \uBC88\uC5D0 " + \uCD5C\uB300\uB2E8\uC5B4\uC7A5 + "\uAC1C\uAE4C\uC9C0\uB9CC \uC9C0\uC6B8 \uC218 \uC788\uC5B4\uC694 (" + \uC774\uB984\uB4E4.length + "\uAC1C)." };
+  const \uACE0\uB978 = [...new Set(\uC774\uB984\uB4E4.map((v) => String(v).trim()))];
+  const \uC77D\uAE30 = (\uC774\uB984) => {
+    const sh = store.getSheetByName(\uC774\uB984), \uB05D = sh ? sh.getLastRow() : 0;
+    return { \uB05D, \uC904\uB4E4: \uB05D < 2 ? [] : sh.getRange(2, 1, \uB05D - 1, Math.max(1, sh.getLastColumn())).getValues() };
+  };
+  const \uBAA9\uB85D = \uC77D\uAE30("\uB2E8\uC5B4\uC7A5\uBAA9\uB85D"), \uD559\uC0DD = \uC77D\uAE30("\uD559\uC0DD"), \uC219\uC81C = \uC77D\uAE30("\uC219\uC81C"), \uC608\uC57D = \uC77D\uAE30("\uC219\uC81C\uC608\uC57D");
+  const \uC624\uB298 = \uC11C\uC6B8\uAE00(new Date(how.\uC9C0\uAE08 ?? Date.now()));
+  const \uCC3C\uB2E4 = (v) => v instanceof Date || String(v ?? "").trim() !== "";
+  const \uC608\uC57D\uCC45\uB4E4 = (\uC904) => {
+    let h = null;
+    try {
+      h = JSON.parse(String(\uC904[4] ?? ""));
+    } catch (e) {
+    }
+    return h && typeof h === "object" ? [...\uCC45\uB4E4\uD480\uAE30(h.\uB2E8\uC5B4\uC7A5), ...\uCC45\uB4E4\uD480\uAE30(h.\uAD50\uC7AC)] : null;
+  };
+  const \uC904\uC218 = (\uC2DC\uD2B8) => {
+    const sh = \uC2DC\uD2B8 ? store.getSheetByName(\uC2DC\uD2B8) : null;
+    return sh ? sh.getLastRow() : Number(how.\uC904\uC218?.(\uC2DC\uD2B8)) || 0;
+  };
+  const \uCC45\uB4E4 = \uACE0\uB978.map((\uC774\uB984) => {
+    const i = \uBAA9\uB85D.\uC904\uB4E4.findIndex((\uC904) => String(\uC904[0] ?? "").trim() === \uC774\uB984);
+    const \uCCB4\uD5D8\uC6A9 = \uC774\uB984.startsWith("\uCCB4\uD5D8 ") ? { \uCCB4\uD5D8\uC6A9: true } : {};
+    if (i < 0) return { \uC774\uB984, \uAC1C\uC218: 0, \uD560\uC77C: "\uBABB\uD568", \uAE4C\uB2ED: "\uADF8\uB7F0 \uB2E8\uC5B4\uC7A5\uC774 \uC5C6\uC5B4\uC694", ...\uCCB4\uD5D8\uC6A9 };
+    const \uC2DC\uD2B8 = String(\uBAA9\uB85D.\uC904\uB4E4[i][2] ?? "").trim();
+    const \uAC1C\uC218 = Math.max(0, \uC904\uC218(\uC2DC\uD2B8) - 1);
+    const \uC4F0\uB294\uC544\uC774 = \uD559\uC0DD.\uC904\uB4E4.filter((\uC904) => \uC774\uB984\uB4E4\uD480\uAE30(\uC904[7]).includes(\uC774\uB984)).map((\uC904) => String(\uC904[1] ?? "").trim()).filter(Boolean);
+    const \uC219\uC81C\uB4E4 = \uC219\uC81C.\uC904\uB4E4.filter((\uC904) => \uCC45\uB4E4\uD480\uAE30(\uC904[1]).includes(\uC774\uB984));
+    const \uB9C8\uAC10\uC804 = \uC219\uC81C\uB4E4.some((\uC904) => {
+      const d = \uB0A0\uC9DC\uAE00(\uC904[5]);
+      return d && d >= \uC624\uB298;
+    });
+    const \uB9C8\uAC10\uC5C6\uC74C = \uC219\uC81C\uB4E4.some((\uC904) => !\uB0A0\uC9DC\uAE00(\uC904[5]));
+    const \uC608\uC57D\uC788\uC74C = \uC608\uC57D.\uC904\uB4E4.some((\uC904) => {
+      if (!\uC904.some(\uCC3C\uB2E4) || \uCC3C\uB2E4(\uC904[6])) return false;
+      const b = \uC608\uC57D\uCC45\uB4E4(\uC904);
+      return b ? b.includes(\uC774\uB984) : String(\uC904[4] ?? "").includes(\uC774\uB984);
+    });
+    const \uAE4C\uB2ED = \uC4F0\uB294\uC544\uC774.length ? "\uAD50\uC7AC\uB85C \uC4F0\uB294 \uC544\uC774: " + \uC4F0\uB294\uC544\uC774.join(", ") : \uB9C8\uAC10\uC804 ? "\uC544\uC9C1 \uB9C8\uAC10 \uC548 \uB41C \uC219\uC81C\uAC00 \uC788\uC5B4\uC694" : \uB9C8\uAC10\uC5C6\uC74C ? "\uB9C8\uAC10\uC77C\uC774 \uC5C6\uB294 \uC219\uC81C\uAC00 \uC788\uC5B4\uC694" : \uC608\uC57D\uC788\uC74C ? "\uBCF4\uB0BC \uC608\uC57D\uC774 \uC788\uC5B4\uC694" : "";
+    return { \uC774\uB984, \uAC1C\uC218, \uD560\uC77C: \uAE4C\uB2ED ? "\uBABB\uD568" : "\uC9C0\uC6C0", ...\uAE4C\uB2ED ? { \uAE4C\uB2ED } : {}, ...\uCCB4\uD5D8\uC6A9, \uD589: i + 2, \uC804\uC904: \uBAA9\uB85D.\uC904\uB4E4[i], \uC2DC\uD2B8 };
+  });
+  const \uAC12 = \uD655\uC778\uAC12\uB9CC\uB4E4\uAE30(\uCC45\uB4E4.map((b) => ({ \uD589: b.\uD589 ?? 0, \uC804\uC904: [b.\uC774\uB984, ...b.\uC804\uC904 ?? [], b.\uAC1C\uC218, b.\uAE4C\uB2ED ?? ""], \uD560\uC77C: b.\uD560\uC77C })), \uBAA9\uB85D.\uB05D);
+  const \uBCF4\uC77C = (b) => ({ \uC774\uB984: b.\uC774\uB984, \uAC1C\uC218: b.\uAC1C\uC218, \uD560\uC77C: b.\uD560\uC77C, ...b.\uAE4C\uB2ED ? { \uAE4C\uB2ED: b.\uAE4C\uB2ED } : {}, ...b.\uCCB4\uD5D8\uC6A9 ? { \uCCB4\uD5D8\uC6A9: true } : {} });
+  const \uC9C0\uC6B8 = \uCC45\uB4E4.filter((b) => b.\uD560\uC77C === "\uC9C0\uC6C0");
+  if (!\uC9C0\uC6B8\uAE4C) return { ok: true, \uAC1C\uC218: \uC9C0\uC6B8.length, \uB2E8\uC5B4\uC7A5\uB4E4: \uCC45\uB4E4.map(\uBCF4\uC77C), \uD655\uC778\uAC12: \uAC12 };
+  if (String(\uD655\uC778\uAC12 ?? "") !== \uAC12) return { ok: false, \uBA54\uC2DC\uC9C0: "\uADF8 \uC0AC\uC774 \uBC14\uB00C\uC5C8\uC5B4\uC694. \uB2E4\uC2DC \uBCF4\uC5EC \uB4DC\uB9B4\uAC8C\uC694." };
+  if (!\uC9C0\uC6B8.length) return { ok: true, \uAC1C\uC218: 0, \uB2E8\uC5B4\uC7A5\uB4E4: \uCC45\uB4E4.map(\uBCF4\uC77C), \uC9C0\uC6B4: [] };
+  const \uC77C = { ...how, \uC9C0\uAE08: how.\uC9C0\uAE08 ?? Date.now(), \uB204\uAC00: "\uBE44\uC11C" };
+  const \uC904\uB2F5 = \uC904\uC9C0\uC6B0\uAE30(store, { \uD45C: "\uB2E8\uC5B4\uC7A5\uBAA9\uB85D", \uC904\uB4E4: \uC9C0\uC6B8.map((b) => ({ \uD589: b.\uD589, \uC804\uC904: b.\uC804\uC904 })) }, { ...\uC77C, \uB354\uC5F4\uD45C: ["\uB2E8\uC5B4\uC7A5\uBAA9\uB85D"] });
+  const \uB0A8\uC740\uC2DC\uD2B8 = new Set(\uC77D\uAE30("\uB2E8\uC5B4\uC7A5\uBAA9\uB85D").\uC904\uB4E4.map((\uC904) => String(\uC904[2] ?? "").trim()).filter(Boolean));
+  const \uC9C0\uC6B4 = \uC9C0\uC6B8.map((b, k) => {
+    const \uD45C\uB2F5 = b.\uC2DC\uD2B8 && !\uB0A8\uC740\uC2DC\uD2B8.has(b.\uC2DC\uD2B8) && store.getSheetByName(b.\uC2DC\uD2B8) ? \uD45C\uD1B5\uC9F8\uC9C0\uC6B0\uAE30(store, b.\uC2DC\uD2B8, \uC77C) : null;
+    return { \uC774\uB984: b.\uC774\uB984, \uAC1C\uC218: \uD45C\uB2F5 ? \uD45C\uB2F5.\uC904\uC218 : b.\uAC1C\uC218, \uBC88\uD638\uB4E4: [\uC904\uB2F5.\uC9C0\uC6B4.find((j) => j.\uD589 === b.\uD589)?.\uBC88\uD638, \uD45C\uB2F5?.\uBC88\uD638].filter(Boolean), \uC904: \uC904\uB2F5.\uC9C0\uC6B4.find((j) => j.\uD589 === b.\uD589)?.\uC904 ?? [] };
+  });
+  return { ok: true, \uAC1C\uC218: \uC9C0\uC6B4.length, \uB2E8\uC5B4\uC7A5\uB4E4: \uCC45\uB4E4.map(\uBCF4\uC77C), \uC9C0\uC6B4 };
+}
+var \uBE44\uC11C\uD45C\uD568\uC218 = { \uC61B\uC219\uC81C\uC815\uB9AC, \uC219\uC81C\uC608\uC57D\uC815\uB9AC, \uC219\uC81C\uC9C0\uC6B0\uAE30, \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30, \uB2E8\uC5B4\uC7A5\uC9C0\uC6B0\uAE30 };
 
 // services/firestore-repository.mjs
 var digest = async (text) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))), (b) => b.toString(16).padStart(2, "0")).join("");
@@ -8556,7 +8683,8 @@ var \uBE44\uC11C\uD45C\uD558\uAE30 = (\uC77C, store, args, how) => {
     throw e;
   }
 };
-var \uBE44\uC11C\uD45C\uC774\uB984 = { \uC61B\uC219\uC81C\uC815\uB9AC: "\uC219\uC81C", \uC219\uC81C\uC608\uC57D\uC815\uB9AC: "\uC219\uC81C\uC608\uC57D", \uC219\uC81C\uC9C0\uC6B0\uAE30: "\uC219\uC81C", \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30: "\uC219\uC81C\uC608\uC57D" };
+var \uBE44\uC11C\uD45C\uC774\uB984 = { \uC61B\uC219\uC81C\uC815\uB9AC: "\uC219\uC81C", \uC219\uC81C\uC608\uC57D\uC815\uB9AC: "\uC219\uC81C\uC608\uC57D", \uC219\uC81C\uC9C0\uC6B0\uAE30: "\uC219\uC81C", \uC219\uC81C\uC608\uC57D\uC9C0\uC6B0\uAE30: "\uC219\uC81C\uC608\uC57D", \uB2E8\uC5B4\uC7A5\uC9C0\uC6B0\uAE30: "\uB2E8\uC5B4\uC7A5\uBAA9\uB85D" };
+var \uB2E8\uC5B4\uC7A5\uBBF8\uB9AC\uD45C = ["\uB2E8\uC5B4\uC7A5\uBAA9\uB85D", "\uD559\uC0DD", "\uC219\uC81C", "\uC219\uC81C\uC608\uC57D"];
 var \uC790\uB8CC\uD558\uAE30 = (\uC77C, store, args, how) => {
   try {
     return { ok: true, \uC790\uB8CC: pack(\uC77C(store, args[0] ?? {}, how)) };
@@ -8756,7 +8884,9 @@ var FirestoreRepository = class {
       return args[1] ? { ok: true, \uC774\uB984: value.\uC774\uB984, \uC548\uB0B8\uC218: value.\uC548\uB0B8\uC218 } : jsonResult(value);
     }
     if (fn === "\uD478\uC2DC\uC804\uC1A1" || fn === "\uC54C\uB9BC\uBCF4\uB0B4\uAE30" || ["\uCCB4\uD5D8\uBAA9\uB85D", "\uCCB4\uD5D8\uACE0\uCE58\uAE30", "\uCCB4\uD5D8\uC9C0\uC6B0\uAE30"].includes(fn)) return this.auxiliary(fn, args);
-    const store = await this.load(catalog, (ref) => getDoc(ref), { publicOnly, only: \uCCB4\uD5D8\uB2E8\uC5B4 ? ((name) => ["\uB2E8\uC5B4\uC7A5\uBAA9\uB85D", "\uC124\uC815"].includes(name) || name.startsWith("\uB2E8\uC5B4_\uCCB4\uD5D8 ")) : null });
+    const \uB2E8\uC5B4\uC7A5\uBBF8\uB9AC = \uBE44\uC11C\uD45C === "\uB2E8\uC5B4\uC7A5\uC9C0\uC6B0\uAE30" && !(Array.isArray(args[1]) && args[1][1]);
+    const \uC904\uC218 = (name) => catalog.tables.find((t) => t.name === name)?.lastRow;
+    const store = await this.load(catalog, (ref) => getDoc(ref), { publicOnly, only: \uCCB4\uD5D8\uB2E8\uC5B4 ? ((name) => ["\uB2E8\uC5B4\uC7A5\uBAA9\uB85D", "\uC124\uC815"].includes(name) || name.startsWith("\uB2E8\uC5B4_\uCCB4\uD5D8 ")) : \uB2E8\uC5B4\uC7A5\uBBF8\uB9AC ? ((name) => \uB2E8\uC5B4\uC7A5\uBBF8\uB9AC\uD45C.includes(name)) : null });
     const started = Date.now();
     const ids = [];
     const imageOperation = ["\uADF8\uB9BC\uC62C\uB9AC\uAE30", "\uADF8\uB9BC\uC5EC\uB7EC\uAC1C"].includes(fn);
@@ -8779,7 +8909,7 @@ var FirestoreRepository = class {
         const i = index++;
         return ids[i] ?? (ids[i] = randomId());
       };
-      if (\uBE44\uC11C\uD45C) return \uBE44\uC11C\uD45C\uD558\uAE30(\uC790\uB8CC\uC77C, current, args, { \uC9C0\uAE08: started, \uBC88\uD638: uuid });
+      if (\uBE44\uC11C\uD45C) return \uBE44\uC11C\uD45C\uD558\uAE30(\uC790\uB8CC\uC77C, current, args, { \uC9C0\uAE08: started, \uBC88\uD638: uuid, \uC904\uC218 });
       if (\uC790\uB8CC\uC77C) return \uC790\uB8CC\uD558\uAE30(\uC790\uB8CC\uC77C, current, args, { \uC9C0\uAE08: started, \uB204\uAC00, \uBC88\uD638: uuid });
       if (fn === "__\uC870\uAC01\uD569\uCE58\uAE30") {
         let \uD569\uCE5C = 0;

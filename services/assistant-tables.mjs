@@ -1,10 +1,10 @@
 // 비서가 치우는 표 — 마감 지난 옛 숙제 · 숙제 예약. 엔진(Code.gs)을 거치지 않고 「자료 고치기」 의 줄지우기 로 휴지통에 보낸다
 // (30일 남고 되살릴 수 있다. journal 에 누가: 비서 · 지운 줄이 남는다).
 // 두 번 부른다 — 지울까 가 거짓이면 고른 줄과 확인값만 돌려준다. 참이면 다시 골라 확인값이 같을 때만 지운다.
-// 기록 · 기록보관 · 알림예약 · 학생 · 단어장은 여기서 못 건드린다 — 표 이름이 아래 둘로 박혀 있다.
+// 기록 · 기록보관 · 알림예약 · 학생은 여기서 못 건드린다 — 표 이름이 함수마다 박혀 있다. 단어장은 단어장지우기 만 (목록 줄 · 단어 표를 휴지통으로).
 // 저장(잠금 · 거래 · journal)은 firestore-repository.mjs 가 __자료지우기 와 같은 길로 한다. 여기는 표(TableStore)만 만진다.
 import { pack } from './store-codec.mjs';
-import { 줄지우기, 칸고치기, 서울날짜 } from './table-edit.mjs';
+import { 줄지우기, 칸고치기, 서울날짜, 표통째지우기 } from './table-edit.mjs';
 
 export const 최대줄 = 300;
 const 하루 = 86400000;
@@ -154,4 +154,68 @@ export function 숙제예약지우기(store, [골라, 지울까, 확인값] = []
   return 정리(store, '숙제예약', 맞나, 보일꼴, !!지울까, 확인값, how);
 }
 
-export const 비서표함수 = { 옛숙제정리, 숙제예약정리, 숙제지우기, 숙제예약지우기 };
+/* ---------------- 단어장지우기 — 안 쓰는 옛 단어장을 휴지통으로 ---------------- */
+// 엔진의 단어장삭제(단어 시트 · 숙제 줄 · 배정을 되살릴 수 없게 지운다)는 쓰지 않는다.
+// 단어장목록 줄은 줄지우기 로, 단어 표는 표통째지우기 로 — 둘 다 휴지통에 30일. 하나만 되살려도 짝이 같이 돌아온다.
+// 숙제 · 숙제예약 · 기록 · 기록보관 · 학생(배정 칸 포함)은 건드리지 않는다 — 마감 지난 옛 숙제 줄은 그대로 남는다.
+// 서버 사용량 — 미리보기는 단어장목록 · 학생 · 숙제 · 숙제예약만 읽는다(firestore-repository 가 그 넷만 올린다).
+//   단어 개수는 목록(catalog)에 적힌 줄 수(how.줄수)로 센다. 단어 표는 지울 때만 읽는다.
+export const 최대단어장 = 50;
+const 책들풀기 = v => String(v ?? '').split('|').map(x => x.trim()).filter(Boolean);   // 섞인 숙제 「600-1|중3」 (엔진 범위들_)
+export function 단어장지우기(store, [이름들, 지울까, 확인값] = [], how = {}) {
+  if (!Array.isArray(이름들) || !이름들.length || !이름들.every(보통)) return 고르라;
+  if (이름들.length > 최대단어장) return { ok: false, 개수: 이름들.length, 메시지: '한 번에 ' + 최대단어장 + '개까지만 지울 수 있어요 (' + 이름들.length + '개).' };
+  const 고른 = [...new Set(이름들.map(v => String(v).trim()))];
+  const 읽기 = 이름 => {
+    const sh = store.getSheetByName(이름), 끝 = sh ? sh.getLastRow() : 0;
+    return { 끝, 줄들: 끝 < 2 ? [] : sh.getRange(2, 1, 끝 - 1, Math.max(1, sh.getLastColumn())).getValues() };
+  };
+  const 목록 = 읽기('단어장목록'), 학생 = 읽기('학생'), 숙제 = 읽기('숙제'), 예약 = 읽기('숙제예약');
+  const 오늘 = 서울글(new Date(how.지금 ?? Date.now()));
+  const 찼다 = v => v instanceof Date || String(v ?? '').trim() !== '';
+  const 예약책들 = 줄 => {
+    let h = null;
+    try { h = JSON.parse(String(줄[4] ?? '')); } catch (e) {}
+    return h && typeof h === 'object' ? [...책들풀기(h.단어장), ...책들풀기(h.교재)] : null;
+  };
+  const 줄수 = 시트 => { const sh = 시트 ? store.getSheetByName(시트) : null; return sh ? sh.getLastRow() : Number(how.줄수?.(시트)) || 0; };
+  const 책들 = 고른.map(이름 => {
+    const i = 목록.줄들.findIndex(줄 => String(줄[0] ?? '').trim() === 이름);
+    const 체험용 = 이름.startsWith('체험 ') ? { 체험용: true } : {};
+    if (i < 0) return { 이름, 개수: 0, 할일: '못함', 까닭: '그런 단어장이 없어요', ...체험용 };
+    const 시트 = String(목록.줄들[i][2] ?? '').trim();
+    const 개수 = Math.max(0, 줄수(시트) - 1);
+    const 쓰는아이 = 학생.줄들.filter(줄 => 이름들풀기(줄[7]).includes(이름)).map(줄 => String(줄[1] ?? '').trim()).filter(Boolean);
+    const 숙제들 = 숙제.줄들.filter(줄 => 책들풀기(줄[1]).includes(이름));
+    const 마감전 = 숙제들.some(줄 => { const d = 날짜글(줄[5]); return d && d >= 오늘; });
+    const 마감없음 = 숙제들.some(줄 => !날짜글(줄[5]));
+    const 예약있음 = 예약.줄들.some(줄 => {
+      if (!줄.some(찼다) || 찼다(줄[6])) return false;                  // 빈 줄 · 보낸(못 낸 것 포함) 예약은 빼고
+      const b = 예약책들(줄);
+      return b ? b.includes(이름) : String(줄[4] ?? '').includes(이름);   // 내용이 JSON 이 아니면 글자로라도 본다
+    });
+    const 까닭 = 쓰는아이.length ? '교재로 쓰는 아이: ' + 쓰는아이.join(', ')
+      : 마감전 ? '아직 마감 안 된 숙제가 있어요'
+      : 마감없음 ? '마감일이 없는 숙제가 있어요'
+      : 예약있음 ? '보낼 예약이 있어요' : '';
+    return { 이름, 개수, 할일: 까닭 ? '못함' : '지움', ...(까닭 ? { 까닭 } : {}), ...체험용, 행: i + 2, 전줄: 목록.줄들[i], 시트 };
+  });
+  /* 확인값 — 단어장마다 목록 줄 · 단어 수 · 할일 · 까닭, 그리고 단어장목록의 끝 행 (그 사이 단어장이 늘면 다시 보여 드린다) */
+  const 값 = 확인값만들기(책들.map(b => ({ 행: b.행 ?? 0, 전줄: [b.이름, ...(b.전줄 ?? []), b.개수, b.까닭 ?? ''], 할일: b.할일 })), 목록.끝);
+  const 보일 = b => ({ 이름: b.이름, 개수: b.개수, 할일: b.할일, ...(b.까닭 ? { 까닭: b.까닭 } : {}), ...(b.체험용 ? { 체험용: true } : {}) });
+  const 지울 = 책들.filter(b => b.할일 === '지움');
+  if (!지울까) return { ok: true, 개수: 지울.length, 단어장들: 책들.map(보일), 확인값: 값 };
+  if (String(확인값 ?? '') !== 값) return { ok: false, 메시지: '그 사이 바뀌었어요. 다시 보여 드릴게요.' };
+  if (!지울.length) return { ok: true, 개수: 0, 단어장들: 책들.map(보일), 지운: [] };
+  const 일 = { ...how, 지금: how.지금 ?? Date.now(), 누가: '비서' };   // 목록 줄과 표가 같은 「지운때」 — 되살릴 때 짝으로 찾는다
+  const 줄답 = 줄지우기(store, { 표: '단어장목록', 줄들: 지울.map(b => ({ 행: b.행, 전줄: b.전줄 })) }, { ...일, 더열표: ['단어장목록'] });
+  /* 남은 단어장이 같은 시트를 쓰면 표는 두고 목록 줄만 지운다 */
+  const 남은시트 = new Set(읽기('단어장목록').줄들.map(줄 => String(줄[2] ?? '').trim()).filter(Boolean));
+  const 지운 = 지울.map((b, k) => {
+    const 표답 = b.시트 && !남은시트.has(b.시트) && store.getSheetByName(b.시트) ? 표통째지우기(store, b.시트, 일) : null;
+    return { 이름: b.이름, 개수: 표답 ? 표답.줄수 : b.개수, 번호들: [줄답.지운.find(j => j.행 === b.행)?.번호, 표답?.번호].filter(Boolean), 줄: 줄답.지운.find(j => j.행 === b.행)?.줄 ?? [] };
+  });
+  return { ok: true, 개수: 지운.length, 단어장들: 책들.map(보일), 지운 };
+}
+
+export const 비서표함수 = { 옛숙제정리, 숙제예약정리, 숙제지우기, 숙제예약지우기, 단어장지우기 };

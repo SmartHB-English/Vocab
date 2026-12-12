@@ -56,10 +56,12 @@ const 다리함수 = {__월시상:engine=>engine.monthly(), __예약알림:(engi
   __비서:(engine,args)=>engine.assistant(String(args[0]??''),Array.isArray(args[1])?args[1]:[])};
 const 다리만 = ['__예약알림','__예약숙제','__죽은구독지우기','__알림거리','__알림기록쓰기','__비서'];
 const 적을답 = (fn,answer) => ['__예약알림','__예약숙제','__알림거리'].includes(fn)&&answer&&answer.푸시비밀키 ? {...answer,푸시비밀키:'(뺌)'} : answer;
-// 비서 문 가운데 표를 치우는 둘(옛숙제정리 · 숙제예약정리)은 엔진으로 안 보내고 여기서 줄지우기(휴지통) 길로 — 저장은 __자료지우기 와 같다.
+// 비서 문 가운데 표를 치우는 것들(옛숙제정리 · 숙제예약정리 · 숙제지우기 · 숙제예약지우기 · 단어장지우기)은 엔진으로 안 보내고 여기서 줄지우기(휴지통) 길로 — 저장은 __자료지우기 와 같다.
 // 이름 목록은 services/assistant-names.mjs 한 곳. 답은 그대로 준다 (날짜는 글로 바꿔 둔다)
 const 비서표하기 = (일,store,args,how) => { try { return 일(store,Array.isArray(args[1])?args[1]:[],how); } catch(e) { if(e instanceof Error&&!e.code?.startsWith?.('permission'))return {ok:false,충돌:e.code==='충돌',메시지:e.message}; throw e; } };
-const 비서표이름 = {옛숙제정리:'숙제',숙제예약정리:'숙제예약',숙제지우기:'숙제',숙제예약지우기:'숙제예약'};
+const 비서표이름 = {옛숙제정리:'숙제',숙제예약정리:'숙제예약',숙제지우기:'숙제',숙제예약지우기:'숙제예약',단어장지우기:'단어장목록'};
+// 단어장지우기 미리보기는 이 넷만 읽는다 — 단어 표(단어장마다 200~500줄)는 지울 때만. 단어 수는 목록(catalog)의 줄 수로 센다
+const 단어장미리표 = ['단어장목록','학생','숙제','숙제예약'];
 const 자료하기 = (일,store,args,how) => { try { return {ok:true,자료:pack(일(store,args[0]??{},how))}; } catch(e) { if(e instanceof Error&&!e.code?.startsWith?.('permission'))return {ok:false,충돌:e.code==='충돌',메시지:e.message}; throw e; } };
 
 export class FirestoreRepository {
@@ -222,7 +224,9 @@ export class FirestoreRepository {
       const value=this.parentCache.value; return args[1]?{ok:true,이름:value.이름,안낸수:value.안낸수}:jsonResult(value);
     }
     if(fn==='푸시전송'||fn==='알림보내기'||['체험목록','체험고치기','체험지우기'].includes(fn)) return this.auxiliary(fn,args);
-    const store = await this.load(catalog,ref=>getDoc(ref),{publicOnly,only:체험단어?(name=>['단어장목록','설정'].includes(name)||name.startsWith('단어_체험 ')):null});
+    const 단어장미리 = 비서표 === '단어장지우기' && !(Array.isArray(args[1]) && args[1][1]);
+    const 줄수 = name => catalog.tables.find(t=>t.name===name)?.lastRow;
+    const store = await this.load(catalog,ref=>getDoc(ref),{publicOnly,only:체험단어?(name=>['단어장목록','설정'].includes(name)||name.startsWith('단어_체험 ')):단어장미리?(name=>단어장미리표.includes(name)):null});
     const started = Date.now();
     const ids = [];
     const imageOperation=['그림올리기','그림여러개'].includes(fn);
@@ -236,7 +240,7 @@ export class FirestoreRepository {
     const execute = current => {
       let index = 0;
       const uuid = () => { const i=index++; return ids[i] ?? (ids[i]=randomId()); };
-      if (비서표) return 비서표하기(자료일,current,args,{지금:started,번호:uuid});
+      if (비서표) return 비서표하기(자료일,current,args,{지금:started,번호:uuid,줄수});
       if (자료일) return 자료하기(자료일,current,args,{지금:started,누가,번호:uuid});
       if (fn === '__조각합치기') {
         let 합친 = 0;

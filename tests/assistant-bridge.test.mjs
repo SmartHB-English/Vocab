@@ -18,7 +18,7 @@ register('data:text/javascript,' + encodeURIComponent(
   `export async function resolve(s, c, n) { return s === 'firebase/firestore' ? { url: ${JSON.stringify(흉내)}, shortCircuit: true } : n(s, c); }`));
 const { FirestoreRepository, digest } = await import('../services/firestore-repository.mjs');
 const { 비서엔진기능, 비서표기능 } = await import('../services/assistant-names.mjs');
-const { 비서표함수, 옛숙제정리, 숙제예약정리, 숙제지우기, 숙제예약지우기 } = await import('../services/assistant-tables.mjs');
+const { 비서표함수, 옛숙제정리, 숙제예약정리, 숙제지우기, 숙제예약지우기, 단어장지우기 } = await import('../services/assistant-tables.mjs');
 
 const 일반 = x => JSON.parse(JSON.stringify(x));
 const 비번 = 'S3cret-9871';
@@ -70,13 +70,13 @@ test('엔진 — 목록 밖의 기능은 막힌다 (설정 · 학생 고치기 �
   }
 });
 
-test('엔진 — 열린 열하나는 전부 열린기능_ 에 있고 첫 칸이 비번이다', () => {
+test('엔진 — 열린 것은 전부 열린기능_ 에 있고 첫 칸이 비번이다', () => {
   const code = readFileSync(new URL('./fixtures/legacy/Code.gs', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   for (const fn of 열린것) {
     assert.match(code, new RegExp(`  ${fn}: ${fn},`), fn + ' 은 열린기능_ 에');
     assert.match(code, new RegExp(`function ${fn}\\(비번[,)]`), fn + ' 의 첫 칸은 비번');
   }
-  assert.deepEqual(열린것, ['선생님기본', '선생님기록', '체크자료', '숙제예약목록', '다음숙제뽑기', '진도숙제내기', '명단가져오기', '교재일괄', '해법단어장넣기', '오래된기록정리API', '체험단어장넣기']);
+  assert.deepEqual(열린것, ['선생님기본', '선생님기록', '체크자료', '숙제예약목록', '다음숙제뽑기', '진도숙제내기', '명단가져오기', '교재일괄', '해법단어장넣기', '오래된기록정리API', '체험단어장넣기', '필수단어장넣기']);
   const 만들기 = readFileSync(new URL('../scripts/build-legacy.mjs', import.meta.url), 'utf8');
   assert.ok(만들기.includes('${JSON.stringify(비서엔진기능)}.includes(name)'), 'build-legacy 는 assistant-names 의 목록을 박는다');
   const 엔진 = readFileSync(new URL('../services/legacy-engine.generated.mjs', import.meta.url), 'utf8');
@@ -607,4 +607,183 @@ test('숙제지우기 · 숙제예약지우기 는 선생님 · 학생 · 아무
   }
   assert.equal(표(db, '숙제').cells['2:8'].value, '홍길동');
   assert.equal(표(db, '숙제예약').cells['2:9'].value, 'g1', '예약도 그대로');
+});
+
+/* ---------------- 단어장지우기 — 단어장목록 줄 · 단어 표를 휴지통으로 (프롬프트 65) ---------------- */
+const 날뒤 = 일 => new Date(Date.now() + 일 * 86400000);
+function 단어장판() {
+  const store = 판();
+  const 목록 = store.getSheetByName('단어장목록');
+  const 책 = (이름, 수) => {
+    목록.appendRow([이름, '', '단어_' + 이름, '', '', '', '', '']);
+    const sh = store.insertSheet('단어_' + 이름); sh.appendRow(['번호', '영어', '뜻']);
+    for (let i = 1; i <= 수; i++) sh.appendRow([i, 이름 + i, '뜻' + i]);
+  };
+  책('옛책', 30); 책('마감전책', 5); 책('마감지난책', 7); 책('예약책', 4); 책('체험 초등', 6); 책('섞인책', 3); 책('보낸예약책', 2);
+  const 숙 = store.getSheetByName('숙제');
+  const 줄 = (책이름, 마감) => { const r = Array(20).fill(''); r[1] = 책이름; r[2] = 1; r[3] = 5; r[4] = '스펠링'; r[5] = 마감; r[6] = 날전(20); r[7] = '홍길동'; r[8] = '당일'; return r; };
+  숙.appendRow(줄('마감전책', 날뒤(3)));
+  숙.appendRow(줄('마감지난책', 날전(10)));
+  숙.appendRow(줄('교재A|섞인책', 날뒤(1)));          // 섞인 숙제 — 조각 하나라도 마감 전이면 못 지운다
+  const 기록 = store.getSheetByName('기록');
+  const r = Array(20).fill(''); r[0] = 날전(10); r[2] = '홍길동'; r[3] = '마감지난책'; r[4] = '1~5'; r[8] = 100;
+  기록.appendRow(r);
+  const 예 = store.insertSheet('숙제예약');
+  예.appendRow(['만든때', '날짜', '시각', '요약', '내용', '알림함께', '보낸때', '켬', '묶음']);
+  예.appendRow([날전(1), '2099-01-01', '15:00', '홍길동 예약책', JSON.stringify({ 단어장: '예약책', 시작: 1, 끝: 4 }), '', '', 'O', 'r1']);
+  예.appendRow([날전(3), '2026-11-20', '15:00', '홍길동 보낸예약책', JSON.stringify({ 단어장: '보낸예약책', 시작: 1, 끝: 2 }), '', 날전(2), 'O', 'r2']);
+  return store;
+}
+const 할일표 = r => Object.fromEntries(r.단어장들.map(b => [b.이름, b.할일]));
+
+test('단어장지우기 — 미리보기: 걸리는 것은 못함 · 까닭, 체험 은 체험용, 개수는 단어 수', () => {
+  const r = 일반(단어장지우기(단어장판(), [['옛책', '교재A', '마감전책', '마감지난책', '예약책', '체험 초등', '섞인책', '보낸예약책', '없는책'], false]));
+  assert.equal(r.ok, true);
+  assert.deepEqual(할일표(r), { 옛책: '지움', 교재A: '못함', 마감전책: '못함', 마감지난책: '지움', 예약책: '못함', '체험 초등': '지움', 섞인책: '못함', 보낸예약책: '지움', 없는책: '못함' });
+  const 책 = 이름 => r.단어장들.find(b => b.이름 === 이름);
+  assert.equal(책('교재A').까닭, '교재로 쓰는 아이: 홍길동, 김영희');
+  assert.equal(책('마감전책').까닭, '아직 마감 안 된 숙제가 있어요');
+  assert.equal(책('섞인책').까닭, '아직 마감 안 된 숙제가 있어요');
+  assert.equal(책('예약책').까닭, '보낼 예약이 있어요');
+  assert.equal(책('없는책').까닭, '그런 단어장이 없어요');
+  assert.equal(책('체험 초등').체험용, true);
+  assert.equal(책('옛책').체험용, undefined);
+  assert.equal(책('옛책').개수, 30);
+  assert.equal(r.개수, 4, '지울 것 넷');
+  assert.match(r.확인값, /^[0-9a-f]{16}$/);
+  assert.equal(r.단어장들.some(b => '행' in b || '전줄' in b), false, '속 자료는 안 내보낸다');
+});
+
+test('단어장지우기 — [] · 빈 이름 · 배열 아님 · 51개는 거절', () => {
+  for (const 이름들 of [[], undefined, '옛책', [''], ['옛책', ' ']]) {
+    const r = 일반(단어장지우기(단어장판(), [이름들, false]));
+    assert.deepEqual([r.ok, r.메시지], [false, '무엇을 지울지 골라 주세요.'], JSON.stringify(이름들));
+  }
+  const 많 = 일반(단어장지우기(단어장판(), [Array.from({ length: 51 }, (_, i) => '책' + i), false]));
+  assert.equal(많.ok, false);
+  assert.match(많.메시지, /50개까지만/);
+  assert.equal(일반(단어장지우기(단어장판(), [Array.from({ length: 50 }, (_, i) => '책' + i), false])).ok, true, '50개는 된다');
+});
+
+test('단어장지우기 — 지우면 목록 줄 · 단어 표가 휴지통으로, 숙제 · 기록은 그대로, 하나만 되살려도 단어까지 돌아온다', async () => {
+  const store = 단어장판();
+  const 숙제수 = store.getSheetByName('숙제').getLastRow(), 기록수 = store.getSheetByName('기록').getLastRow();
+  const 봄 = 일반(단어장지우기(store, [['옛책', '마감지난책', '교재A'], false]));
+  const 됨 = 일반(단어장지우기(store, [['옛책', '마감지난책', '교재A'], true, 봄.확인값]));
+  assert.deepEqual([됨.ok, 됨.개수], [true, 2]);
+  assert.deepEqual(됨.지운.map(j => [j.이름, j.개수, j.번호들.length]), [['옛책', 30, 2], ['마감지난책', 7, 2]]);
+  assert.deepEqual(목록줄(store, '옛책'), []);
+  assert.equal(목록줄(store, '교재A').length, 1, '못함 은 그대로');
+  assert.equal(store.getSheetByName('단어_옛책'), null);
+  assert.equal(store.getSheetByName('wA').getLastRow(), 41);
+  assert.equal(store.getSheetByName('숙제').getLastRow(), 숙제수, '마감 지난 숙제 줄도 그대로');
+  assert.equal(store.getSheetByName('기록').getLastRow(), 기록수);
+  const 통 = store.getSheetByName('휴지통');
+  assert.equal(통.getLastRow(), 5, '목록 줄 둘 + 표 둘');
+  const 통줄들 = 통.getRange(2, 1, 4, 8).getValues();
+  assert.deepEqual(통줄들.map(x => [x[1], x[2], x[7]]), [['단어장목록', 3, '비서'], ['단어장목록', 5, '비서'], ['단어_옛책', '표', '비서'], ['단어_마감지난책', '표', '비서']]);
+  assert.match(통줄들[2][3], /표 통째 · 30줄/, '휴지통 화면에 보일 내용');
+  const { 되살리기, 휴지통비우기 } = await import('../services/table-edit.mjs');
+  /* 목록 줄만 골라도 단어 표가 같이 돌아온다 */
+  const 살림 = 되살리기(store, { 번호들: [통줄들[0][6]] });
+  assert.equal(살림.되살린.length, 2);
+  assert.equal(목록줄(store, '옛책')[0][2], '단어_옛책');
+  assert.equal(store.getSheetByName('단어_옛책').getLastRow(), 31, '단어 30개 그대로');
+  assert.equal(store.getSheetByName('단어_옛책').getRange(31, 2).getValue(), '옛책30');
+  assert.equal(통.getLastRow(), 3, '휴지통에는 마감지난책 둘만');
+  /* 표 줄만 골라도 목록 줄이 같이 */
+  되살리기(store, { 번호들: [통.getRange(3, 7).getValue()] });
+  assert.equal(목록줄(store, '마감지난책').length, 1);
+  assert.equal(store.getSheetByName('단어_마감지난책').getLastRow(), 8);
+  /* 다시 지우고 30일이 지나면 보관해 둔 표도 비운다 */
+  const 다시 = 일반(단어장지우기(store, [['옛책'], false]));
+  일반(단어장지우기(store, [['옛책'], true, 다시.확인값]));
+  assert.equal(store.getSheets().filter(s => s.getName().startsWith('휴지통_')).length, 1);
+  assert.equal(휴지통비우기(store, {}, { 지금: Date.now() + 31 * 86400000 }).비운, 2);
+  assert.equal(store.getSheets().filter(s => s.getName().startsWith('휴지통_')).length, 0);
+});
+
+test('단어장지우기 — 같은 이름 단어장을 새로 만들었으면 되살리지 않는다', async () => {
+  const store = 단어장판();
+  const 봄 = 일반(단어장지우기(store, [['옛책'], false]));
+  const 됨 = 일반(단어장지우기(store, [['옛책'], true, 봄.확인값]));
+  const 목록 = store.getSheetByName('단어장목록');
+  목록.appendRow(['옛책', '', '단어_옛책', '', '', '', '', '']);
+  store.insertSheet('단어_옛책').appendRow(['번호', '영어', '뜻']);
+  const { 되살리기 } = await import('../services/table-edit.mjs');
+  assert.throws(() => 되살리기(store, { 번호들: [됨.지운[0].번호들[0]] }), /이미 있어요/);
+  assert.equal(목록줄(store, '옛책').length, 1);
+});
+
+test('__비서 단어장지우기 — 미리보기는 넷만 읽고, 그 사이 단어장이 늘면 안 하고, 맞으면 휴지통 · journal · 되살리기', async () => {
+  const db = await 저장소판(단어장판());
+  const 비서 = new FirestoreRepository(db, 't', { role: 'bridge', user: { uid: 'assistant' } });
+  const 읽은 = [], 원래 = db.docs.get.bind(db.docs);
+  db.docs.get = k => { 읽은.push(k); return 원래(k); };
+  const 봄 = await 비서.call('__비서', ['단어장지우기', [['옛책', '마감지난책', '체험 초등'], false]]);
+  db.docs.get = 원래;
+  assert.deepEqual(할일표(봄), { 옛책: '지움', 마감지난책: '지움', '체험 초등': '지움' });
+  assert.equal(봄.단어장들.find(b => b.이름 === '옛책').개수, 30, '단어 수는 목록(catalog)에서');
+  const 읽은표 = 읽은.filter(k => /\/tables\/[^/]+$/.test(k)).map(k => decodeURIComponent(k.split('/').pop())).sort();
+  assert.deepEqual(읽은표, ['단어장목록', '숙제', '숙제예약', '학생'].sort(), '미리보기는 넷만 — 단어 표는 안 읽는다');
+
+  /* 그 사이 비서가 필수 단어장을 하나 넣었다 */
+  assert.equal((await 비서.call('__비서', ['필수단어장넣기', ['필수 초3', 본문(30), 30]])).ok, true);
+  const 기록전 = 표(db, '기록'), 숙제전 = 표(db, '숙제');
+  const 바뀜 = await 비서.call('__비서', ['단어장지우기', [['옛책', '마감지난책', '체험 초등'], true, 봄.확인값]]);
+  assert.deepEqual([바뀜.ok, 바뀜.메시지], [false, '그 사이 바뀌었어요. 다시 보여 드릴게요.']);
+  assert.ok(db.docs.get(`vocabDatasets/t/tables/${sheetId('단어_옛책')}`), '하나도 안 지웠다');
+
+  const 다시 = await 비서.call('__비서', ['단어장지우기', [['옛책', '마감지난책'], false]]);
+  const 됨 = await 비서.call('__비서', ['단어장지우기', [['옛책', '마감지난책'], true, 다시.확인값]]);
+  assert.deepEqual([됨.ok, 됨.개수], [true, 2]);
+  assert.equal(db.docs.get(`vocabDatasets/t/tables/${sheetId('단어_옛책')}`), undefined, '단어 표 문서는 휴지통 이름으로 옮겨 갔다');
+  const 목록 = Object.entries(표(db, '단어장목록').cells).filter(([k]) => k.endsWith(':1')).map(([, c]) => c.value);
+  assert.ok(!목록.includes('옛책') && 목록.includes('필수 초3') && 목록.includes('체험 초등'));
+  assert.deepEqual(표(db, '기록'), 기록전, '기록 표는 그대로');
+  assert.deepEqual(표(db, '숙제'), 숙제전, '숙제 표는 그대로 (마감 지난 줄도)');
+  const 통 = 표(db, '휴지통').cells;
+  assert.deepEqual([2, 3, 4, 5].map(r => 통[`${r}:8`].value), ['비서', '비서', '비서', '비서']);
+  const journal = [...db.docs.entries()].filter(([k]) => /\/journal\/[^/]+$/.test(k)).map(([, v]) => v).filter(v => v.누가 === '비서' && v.표 === '단어장목록');
+  assert.equal(journal.length, 1);
+  assert.match(journal[0].result, /옛책/, 'journal 에 지운 것');
+
+  const 선생님 = new FirestoreRepository(db, 't', { user: { uid: 'teacher-uid-abc', getIdToken: async () => '' } });
+  assert.deepEqual(await 선생님.call('선생님로그인', [비번]), { ok: true });
+  const 살림 = await 선생님.call('__자료되살리기', [{ 번호들: [됨.지운[0].번호들[0]] }]);
+  assert.equal(살림.ok, true);
+  const 옛 = 표(db, '단어_옛책');
+  assert.equal(Object.keys(옛.cells).filter(k => k.endsWith(':2') && 옛.cells[k].value !== '').length, 31, '머리글 + 단어 30개');
+  assert.ok(Object.entries(표(db, '단어장목록').cells).some(([k, c]) => k.endsWith(':1') && c.value === '옛책'));
+  const 학생 = new FirestoreRepository(db, 't', { user: { uid: 'student-uid-abc', getIdToken: async () => '' } });
+  assert.equal((await 학생.call('로그인', ['홍길동', '1111'])).ok, true);
+});
+
+test('엔진 — 필수단어장넣기 는 「필수 」 단어장만', () => {
+  const store = 판();
+  const 엔 = createRuntime(store);
+  assert.deepEqual(일반(엔.assistant('필수단어장넣기', ['필수 초3', 본문(30), 30])), { ok: true, 개수: 30, 새로만듦: true });
+  assert.equal(Number(목록줄(store, '필수 초3')[0][4]), 30);
+  const 막 = 일반(엔.assistant('필수단어장넣기', ['초3', 본문(3)]));
+  assert.equal(막.ok, false);
+  assert.match(막.메시지, /「필수 」/);
+  assert.deepEqual(목록줄(store, '초3'), []);
+  assert.equal(일반(엔.assistant('필수단어장넣기', ['교재A', 본문(3)])).ok, false);
+  assert.equal(일반(엔.assistant('해법단어장넣기', ['필수 초3', 본문(3)])).ok, false, '해법 문으로 필수 단어장을 못 바꾼다');
+});
+
+test('단어장지우기 · 필수단어장넣기 는 선생님 · 학생 · 아무나 로는 못 부른다', async () => {
+  const db = await 저장소판(단어장판());
+  const 선생님 = new FirestoreRepository(db, 't', { user: { uid: 'teacher-uid-abc', getIdToken: async () => '' } });
+  assert.deepEqual(await 선생님.call('선생님로그인', [비번]), { ok: true });
+  const 학생 = new FirestoreRepository(db, 't', { user: { uid: 'student-uid-abc', getIdToken: async () => '' } });
+  assert.equal((await 학생.call('로그인', ['홍길동', '1111'])).ok, true);
+  const 아무나 = new FirestoreRepository(db, 't', { user: { uid: 'anon-uid-abc', getIdToken: async () => '' } });
+  for (const 누구 of [선생님, 학생, 아무나]) {
+    assert.equal((await 누구.call('__비서', ['단어장지우기', [['옛책'], false]])).ok, false);
+    assert.equal((await 누구.call('__비서', ['필수단어장넣기', ['필수 초3', 본문(3)]])).ok, false);
+    await assert.rejects(() => 누구.call('단어장지우기', [['옛책'], false]), /쓸 수 없는 기능/);
+  }
+  assert.ok(db.docs.get(`vocabDatasets/t/tables/${sheetId('단어_옛책')}`), '그대로');
+  assert.ok(!Object.values(표(db, '단어장목록').cells).some(c => c.value === '필수 초3'));
 });

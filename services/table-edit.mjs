@@ -132,6 +132,47 @@ export function 줄지우기(store, { 표, 줄들 } = {}, { 지금 = Date.now(),
   return { 표, 지운 };
 }
 
+/* 표 통째로 휴지통에 — 단어장 표(단어_…)처럼 줄이 많은 표 (비서의 단어장지우기 — assistant-tables.mjs).
+   줄을 휴지통 표에 옮겨 담지 않는다 — 단어장 몇 권이면 휴지통 표 한 장이 850KB 를 넘어 저장이 막힌다.
+   표는 이름만 「휴지통_번호」 로 바꿔 제 문서에 그대로 두고(「자료」 탭 목록 · 엔진 어디에도 안 잡힌다),
+   휴지통 표에는 한 줄만 — 원래행 「표」 · 내용은 줄 수와 맛보기 · 메모 칸에 {보관표}.
+   되살리면 이름을 돌려놓고, 30일 지나 휴지통을 비우면 그 표도 지운다 */
+export const 통째행 = '표';
+export const 보관머리 = '휴지통_';
+export function 표통째지우기(store, 이름, { 지금 = Date.now(), 누가 = '선생님', 번호 } = {}) {
+  const sheet = store.getSheetByName(이름);
+  if (!sheet) throw new Error('「' + 이름 + '」 표가 없어요.');
+  if (이름 === 휴지통이름 || 이름.startsWith(보관머리)) throw new Error('휴지통 표는 지울 수 없어요.');
+  const n = 번호 ? 번호() : Math.random().toString(36).slice(2, 12);
+  const 보관 = 보관머리 + n;
+  const 끝 = sheet.getLastRow(), 줄수 = Math.max(0, 끝 - 1);
+  const 맛보기 = 끝 < 2 ? [] : sheet.getRange(2, 1, Math.min(줄수, 3), 폭(sheet)).getValues()
+    .map(줄 => 줄.slice(1).filter(v => v !== '' && v != null).join(' '));
+  const 통 = 휴지통(store);
+  sheet.setName(보관);
+  통.appendRow([new Date(지금), 이름, 통째행, pack(['표 통째 · ' + 줄수 + '줄', ...맛보기]), pack({ 보관표: 보관 }), '', n, 누가]);
+  return { 표: 이름, 번호: n, 줄수, 보관표: 보관 };
+}
+const 지운때값 = v => v instanceof Date ? v.getTime() : String(v);
+/* 짝 — 단어장을 지우면 단어장목록 줄과 그 단어 표가 같은 때 휴지통에 들어간다. 하나만 골라 되살려도 둘 다 돌아온다 */
+function 짝번호들(통, 고른행들) {
+  const 끝 = 통.getLastRow();
+  if (끝 < 2) return [];
+  const 줄들 = 통.getRange(2, 1, 끝 - 1, 7).getValues().map(([때, 표, 원래행, 내용, , , 번호]) => {
+    let 시트 = '';
+    if (String(표) === '단어장목록') { try { 시트 = String((JSON.parse(내용 || '[]') || [])[2] ?? '').trim(); } catch (e) {} }
+    return { 때: 지운때값(때), 표: String(표), 통째: String(원래행) === 통째행, 시트, 번호: String(번호) };
+  });
+  const 더 = [];
+  for (const r of 고른행들) {
+    const j = 줄들[r - 2];
+    for (const k of 줄들) if (k !== j && k.때 === j.때 && (
+      (j.통째 && !k.통째 && k.표 === '단어장목록' && k.시트 === j.표) ||
+      (!j.통째 && j.시트 && k.통째 && k.표 === j.시트))) 더.push(k.번호);
+  }
+  return 더;
+}
+
 /* 줄 하나를 행 자리에 끼운다 (아래 줄은 한 칸씩 내려간다) */
 function 줄끼우기(sheet, 행, 값들, 메모들) {
   const cells = {};
@@ -153,12 +194,27 @@ const 풀기 = 글 => 글 ? JSON.parse(글, (_, v) => v && typeof v === 'object'
 export function 되살리기(store, { 번호들 } = {}) {
   const 통 = store.getSheetByName(휴지통이름);
   if (!Array.isArray(번호들) || !번호들.length) throw new Error('되살릴 줄을 골라 주세요.');
-  const 찾음 = [];
-  for (const n of 번호들) {
-    let 행 = 0;
-    if (통) for (let r = 2; r <= 통.getLastRow(); r++) if (String(통.getRange(r, 7).getValue()) === String(n)) { 행 = r; break; }
+  const 행찾기 = n => { if (통) for (let r = 2; r <= 통.getLastRow(); r++) if (String(통.getRange(r, 7).getValue()) === String(n)) return r; return 0; };
+  const 고른행들 = 번호들.map(행찾기);
+  if (고른행들.some(r => !r)) throw new 충돌('이미 되살렸거나 휴지통에서 비운 줄이에요. 새로 불러와 주세요.');
+  const 모두 = [...new Set([...번호들.map(String), ...짝번호들(통, 고른행들)])];
+  const 찾음 = [], 통째 = [];
+  for (const n of 모두) {
+    const 행 = 행찾기(n);
     if (!행) throw new 충돌('이미 되살렸거나 휴지통에서 비운 줄이에요. 새로 불러와 주세요.');
     const [지운때, 표, 원래행, 내용, 메모, 숨김] = 통.getRange(행, 1, 1, 6).getValues()[0];
+    if (String(원래행) === 통째행) {
+      const 보관 = store.getSheetByName(String((풀기(메모) || {}).보관표 ?? ''));
+      if (!보관) throw new Error('「' + 표 + '」 표를 보관해 둔 것이 없어 되살릴 수 없어요.');
+      if (store.getSheetByName(표)) throw new 충돌('「' + 표 + '」 표가 이미 있어요 — 같은 이름으로 새로 만든 것을 먼저 지우거나 이름을 바꿔 주세요.');
+      통째.push({ 통행: 행, 번호: n, 표, 보관 });
+      continue;
+    }
+    if (String(표) === '단어장목록') {
+      const 이름 = String((풀기(내용) || [])[0] ?? '').trim(), 책 = store.getSheetByName('단어장목록');
+      if (이름 && 책 && 책.getLastRow() >= 2 && 책.getRange(2, 1, 책.getLastRow() - 1, 1).getValues().some(([v]) => String(v ?? '').trim() === 이름))
+        throw new 충돌('「' + 이름 + '」 단어장이 이미 있어요 — 같은 이름으로 새로 만든 것을 먼저 지우거나 이름을 바꿔 주세요.');
+    }
     if (!store.getSheetByName(표)) throw new Error('「' + 표 + '」 표가 없어서 되살릴 수 없어요.');
     const 값들 = 풀기(내용) || [];
     const 비밀 = 풀기(숨김) || {};
@@ -167,13 +223,14 @@ export function 되살리기(store, { 번호들 } = {}) {
   }
   // 같은 표의 여러 줄은 위에서부터 끼워야 원래 차례로 돌아간다
   const 되살린 = [];
+  for (const j of 통째) { j.보관.setName(j.표); 되살린.push({ 표: j.표, 행: 통째행, 번호: j.번호, 줄: [], 줄수: Math.max(0, j.보관.getLastRow() - 1) }); }
   for (const j of [...찾음].sort((a, b) => a.표 < b.표 ? -1 : a.표 > b.표 ? 1 : a.원래행 - b.원래행)) {
     const sheet = store.getSheetByName(j.표);
     const 행 = Math.max(2, Math.min(j.원래행, sheet.getLastRow() + 1));
     줄끼우기(sheet, 행, j.값들, j.메모들);
     되살린.push({ 표: j.표, 행, 번호: j.번호, 줄: j.값들.map((v, i) => (비밀칸들[j.표] || []).includes(i + 1) ? '' : v) });
   }
-  for (const 행 of 찾음.map(j => j.통행).sort((a, b) => b - a)) 통.deleteRow(행);
+  for (const 행 of [...찾음, ...통째].map(j => j.통행).sort((a, b) => b - a)) 통.deleteRow(행);
   return { 되살린 };
 }
 
@@ -186,6 +243,11 @@ export function 휴지통비우기(store, _ = {}, { 지금 = Date.now() } = {}) 
     const t = 통.getRange(r, 1).getValue();
     const ms = t instanceof Date ? t.getTime() : NaN;
     if (!isNaN(ms) && ms < 기한) 지울.push(r);
+  }
+  for (const r of 지울) if (String(통.getRange(r, 3).getValue()) === 통째행) {   // 통째로 보관해 둔 표도 같이 지운다
+    const 이름 = String((풀기(통.getRange(r, 5).getValue()) || {}).보관표 ?? '');
+    const 보관 = 이름.startsWith(보관머리) ? store.getSheetByName(이름) : null;
+    if (보관) store.deleteSheet(보관);
   }
   for (const r of 지울.sort((a, b) => b - a)) 통.deleteRow(r);
   return { 비운: 지울.length };
